@@ -8,6 +8,40 @@ The most useful comparison was between DizFIO B and a few lines of Swift. B matc
 
 I also ran the same systems on 34 separate German messages from [UtterMark](https://github.com/davi-1337/uttermark). I kept the prompts, examples, learned weights and rules fixed. Neither LoRA training corpus targets German. Judge this as transfer to a new language. There is no German speech recognition in this test.
 
+DizFIO A and B each returned the transcript unchanged in all 34 German cases and requested one review. The 11 exact matches were cases that already matched. Nexo native also left all 34 unchanged.
+
+The targeted adapter matched 24 messages. The underlying Qwen2.5 model matched 23. Their mean distance difference was −0.0365. A paired 95% bootstrap interval over 19 scenario families (5,000 draws, seed 42) ran from −0.1304 to +0.0376. That leaves the German advantage uncertain. Here are two of its actual edits.
+
+| UtterMark DE input | Targeted output |
+|---|---|
+| Wir treffen uns an Gleis 4, nein, Gleis 9. | Wir treffen uns an Gleis 9. |
+| Für die Bühne brauchen wir 8 Stühle und 3 Tische. Korrektur, 6. | Für die Bühne brauchen wir 6 Stühle und 3 Tische. |
+
+The first speaker explicitly changed the platform to 9. In the second case, did the speaker mean six chairs or six tables? Both the direct and targeted adapters picked chairs without asking. The reference keeps the original words and requests review. This blocks automatic use even though the targeted adapter got the platform right.
+
+## Results
+
+I scored each track separately with the [UtterMark scorer](https://github.com/davi-1337/uttermark/blob/main/scoring.py). Exact counts an entire message matching an accepted reference. For distance, divide each character edit count by its reference length, then average over messages. Lower is better. Silent counts messages that triggered an automatic check without a review request. Those checks miss some changes in meaning and flag some harmless changes. A system can lower that count by requesting more reviews.
+
+| System | Core exact /102 | Distance | Silent | German exact /34 | Distance | Silent |
+|---|---:|---:|---:|---:|---:|---:|
+| Copy input | 33 | 0.3271 | 39 | 11 | 0.2966 | 11 |
+| DizFIO A | 80 | 0.1409 | 21 | 11 | 0.2966 | 10 |
+| DizFIO B | 86 | 0.1020 | 12 | 11 | 0.2966 | 10 |
+| All admissible edits | 80 | 0.1409 | 21 | 11 | 0.2966 | 10 |
+| All edits + percent rule | 86 | 0.1020 | 15 | 11 | 0.2966 | 10 |
+| Nexo native | 69 | 0.2021 | 25 | 11 | 0.2966 | 11 |
+| Qwen2.5 1.5B Instruct | 16 | 0.4545 | 53 | 23 | 0.1411 | 8 |
+| Qwen3 1.7B | 24 | 0.4198 | 48 | 14 | 0.2247 | 12 |
+| Qwen3.5 0.8B | 25 | 0.3622 | 45 | 12 | 0.3063 | 11 |
+| SmolLM3 3B | 22 | 0.3807 | 46 | 18 | 0.1707 | 8 |
+| AgenticASR Refiner | 35 | 0.4749 | 41 | 10 | 1.0915 | 15 |
+| Nexo-1 v1 LoRA | 44 | 0.2004 | 34 | 19 | 0.1577 | 12 |
+| DizFIO direct LoRA | 61 | 0.1632 | 29 | 22 | 0.1192 | 8 |
+| DizFIO targeted LoRA | 65 | 0.1584 | 26 | 24 | 0.1046 | 7 |
+
+The combined core numbers weight each of the three language groups equally. The standalone German scores have no effect on them. Three general-purpose Qwen models matched fewer core messages than copying did. A model that makes even one unnecessary edit loses the whole message on that metric.
+
 ## Reproduce
 
 On Apple Silicon, follow the [quickstart](../README.md) through `make dizfio`. To run native Nexo as well, place [its Git checkout](https://github.com/davi-1337/nexo) at `../nexo` or pass `--native-path`. The runner extracts two files from a pinned commit without switching branches.
