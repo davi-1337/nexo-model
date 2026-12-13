@@ -55,3 +55,16 @@ Listen for “capítulo nove”. The base uses the Roman numeral IX. Use `--lang
 If hashes differ, preserve the suspect folder for inspection and fetch into a new empty directory with `--adapter PATH`. Pass the same argument to the inference command. To stop using a component, stop its CLI and retain the original transcript. The existing Nexos installation does not load these packages.
 
 The [A100 trainer](../lab/linux/nanbeige/README.md) uses the native PyTorch architecture. The MLX implementation uses its own native model and the project constructs the non-thinking prefix explicitly. Transformers can issue a generic configuration warning about the Nanbeige model type or a deprecated RoPE field. Check the locked environment, 44 cache entries and exact token IDs before treating a new runtime as compatible.
+
+## Recorded release check, 13 December 2026
+
+The prepared Mac and a separate clean source export both loaded the selected packages. In the clean export we synced the locked editor environment, reused the pinned local base files and the separate speech environment, and fetched the public adapters without a Hub login. All files covered by SHA256SUMS matched. With Hub access disabled, the staged and downloaded adapters produced identical text on the same Portuguese WAV and five text probes. We also repeated the released path after updating the external score table. These checks do not cover a fresh Mac with no preinstalled tools.
+
+| Input | Offline suggestion |
+|---|---|
+| A reunião ficou para quarta, quer dizer, sexta depois do almoço. | A reunião ficou para sexta depois do almoço. |
+| Send the slides on Tuesday, I mean, Thursday if everyone agrees. | Send the slides on Thursday if everyone agrees. |
+| O pacote maior custa 10 e o menor custa 7. Corrige pra 8. | Preserved as ambiguous. |
+| A economia de água chegou a dezoito por cento. | Preserved because the model introduced an unsupported number. |
+
+The rechecked serial preview retained all 20 clean inputs in each language group and fixed 10 of 16 in Portuguese, 10 of 16 in English and 8 of 16 in mixed input. These are the same 108 items used above. They are not new evidence of generalization.
