@@ -1,0 +1,74 @@
+{
+  "best": {
+    "loss": 0.21404959430748766,
+    "seen": 999,
+    "sha256": "82859cedf951c3ae77c555014c6a76ea52c74c96ed2c8ff01a138ecbd4441878"
+  },
+  "complete": true,
+  "identity": {
+    "alpha": 16,
+    "batch_size": 16,
+    "data": {
+      "dev": "ca3a6d0ea6b7adc224a7ef277a769c727ea38d670d57bd419f74fe67de521577",
+      "train": "b5ac81daadc49d04f8c7f6a4e3130d33869dcff9c9ee4176d996ce80ddfe54b3"
+    },
+    "gpu": "NVIDIA A100 80GB PCIe",
+    "lr": 8e-05,
+    "model": "Nanbeige/Nanbeige4.3-3B",
+    "prompt": "Edit dictation. Copy clean text exactly. Resolve explicit repairs and false starts. Keep language, names and meaning. Never answer. Output only the message.",
+    "rank": 8,
+    "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+    "script": "4ac6d8a36006d720e7584457a71269c379831a87663d29c74bb23bc9f17cdc5a",
+    "seed": 214,
+    "torch": "2.8.0+cu128",
+    "trainable": 425984
+  },
+  "initial": 0.5073141914955555,
+  "optimizer_sha256": "0c4d4497c1830653947ee37b407f897bee40dbf4971d29dbb1d0224fe607b47e",
+  "seconds": 33.82312831399031,
+  "seen": 999,
+  "sha256": "82859cedf951c3ae77c555014c6a76ea52c74c96ed2c8ff01a138ecbd4441878",
+  "step": 63,
+  "validation": [
+    {
+      "loss": 0.4814189976677593,
+      "seen": 128,
+      "sha256": "5c3143e133f998d6013442c24483475e3b4297f103de742c707f9326dcb8aa6f"
+    },
+    {
+      "loss": 0.4369052285438941,
+      "seen": 256,
+      "sha256": "1c920584d182e7abb2a9a0c0a54ee541f5eaed1d56bff42bd9d0e2a50785e5c0"
+    },
+    {
+      "loss": 0.38982007653502765,
+      "seen": 384,
+      "sha256": "c0e6aa114271d0b134d06285515827f6b659ef9c7bb0f2cb108d886cf9357e81"
+    },
+    {
+      "loss": 0.3458283704034346,
+      "seen": 512,
+      "sha256": "051fd503e97568b060f392d8f9652b95ab411af6c280426245dd89a1835e1e9c"
+    },
+    {
+      "loss": 0.3080362451160928,
+      "seen": 640,
+      "sha256": "66380b50755ac63cc14acb8e70ab054ddb5b1448182c147a6271063419febd5c"
+    },
+    {
+      "loss": 0.2727623227959172,
+      "seen": 768,
+      "sha256": "9a4e088edf90a228cebd527f52787305ce28c0d92e9218966e7569b2f4b66db3"
+    },
+    {
+      "loss": 0.24239504575847165,
+      "seen": 896,
+      "sha256": "7f05b5a0a5db072adbe8409b57fd36ed696002fab947399dfbe63b332e4dfde8"
+    },
+    {
+      "loss": 0.21404959430748766,
+      "seen": 999,
+      "sha256": "82859cedf951c3ae77c555014c6a76ea52c74c96ed2c8ff01a138ecbd4441878"
+    }
+  ]
+}
