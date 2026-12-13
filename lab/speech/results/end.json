@@ -1,0 +1,9 @@
+{
+  "final_sha256": "4fd762e202406b2c06a42d35f80367c713810bd31d15d9cc3702c74c118f86c0",
+  "frozen_sha256": "57df040ecca903c4bdbd28ab979d19568f7965910b8f535668625b829a091fe6",
+  "mlx_peak_bytes": 792366154,
+  "peak_rss_bytes": 767967232,
+  "start": 128,
+  "steps": 256,
+  "wall_seconds": 7.412687334000111
+}

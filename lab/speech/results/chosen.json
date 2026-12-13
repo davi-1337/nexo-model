@@ -1,0 +1,7 @@
+{
+  "checkpoint": "s1/256/adapter.safetensors",
+  "dev_sha256": "a757c9614b748f7cf1266be028ff5d4789733d461032b5dd62d6e3d01e473026",
+  "evaluator": "a8d0cd9b3a07c6b09130f74b477bfe73eb5ae3bf0bba9f5d6a698cb9ca01851d",
+  "manifest_sha256": "08f2c53bc78af3c4199f8653bfb32b766e7edfd734446ddd4a09aac5aecb8348",
+  "sha256": "48acb946c10e74f7a27537c8c07a7b94b48baedd037bd8f002680250b67bd884"
+}

@@ -1,0 +1,95 @@
+{
+  "en": {
+    "adapted": {
+      "audio_seconds": 759.8050625,
+      "cer": 0.004210895692604614,
+      "char_edits": 48,
+      "chars": 11399,
+      "clips": 100,
+      "deletions": 6,
+      "empty": 0,
+      "insertions": 2,
+      "p50_p95_p99_ms": [
+        153.78295799996522,
+        335.88204585005315,
+        352.2861499100647
+      ],
+      "readers": 20,
+      "rtf": 0.022317759634566493,
+      "substitutions": 29,
+      "wer": 0.017113783533765033,
+      "word_edits": 37,
+      "words": 2162
+    },
+    "base": {
+      "audio_seconds": 759.8050625,
+      "cer": 0.004210895692604614,
+      "char_edits": 48,
+      "chars": 11399,
+      "clips": 100,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 2,
+      "p50_p95_p99_ms": [
+        148.4190829999079,
+        331.2215398999115,
+        346.55450083009345
+      ],
+      "readers": 20,
+      "rtf": 0.02174232792901135,
+      "substitutions": 28,
+      "wer": 0.017113783533765033,
+      "word_edits": 37,
+      "words": 2162
+    }
+  },
+  "matching_outputs": 400,
+  "monotonic_seconds": 89.61035045800008,
+  "original": "8c3d0e8c5b4d42253f701c4aa729697e9456587c5e415b81e532835ed042b7d5",
+  "pt": {
+    "adapted": {
+      "audio_seconds": 1505.7216875,
+      "cer": 0.012099562111085503,
+      "char_edits": 210,
+      "chars": 17356,
+      "clips": 100,
+      "deletions": 19,
+      "empty": 0,
+      "insertions": 11,
+      "p50_p95_p99_ms": [
+        275.5510834999768,
+        372.9482893002796,
+        384.5558091697695
+      ],
+      "readers": 4,
+      "rtf": 0.018775714349268745,
+      "substitutions": 75,
+      "wer": 0.033925686591276254,
+      "word_edits": 105,
+      "words": 3095
+    },
+    "base": {
+      "audio_seconds": 1505.7216875,
+      "cer": 0.011004839824844435,
+      "char_edits": 191,
+      "chars": 17356,
+      "clips": 100,
+      "deletions": 13,
+      "empty": 0,
+      "insertions": 11,
+      "p50_p95_p99_ms": [
+        273.8103960000444,
+        355.4821479500106,
+        372.69154684018315
+      ],
+      "readers": 4,
+      "rtf": 0.018346446494282156,
+      "substitutions": 74,
+      "wer": 0.031663974151857836,
+      "word_edits": 98,
+      "words": 3095
+    }
+  },
+  "raw": "ce2a1f712343ae272dd86e3566d8a7f8b68abc87fc3e969589cfe65a8cda0643",
+  "wall_seconds": 89.61090564727783
+}

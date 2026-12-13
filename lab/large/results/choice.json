@@ -1,0 +1,23 @@
+{
+  "adapter": "a9907dd15a3865814efce366de45824611b7d2ead42f26da18f50bcf1d44d581",
+  "dev": "dd1e4e84c190d43942c24577e472bcb537c7cc45a14a114790664eea69058f56",
+  "identity": {
+    "alpha": 8,
+    "base_sha256": "dcf851bfeab9fdba574b3427e75620da818b1ad3d6f56a2392b1c75f98dc6ba1",
+    "code": {
+      "lab/large/assets.json": "eb803c30d4a0698863895c432ddd688c32377b860c8896dd975d4d866f0f9730",
+      "lab/large/download.py": "0d64877d4713c9363269e3cc56e62beb0fe09127ff2c41f378b186f7f18db6c2",
+      "lab/large/large.py": "32de582448cab7a2ae61897fc786752c84cfe774ec83f761e8ace4d0017ed9e1",
+      "lab/nano/study.py": "88fd7c031d73f19bb39be955e0f332d4b95a163c42e4d6234b6f26ae398d35f6",
+      "lab/speech/corpus.py": "10ad80a1c50d8ed26b45b30fd41fbdcb90038cce1cc47d723eb4cb904569cf0a",
+      "lab/speech/evaluate.py": "a8d0cd9b3a07c6b09130f74b477bfe73eb5ae3bf0bba9f5d6a698cb9ca01851d",
+      "lab/speech/train.py": "540f411c977b3623d1a92935abdba8f4e729f5c7534c5aae98d75436958c5909",
+      "research/large-protocol.md": "19d988e6dc51979a2454f00b390361dd0da37e439c8921e27afa64ffc1926715"
+    },
+    "learning_rate": 0.00015,
+    "manifest": "08f2c53bc78af3c4199f8653bfb32b766e7edfd734446ddd4a09aac5aecb8348",
+    "rank": 4,
+    "seed": 315
+  },
+  "strength": 0.25
+}

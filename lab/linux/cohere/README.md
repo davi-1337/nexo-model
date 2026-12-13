@@ -6,6 +6,26 @@ Use Python 3.11+, PyTorch 2.8 with CUDA 12.8, Transformers 5.27.1 and a BF16-cap
 
 The manifest contains the 256 public [S3 training recordings](../../../research/large-protocol.md) in their original selected order. Each consecutive batch of four contains two `pt` and two `en` rows. Each row needs a distinct `id`, `split` set to `train`, `language`, `normalized` and a relative `wav` path beneath the manifest directory. Use 16 kHz mono PCM16. Include `pcm_sha256` to validate the uncompressed samples. The [speech data record](../../speech/DATA.md) identifies the public sources. Keep the manifest and recordings separate from any published adapter.
 
+## Rebuild the training inputs on CPU
+
+From the model repository root, start with the [prepared speech corpus](../../speech/README.md) and [Nano environment](../../nano/README.md). The following two commands run offline. They need Python 3.12, NumPy, PyArrow, RapidFuzz and SoundFile. Neither command loads a model or starts training.
+
+```sh
+P=.local/v2/nano/env/bin/python
+"$P" -B lab/linux/cohere/manifest.py
+"$P" -B lab/linux/cohere/rebuild.py
+```
+
+[manifest.py](manifest.py) uses the same seeded sampler and interleaving as `training_rows()[:256]` in [study.py](../../nano/study.py). It checks both training split labels, the CC BY 4.0 designation and the exact original JSONL digest. The result is `.local/v2/asrprep/train.jsonl`. Its SHA-256 is `0138d56c49b79d8eadfcfed0648ba22e0d4f72619e2d6a4a0566235a6cc921ea`.
+
+[rebuild.py](rebuild.py) checks the [source hashes](../../speech/assets.json), decodes only selected recordings from 16 Portuguese archives and one English Parquet shard, writes `.local/v2/asrprep/wav/` and verifies every decoded sample digest after reopening each file. It uses the original archives under `.local/v2/speech/raw/` or the directory named by `SPEECH_DATA` with a `raw` subfolder. On another checkout with the same manifest at `.local/v2/asrprep/train.jsonl`, add `--fetch` to the second command to download missing public training archives anonymously into `.local/v2/asrprep/raw/`. This optional step requires network access.
+
+The offline rebuild matched the original 256 IDs in order and all 256 WAV files byte for byte. The 56,761,761 samples total 59 minutes 7.61 seconds. Concatenating signed little-endian PCM16 samples in manifest order, excluding headers, gave SHA-256 `00dbf0126611798aa5818b927b336811f6ba4ee4ea7a6351c0f6d2987ae3b2e5`.
+
+## Run the trainer
+
+Use `.local/v2/asrprep/train.jsonl` as the manifest path from the model repository root. For the example below, run from `lab/linux/cohere` with the prepared `train.jsonl` and its sibling `wav/` directory in `/workspace`.
+
 ```sh
 python -u train.py --base /workspace/cohere --manifest /workspace/train.jsonl --out /workspace/output
 ```

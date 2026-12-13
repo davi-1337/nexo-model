@@ -1,0 +1,112 @@
+{
+  "arms": {
+    "adapted": 0.25
+  },
+  "cached_controls": "8c3d0e8c5b4d42253f701c4aa729697e9456587c5e415b81e532835ed042b7d5",
+  "en": {
+    "adapted": {
+      "audio_seconds": 759.8050625,
+      "cer": 0.004210895692604614,
+      "char_edits": 48,
+      "chars": 11399,
+      "clips": 100,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 2,
+      "p50_p95_p99_ms": [
+        174.91370850007115,
+        362.49545414998465,
+        399.857868510103
+      ],
+      "readers": 20,
+      "rtf": 0.02561508038517094,
+      "substitutions": 28,
+      "wer": 0.017113783533765033,
+      "word_edits": 37,
+      "words": 2162
+    },
+    "base": {
+      "audio_seconds": 759.8050625,
+      "cer": 0.004210895692604614,
+      "char_edits": 48,
+      "chars": 11399,
+      "clips": 100,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 2,
+      "p50_p95_p99_ms": [
+        188.17535400012275,
+        478.4529711501591,
+        595.8656882499744
+      ],
+      "readers": 20,
+      "rtf": 0.030811284449689884,
+      "substitutions": 28,
+      "wer": 0.017113783533765033,
+      "word_edits": 37,
+      "words": 2162
+    },
+    "paired": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_wer": 0.0,
+      "tied": 100
+    }
+  },
+  "pt": {
+    "adapted": {
+      "audio_seconds": 1505.7216875,
+      "cer": 0.010774371975109472,
+      "char_edits": 187,
+      "chars": 17356,
+      "clips": 100,
+      "deletions": 13,
+      "empty": 0,
+      "insertions": 11,
+      "p50_p95_p99_ms": [
+        318.5744380000415,
+        402.3970211499545,
+        442.9667621700992
+      ],
+      "readers": 4,
+      "rtf": 0.02145612315091273,
+      "substitutions": 73,
+      "wer": 0.03134087237479806,
+      "word_edits": 97,
+      "words": 3095
+    },
+    "base": {
+      "audio_seconds": 1505.7216875,
+      "cer": 0.011004839824844435,
+      "char_edits": 191,
+      "chars": 17356,
+      "clips": 100,
+      "deletions": 13,
+      "empty": 0,
+      "insertions": 11,
+      "p50_p95_p99_ms": [
+        350.9957705000488,
+        764.1784145498377,
+        1058.6813516596999
+      ],
+      "readers": 4,
+      "rtf": 0.026369694509034747,
+      "substitutions": 74,
+      "wer": 0.031663974151857836,
+      "word_edits": 98,
+      "words": 3095
+    },
+    "paired": {
+      "ci95": [
+        -0.001009421265141319,
+        0.0
+      ],
+      "delta_wer": -0.00032310177705977385,
+      "improved": 1,
+      "tied": 99
+    }
+  },
+  "raw": "dbcc4a2a36567278289e9192289ff034e42540fab7475ad25af5331214bc9879"
+}

@@ -1,0 +1,130 @@
+{
+  "en": {
+    "cross_only": {
+      "cer": 0.035488404778636684,
+      "char_edits": 101,
+      "chars": 2846,
+      "wer": 0.07663551401869159,
+      "word_edits": 41,
+      "words": 535
+    },
+    "lower_all": {
+      "cer": 0.06921995783555868,
+      "char_edits": 197,
+      "chars": 2846,
+      "wer": 0.1102803738317757,
+      "word_edits": 59,
+      "words": 535
+    },
+    "lower_cross": {
+      "cer": 0.045326774420238934,
+      "char_edits": 129,
+      "chars": 2846,
+      "wer": 0.10093457943925234,
+      "word_edits": 54,
+      "words": 535
+    },
+    "quarter": {
+      "cer": 0.03056921995783556,
+      "char_edits": 87,
+      "chars": 2846,
+      "wer": 0.06728971962616823,
+      "word_edits": 36,
+      "words": 535
+    },
+    "self_only": {
+      "cer": 0.03443429374560787,
+      "char_edits": 98,
+      "chars": 2846,
+      "wer": 0.07663551401869159,
+      "word_edits": 41,
+      "words": 535
+    },
+    "step256": {
+      "cer": 0.03759662684469431,
+      "char_edits": 107,
+      "chars": 2846,
+      "wer": 0.08971962616822429,
+      "word_edits": 48,
+      "words": 535
+    },
+    "tiny": {
+      "cer": 0.03056921995783556,
+      "char_edits": 87,
+      "chars": 2846,
+      "wer": 0.0691588785046729,
+      "word_edits": 37,
+      "words": 535
+    }
+  },
+  "experiment": "f747e60c0f766e11526688589f008f19e790688dfefd2063905908c038d378d9",
+  "lower_all": {
+    "adapter_sha256": "74b922b90cef223efbb3f7c00d2c7603ab41e56ebb00e399cae367f228711349",
+    "trained": 98304
+  },
+  "lower_cross": {
+    "adapter_sha256": "cc511bdac024eee0549ee2059b6ab23c59f4c85c0413ad03ef261bbebb4e0d61",
+    "trained": 49152
+  },
+  "peak_bytes": 801746674,
+  "protocol": "77ced1730895ae987c977406602afa9d44ce8a3ccde0af2a5ba4034ae987289a",
+  "pt": {
+    "cross_only": {
+      "cer": 0.10800157666535277,
+      "char_edits": 548,
+      "chars": 5074,
+      "wer": 0.2722222222222222,
+      "word_edits": 245,
+      "words": 900
+    },
+    "lower_all": {
+      "cer": 0.10366574694521088,
+      "char_edits": 526,
+      "chars": 5074,
+      "wer": 0.3011111111111111,
+      "word_edits": 271,
+      "words": 900
+    },
+    "lower_cross": {
+      "cer": 0.1434765471028774,
+      "char_edits": 728,
+      "chars": 5074,
+      "wer": 0.3611111111111111,
+      "word_edits": 325,
+      "words": 900
+    },
+    "quarter": {
+      "cer": 0.0847457627118644,
+      "char_edits": 430,
+      "chars": 5074,
+      "wer": 0.24333333333333335,
+      "word_edits": 219,
+      "words": 900
+    },
+    "self_only": {
+      "cer": 0.12751281040599133,
+      "char_edits": 647,
+      "chars": 5074,
+      "wer": 0.32666666666666666,
+      "word_edits": 294,
+      "words": 900
+    },
+    "step256": {
+      "cer": 0.10800157666535277,
+      "char_edits": 548,
+      "chars": 5074,
+      "wer": 0.31222222222222223,
+      "word_edits": 281,
+      "words": 900
+    },
+    "tiny": {
+      "cer": 0.09124950729207726,
+      "char_edits": 463,
+      "chars": 5074,
+      "wer": 0.25666666666666665,
+      "word_edits": 231,
+      "words": 900
+    }
+  },
+  "seconds": 43.69441795800003
+}

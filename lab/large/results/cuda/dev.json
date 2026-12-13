@@ -1,0 +1,155 @@
+{
+  "arms": {
+    "full": 1.0,
+    "quarter": 0.25
+  },
+  "cached_controls": "50ccb9a9ea264cf72387a9d4b928c63db9e6a51a1ea22b3fc62ed46119dc35d8",
+  "en": {
+    "base": {
+      "audio_seconds": 188.845,
+      "cer": 0.002459592410400562,
+      "char_edits": 7,
+      "chars": 2846,
+      "clips": 24,
+      "deletions": 0,
+      "empty": 0,
+      "insertions": 0,
+      "p50_p95_p99_ms": [
+        186.53270849995351,
+        421.9105580498989,
+        521.9816515898765
+      ],
+      "readers": 20,
+      "rtf": 0.028214257274482853,
+      "substitutions": 4,
+      "wer": 0.007476635514018692,
+      "word_edits": 4,
+      "words": 535
+    },
+    "full": {
+      "audio_seconds": 188.845,
+      "cer": 0.003162333099086437,
+      "char_edits": 9,
+      "chars": 2846,
+      "clips": 24,
+      "deletions": 0,
+      "empty": 0,
+      "insertions": 0,
+      "p50_p95_p99_ms": [
+        163.532937500122,
+        384.10637764977764,
+        418.8993629101651
+      ],
+      "readers": 20,
+      "rtf": 0.02493829727025198,
+      "substitutions": 5,
+      "wer": 0.009345794392523364,
+      "word_edits": 5,
+      "words": 535
+    },
+    "paired": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_wer": 0.0,
+      "tied": 24
+    },
+    "quarter": {
+      "audio_seconds": 188.845,
+      "cer": 0.002459592410400562,
+      "char_edits": 7,
+      "chars": 2846,
+      "clips": 24,
+      "deletions": 0,
+      "empty": 0,
+      "insertions": 0,
+      "p50_p95_p99_ms": [
+        162.64472900002147,
+        393.0630517503005,
+        412.6155215900644
+      ],
+      "readers": 20,
+      "rtf": 0.025129396695713128,
+      "substitutions": 4,
+      "wer": 0.007476635514018692,
+      "word_edits": 4,
+      "words": 535
+    }
+  },
+  "pt": {
+    "base": {
+      "audio_seconds": 398.29,
+      "cer": 0.01517540402049665,
+      "char_edits": 77,
+      "chars": 5074,
+      "clips": 24,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 7,
+      "p50_p95_p99_ms": [
+        395.4495415000565,
+        490.09535625011716,
+        515.8385826598533
+      ],
+      "readers": 4,
+      "rtf": 0.023633991669381956,
+      "substitutions": 20,
+      "wer": 0.03777777777777778,
+      "word_edits": 34,
+      "words": 900
+    },
+    "full": {
+      "audio_seconds": 398.29,
+      "cer": 0.015766653527788728,
+      "char_edits": 80,
+      "chars": 5074,
+      "clips": 24,
+      "deletions": 9,
+      "empty": 0,
+      "insertions": 7,
+      "p50_p95_p99_ms": [
+        358.4877504999895,
+        425.9688733001667,
+        474.4010787299612
+      ],
+      "readers": 4,
+      "rtf": 0.02124474304401422,
+      "substitutions": 24,
+      "wer": 0.044444444444444446,
+      "word_edits": 40,
+      "words": 900
+    },
+    "paired": {
+      "ci95": [
+        0.0,
+        0.007050528789659225
+      ],
+      "delta_wer": 0.0022222222222222222,
+      "tied": 22,
+      "worse": 2
+    },
+    "quarter": {
+      "audio_seconds": 398.29,
+      "cer": 0.016160819865983445,
+      "char_edits": 82,
+      "chars": 5074,
+      "clips": 24,
+      "deletions": 8,
+      "empty": 0,
+      "insertions": 7,
+      "p50_p95_p99_ms": [
+        360.33754150003006,
+        440.0682651996931,
+        495.8172743197565
+      ],
+      "readers": 4,
+      "rtf": 0.021492194649621293,
+      "substitutions": 21,
+      "wer": 0.04,
+      "word_edits": 36,
+      "words": 900
+    }
+  },
+  "raw": "b5add3c0a1918828db0f9e46001468e7a168d85161c46f33e3f0d5fb2f9b06a2"
+}

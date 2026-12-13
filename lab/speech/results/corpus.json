@@ -1,0 +1,58 @@
+{
+  "assets_sha256": "b055584507379615cc5c99c20ca0f97896724d38d7fa23c0baab299a63a4c732",
+  "groups": {
+    "en.dev": {
+      "duration_or_channels": 28,
+      "hours": 2.55995,
+      "input": 1257,
+      "readers": 20,
+      "retained": 1226,
+      "samples": 147453205,
+      "similar_envelope": 1,
+      "transcription_rate": 2
+    },
+    "en.holdout": {
+      "duration_or_channels": 53,
+      "hours": 2.47327,
+      "input": 1446,
+      "readers": 20,
+      "retained": 1373,
+      "samples": 142460409,
+      "similar_envelope": 7,
+      "transcription_rate": 13
+    },
+    "en.train": {
+      "duration_or_channels": 2,
+      "hours": 7.29146,
+      "input": 2039,
+      "readers": 19,
+      "retained": 2036,
+      "samples": 419988083,
+      "transcription_rate": 1
+    },
+    "pt.dev": {
+      "hours": 1.45754,
+      "input": 317,
+      "readers": 4,
+      "retained": 317,
+      "samples": 83954400
+    },
+    "pt.holdout": {
+      "hours": 1.42483,
+      "input": 343,
+      "readers": 4,
+      "retained": 343,
+      "samples": 82069948
+    },
+    "pt.train": {
+      "hours": 5.69102,
+      "input": 1339,
+      "readers": 16,
+      "retained": 1334,
+      "samples": 327802873,
+      "similar_text": 1,
+      "transcription_rate": 4
+    }
+  },
+  "manifest_sha256": "08f2c53bc78af3c4199f8653bfb32b766e7edfd734446ddd4a09aac5aecb8348"
+}

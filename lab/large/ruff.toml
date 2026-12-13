@@ -1,0 +1,3 @@
+# Scripts share local modules from the three speech experiments.
+src = [".", "../nano", "../speech"]
+target-version = "py312"

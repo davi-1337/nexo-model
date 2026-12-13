@@ -1,0 +1,18 @@
+{
+  "files": {
+    "README.md": "7ceadc7cda270a8d2e06e349356d5ffcdd162fafeab036e75abdc6a6ef3d6a5b",
+    "alignment_tokenizer/tokenizer.json": "f8cc0473d6eddf38289a2084c3a12bbf211911ff95819fe5f3ee43c113bb1587",
+    "alignment_tokenizer/tokenizer_config.json": "0c661b8af99274bf302673793b8e85ae90050d330a8be42cf121f61c64c75f68",
+    "chat_template.jinja": "54a355aeca36937a3152140f93316847497717c68bdcbd534ec0db154812746c",
+    "config.json": "c51ecb2c4277eda94f6ecd3c07703331261585325ad7fabaec45eb4a61ec7032",
+    "generation_config.json": "66f1c7bee7c16a0ec29b660a9c178693aa3aebc527b5b49491eae5485f947bf4",
+    "model.safetensors": "dcf851bfeab9fdba574b3427e75620da818b1ad3d6f56a2392b1c75f98dc6ba1",
+    "model.safetensors.index.json": "a49d8574958637cc0d0979a9ccf0adddc786f0d9e9d51a829ce001f2100fc69c",
+    "processor_config.json": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773",
+    "special_tokens_map.json": "d385b32b139031cd70ae6d5010b6ad47803e4e5e672418a8e2a10353eddb09bf",
+    "tokenizer.json": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5",
+    "tokenizer_config.json": "9acb489676f6933e83f121cb0974d1f055b283dca5b7bf7c99cc647c7942abc3"
+  },
+  "repo": "mlx-community/cohere-transcribe-2.0-6bit",
+  "revision": "5084d9c8cb806833dbd92568fb333dfb12a4c49a"
+}

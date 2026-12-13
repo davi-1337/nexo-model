@@ -1,0 +1,46 @@
+{
+  "adapted": {
+    "noise": {
+      "guarded": "",
+      "raw": ""
+    },
+    "tone": {
+      "guarded": "",
+      "raw": ""
+    },
+    "zero_1600": {
+      "guarded": "",
+      "raw": "Yeah."
+    },
+    "zero_16000": {
+      "guarded": "",
+      "raw": ""
+    },
+    "zero_80000": {
+      "guarded": "",
+      "raw": ""
+    }
+  },
+  "base": {
+    "noise": {
+      "guarded": "",
+      "raw": ""
+    },
+    "tone": {
+      "guarded": "",
+      "raw": ""
+    },
+    "zero_1600": {
+      "guarded": "",
+      "raw": "Yeah."
+    },
+    "zero_16000": {
+      "guarded": "",
+      "raw": ""
+    },
+    "zero_80000": {
+      "guarded": "",
+      "raw": ""
+    }
+  }
+}

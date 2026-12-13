@@ -1,0 +1,139 @@
+{
+  "cuda_dev": {
+    "en": {
+      "base": {
+        "any_comma_period_question_exclamation": 24,
+        "count": 24,
+        "final_mark": 21,
+        "uppercase_initial": 24
+      },
+      "full": {
+        "any_comma_period_question_exclamation": 13,
+        "count": 24,
+        "final_mark": 13,
+        "uppercase_initial": 13
+      },
+      "quarter": {
+        "any_comma_period_question_exclamation": 24,
+        "count": 24,
+        "final_mark": 21,
+        "uppercase_initial": 24
+      }
+    },
+    "pt": {
+      "base": {
+        "any_comma_period_question_exclamation": 17,
+        "count": 24,
+        "final_mark": 13,
+        "uppercase_initial": 19
+      },
+      "full": {
+        "any_comma_period_question_exclamation": 0,
+        "count": 24,
+        "final_mark": 0,
+        "uppercase_initial": 0
+      },
+      "quarter": {
+        "any_comma_period_question_exclamation": 14,
+        "count": 24,
+        "final_mark": 11,
+        "uppercase_initial": 19
+      }
+    }
+  },
+  "cuda_holdout": {
+    "en": {
+      "adapted": {
+        "any_comma_period_question_exclamation": 100,
+        "count": 100,
+        "final_mark": 95,
+        "uppercase_initial": 100
+      },
+      "base": {
+        "any_comma_period_question_exclamation": 100,
+        "count": 100,
+        "final_mark": 95,
+        "uppercase_initial": 100
+      }
+    },
+    "pt": {
+      "adapted": {
+        "any_comma_period_question_exclamation": 46,
+        "count": 100,
+        "final_mark": 29,
+        "uppercase_initial": 85
+      },
+      "base": {
+        "any_comma_period_question_exclamation": 61,
+        "count": 100,
+        "final_mark": 42,
+        "uppercase_initial": 88
+      }
+    }
+  },
+  "cuda_transfer": {
+    "brazilian": 16,
+    "nurc": 100,
+    "partner": 16
+  },
+  "language": {
+    "en": {
+      "auto": {
+        "any_comma_period_question_exclamation": 24,
+        "count": 24,
+        "final_mark": 21,
+        "uppercase_initial": 24
+      },
+      "fixed": {
+        "any_comma_period_question_exclamation": 24,
+        "count": 24,
+        "final_mark": 21,
+        "uppercase_initial": 24
+      }
+    },
+    "pt": {
+      "auto": {
+        "any_comma_period_question_exclamation": 16,
+        "count": 24,
+        "final_mark": 13,
+        "uppercase_initial": 19
+      },
+      "fixed": {
+        "any_comma_period_question_exclamation": 17,
+        "count": 24,
+        "final_mark": 13,
+        "uppercase_initial": 19
+      }
+    }
+  },
+  "s3": {
+    "en": {
+      "adapted": {
+        "any_comma_period_question_exclamation": 94,
+        "count": 100,
+        "final_mark": 89,
+        "uppercase_initial": 95
+      },
+      "base": {
+        "any_comma_period_question_exclamation": 100,
+        "count": 100,
+        "final_mark": 95,
+        "uppercase_initial": 100
+      }
+    },
+    "pt": {
+      "adapted": {
+        "any_comma_period_question_exclamation": 20,
+        "count": 100,
+        "final_mark": 15,
+        "uppercase_initial": 58
+      },
+      "base": {
+        "any_comma_period_question_exclamation": 61,
+        "count": 100,
+        "final_mark": 42,
+        "uppercase_initial": 88
+      }
+    }
+  }
+}

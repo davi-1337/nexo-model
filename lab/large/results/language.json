@@ -1,0 +1,109 @@
+{
+  "en": {
+    "auto": {
+      "audio_seconds": 188.845,
+      "cer": 0.002459592410400562,
+      "char_edits": 7,
+      "chars": 2846,
+      "clips": 24,
+      "deletions": 0,
+      "empty": 0,
+      "insertions": 0,
+      "p50_p95_p99_ms": [
+        149.45172899979298,
+        390.31934635002,
+        429.88508072978675
+      ],
+      "readers": 20,
+      "rtf": 0.022885825015217326,
+      "substitutions": 4,
+      "wer": 0.007476635514018692,
+      "word_edits": 4,
+      "words": 535
+    },
+    "fixed": {
+      "audio_seconds": 188.845,
+      "cer": 0.002459592410400562,
+      "char_edits": 7,
+      "chars": 2846,
+      "clips": 24,
+      "deletions": 0,
+      "empty": 0,
+      "insertions": 0,
+      "p50_p95_p99_ms": [
+        149.3868540001131,
+        376.80760634993914,
+        393.68100484018214
+      ],
+      "readers": 20,
+      "rtf": 0.022588929847234308,
+      "substitutions": 4,
+      "wer": 0.007476635514018692,
+      "word_edits": 4,
+      "words": 535
+    },
+    "paired": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_wer": 0.0,
+      "tied": 24
+    }
+  },
+  "protocol": "1af45b5d853fcf9c0f0cf022cd33fdbe7cd101efbc99e1084ba7046374fde10a",
+  "pt": {
+    "auto": {
+      "audio_seconds": 398.29,
+      "cer": 0.01517540402049665,
+      "char_edits": 77,
+      "chars": 5074,
+      "clips": 24,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 7,
+      "p50_p95_p99_ms": [
+        322.5778750002064,
+        401.42530009993607,
+        402.68864906984163
+      ],
+      "readers": 4,
+      "rtf": 0.019358318476486235,
+      "substitutions": 20,
+      "wer": 0.03777777777777778,
+      "word_edits": 34,
+      "words": 900
+    },
+    "fixed": {
+      "audio_seconds": 398.29,
+      "cer": 0.01517540402049665,
+      "char_edits": 77,
+      "chars": 5074,
+      "clips": 24,
+      "deletions": 7,
+      "empty": 0,
+      "insertions": 7,
+      "p50_p95_p99_ms": [
+        319.47420799997417,
+        406.72207854968286,
+        409.25293067980874
+      ],
+      "readers": 4,
+      "rtf": 0.019398870996009655,
+      "substitutions": 20,
+      "wer": 0.03777777777777778,
+      "word_edits": 34,
+      "words": 900
+    },
+    "paired": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "delta_wer": 0.0,
+      "tied": 24
+    }
+  },
+  "raw": "8baf276e7e851911c61f6fd5a4f4869804b9a2028d27b52ff50669acab4555d1",
+  "s3": "50ccb9a9ea264cf72387a9d4b928c63db9e6a51a1ea22b3fc62ed46119dc35d8"
+}

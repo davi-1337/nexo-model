@@ -1,0 +1,29 @@
+{
+  "arch": "arm64",
+  "audio_hours": 3.9920956944444446,
+  "base_sha256": "0e03a5993d6eea43b07ee2dcc772b0e4cef5bb227257dacc24bf289387d49186",
+  "config": {
+    "alpha": 16,
+    "batch": 4,
+    "clip_norm": 1.0,
+    "lr": 0.0005,
+    "optimizer": "Adam",
+    "per_language": 512,
+    "rank": 8,
+    "seed": 137
+  },
+  "frozen_sha256": "57df040ecca903c4bdbd28ab979d19568f7965910b8f535668625b829a091fe6",
+  "initial_sha256": "5f2d8a60996ae0c1ed68cf7cb8fc3b9e6735911e360b52ef1f417a2eec3047d0",
+  "mac": "26.7",
+  "manifest_sha256": "08f2c53bc78af3c4199f8653bfb32b766e7edfd734446ddd4a09aac5aecb8348",
+  "sources": {
+    "corpus.py": "10ad80a1c50d8ed26b45b30fd41fbdcb90038cce1cc47d723eb4cb904569cf0a",
+    "model.py": "78bf4e3389954d1d59c4cf3056e9d5115ea103b8f82eb2a50f56206887b4ece1",
+    "speech-protocol.md": "b2a63e7a9e9223fd9a3ae65d4b9528292a1440ffd222a96212dc51bc6b1cfe50",
+    "train.py": "540f411c977b3623d1a92935abdba8f4e729f5c7534c5aae98d75436958c5909",
+    "uv.lock": "795fdd012e003a825dab32fcfe81771c4d234dc87f91dfdae431d0f163a610bd"
+  },
+  "steps": 256,
+  "total": 37282956,
+  "trainable": 98304
+}

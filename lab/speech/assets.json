@@ -1,0 +1,126 @@
+{
+  "weights/config.json": {
+    "url": "https://huggingface.co/mlx-community/whisper-tiny-mlx/resolve/6caf9c55601caafbe6508a8b0d216bdf4783c4e8/config.json",
+    "sha256": "aaff20ce8f69beddee3fe0cc1e08f4e92f58586cb9f12ba00a6f73cbfec1cb1c"
+  },
+  "weights/weights.npz": {
+    "url": "https://huggingface.co/mlx-community/whisper-tiny-mlx/resolve/6caf9c55601caafbe6508a8b0d216bdf4783c4e8/weights.npz",
+    "sha256": "0e03a5993d6eea43b07ee2dcc772b0e4cef5bb227257dacc24bf289387d49186"
+  },
+  "raw/accents.csv": {
+    "url": "https://raw.githubusercontent.com/freds0/BRSpeech-Dataset/131ac8e0505a4d9487a77bb582ea2652976c81bd/resources/accent_por_locutor.csv",
+    "sha256": "e4858e45715bf6b286f7ac2b97fba4800c75290eff5bb233defddec8a3745058"
+  },
+  "raw/pt-train.txt": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/transcripts.txt",
+    "sha256": "5051ed1548ce26af2527386c7f432adfe272b04a93624be352f9dae123bfda40"
+  },
+  "raw/10107_12266_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/10107_12266_000.tar.gz",
+    "sha256": "9acacc90f665903b1a6c72d931eb1433d536aa7eac47d2030788e2d45efb041f"
+  },
+  "raw/12249_8708_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/12249_8708_000.tar.gz",
+    "sha256": "7ddc20ec0bc86782ceddebbe69e7d5448756d4d1bd89824b5e3ebfa2e2f65b84"
+  },
+  "raw/2959_2564_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/2959_2564_000.tar.gz",
+    "sha256": "e3874b761a3809d218770e38ff9d5ce941a6622bb988300cc16a342f8cd790ab"
+  },
+  "raw/2961_4041_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/2961_4041_000.tar.gz",
+    "sha256": "47d6c774d0a53e63fe94b7a4362d0f74ac36fee0ec3292b68908c7a8d31c61ce"
+  },
+  "raw/4367_3848_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/4367_3848_000.tar.gz",
+    "sha256": "e1f72fe78e52736fdb25be48a74d2f26b85d9531413121468199b589e8c1aee7"
+  },
+  "raw/4778_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/4778_3962_000.tar.gz",
+    "sha256": "2bded964812d2417f5cb2d98c71af0151fe7503a563ecc01595797e02f3fd3ea"
+  },
+  "raw/4783_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/4783_3962_000.tar.gz",
+    "sha256": "321990cbffef50cf9eb1e98229987532a767bea83ae32ade614d5944660fb478"
+  },
+  "raw/4801_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/4801_3962_000.tar.gz",
+    "sha256": "123947c0ddaff859073883d382f0b6580f38babd2ec6793fa53b0fec4e43e1e2"
+  },
+  "raw/5025_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5025_3962_000.tar.gz",
+    "sha256": "708ea843ad9df9cf2d69c9f1063660d69ee6ce2f3ee75e3763959f6f84369a38"
+  },
+  "raw/5068_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5068_3962_000.tar.gz",
+    "sha256": "84b7bdb2481479488fe1153457f91280d3a98f018a3562d4a2f67f8b00ce0a8d"
+  },
+  "raw/5103_3962_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5103_3962_000.tar.gz",
+    "sha256": "fdf0215c6643bf5640736688be6b7fc9e6256f2d3d83e49ac8755288f007a4fa"
+  },
+  "raw/5677_4744_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5677_4744_000.tar.gz",
+    "sha256": "2c8816875191eec3ed1139f516315c8d24ad612f32dd49c2ea27a87f0e4f218c"
+  },
+  "raw/5705_4744_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5705_4744_000.tar.gz",
+    "sha256": "af37f9c0f4fac19653aac27b4bca74eb4877224db11de08e942cc61de005ad3c"
+  },
+  "raw/5888_4811_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/5888_4811_000.tar.gz",
+    "sha256": "94a4fdf01e1647ac154e9c99609967a0f5d792192c2e43f968b25901cb04ec69"
+  },
+  "raw/6207_5270_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/6207_5270_000.tar.gz",
+    "sha256": "d3a3a9e13cfc798fd352a53470865e37230ee7c59b80387b0759a449912f1085"
+  },
+  "raw/9351_9163_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/train/audio/9351_9163_000.tar.gz",
+    "sha256": "46e402f58c5c76ee2cef6c99a385ddbfdc1e920d2b351664a7e00b2c843ac873"
+  },
+  "raw/pt-dev.txt": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/transcripts.txt",
+    "sha256": "50df628ad0425311fcf05ab84d0cf444ad228dac50fde84e6a0c81d0f5dabb0f"
+  },
+  "raw/11995_10229_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/11995_10229_000.tar.gz",
+    "sha256": "b5e84d122c45946d4374990928fa2c0e56ee55f57a0753e634a91a48d84b50da"
+  },
+  "raw/12707_10229_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/12707_10229_000.tar.gz",
+    "sha256": "858228a4bc97c27af2f0a8dcfd0912f67d5f1901bb7cfec7b65d98213c3df9b5"
+  },
+  "raw/12710_10229_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/12710_10229_000.tar.gz",
+    "sha256": "fa538092e094ed5f26cfc73fe7b4d4be45ccc257a3ff9da06af441f6b8896855"
+  },
+  "raw/13069_13511_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/13069_13511_000.tar.gz",
+    "sha256": "9e6228da746a556767a1e0bf9d3aee1d3dc3d2780fa2dd6b157c913286f93457"
+  },
+  "raw/4067_3313_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/4067_3313_000.tar.gz",
+    "sha256": "134a5fc98e7ec69ec393659dbf538cd4c6d1c77863dc272b94e93122e830d00b"
+  },
+  "raw/5417_3702_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/5417_3702_000.tar.gz",
+    "sha256": "f3ef5b091c6ff5687122c033f35d3c36e7fb89361a32ef3762ffc083c3cf60c1"
+  },
+  "raw/6566_5323_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/6566_5323_000.tar.gz",
+    "sha256": "883989f3227ec8de06f0fb7a84dba6c99549f4f301d295e61567c8de65767302"
+  },
+  "raw/8655_6390_000.tar.gz": {
+    "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve/2e83e61823b4c47dcbcb1980bb88601274127609/data/mls_portuguese/dev/audio/8655_6390_000.tar.gz",
+    "sha256": "908156909e3d8467353ea2ad4a1fb76556d83e20f46a923ddaebaa8351a4fd6f"
+  },
+  "raw/en-train-0.parquet": {
+    "url": "https://huggingface.co/datasets/openslr/librispeech_asr/resolve/71cacbfb7e2354c4226d01e70d77d5fca3d04ba1/all/train.clean.100/0000.parquet",
+    "sha256": "3098c6e44d1d49f8c62bd123775f1c492bda2cabd80f3ee70fe7800572371401"
+  },
+  "raw/en-dev-0.parquet": {
+    "url": "https://huggingface.co/datasets/openslr/librispeech_asr/resolve/71cacbfb7e2354c4226d01e70d77d5fca3d04ba1/all/validation.clean/0000.parquet",
+    "sha256": "c816e936fed8b83d5e3de28795bff1bcd3b46b3f1a5815bad4395d20186a9770"
+  }
+}

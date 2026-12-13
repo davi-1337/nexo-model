@@ -1,0 +1,44 @@
+{
+  "brazilian": {
+    "blocked": 0,
+    "cer": 0.07271597265382225,
+    "char_edits": 117,
+    "chars": 1609,
+    "deletions": 15,
+    "empty": 0,
+    "insertions": 7,
+    "ms_p50_p95_p99": [
+      148.85079149985359,
+      296.46164549990317,
+      304.7552954999901
+    ],
+    "n": 16,
+    "rtf": 0.02058081999150498,
+    "samples": 2076641,
+    "substitutions": 14,
+    "wer": 0.1,
+    "word_edits": 36,
+    "words": 360
+  },
+  "partner": {
+    "blocked": 0,
+    "cer": 0.0612878200155159,
+    "char_edits": 79,
+    "chars": 1289,
+    "deletions": 13,
+    "empty": 0,
+    "insertions": 3,
+    "ms_p50_p95_p99": [
+      123.86662499989143,
+      249.83143749989267,
+      289.7495875002505
+    ],
+    "n": 16,
+    "rtf": 0.0212509781635557,
+    "samples": 1737280,
+    "substitutions": 6,
+    "wer": 0.07885304659498207,
+    "word_edits": 22,
+    "words": 279
+  }
+}

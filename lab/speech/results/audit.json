@@ -1,0 +1,108 @@
+{
+  "app": {
+    "en": {
+      "fast": {
+        "exact": 61,
+        "non_latin_letter_clips": 0,
+        "wer": 0.036077705827937095,
+        "word_edits": 78,
+        "words": 2162
+      }
+    },
+    "pt": {
+      "fast": {
+        "exact": 15,
+        "non_latin_letter_clips": 0,
+        "wer": 0.09046849757673667,
+        "word_edits": 280,
+        "words": 3095
+      }
+    }
+  },
+  "audit_sha256": "5de3e0d847d5ce2bcc36e9837a66161528956dd79ff5d4ce3af4ac7e2857a42f",
+  "dev": {
+    "en": {
+      "step128": {
+        "exact": 9,
+        "non_latin_letter_clips": 0,
+        "wer": 0.09158878504672897,
+        "word_edits": 49,
+        "words": 535
+      },
+      "step256": {
+        "exact": 11,
+        "non_latin_letter_clips": 0,
+        "wer": 0.08971962616822429,
+        "word_edits": 48,
+        "words": 535
+      },
+      "tiny": {
+        "exact": 13,
+        "non_latin_letter_clips": 0,
+        "wer": 0.0691588785046729,
+        "word_edits": 37,
+        "words": 535
+      }
+    },
+    "pt": {
+      "step128": {
+        "exact": 0,
+        "non_latin_letter_clips": 0,
+        "wer": 0.3322222222222222,
+        "word_edits": 299,
+        "words": 900
+      },
+      "step256": {
+        "exact": 0,
+        "non_latin_letter_clips": 1,
+        "wer": 0.31222222222222223,
+        "word_edits": 281,
+        "words": 900
+      },
+      "tiny": {
+        "exact": 0,
+        "non_latin_letter_clips": 0,
+        "wer": 0.25666666666666665,
+        "word_edits": 231,
+        "words": 900
+      }
+    }
+  },
+  "holdout": {
+    "en": {
+      "adapted": {
+        "exact": 29,
+        "non_latin_letter_clips": 0,
+        "wer": 0.10869565217391304,
+        "word_edits": 235,
+        "words": 2162
+      },
+      "tiny": {
+        "exact": 39,
+        "non_latin_letter_clips": 0,
+        "wer": 0.08556891766882516,
+        "word_edits": 185,
+        "words": 2162
+      }
+    },
+    "pt": {
+      "adapted": {
+        "exact": 1,
+        "non_latin_letter_clips": 5,
+        "wer": 0.35605815831987075,
+        "word_edits": 1102,
+        "words": 3095
+      },
+      "tiny": {
+        "exact": 1,
+        "non_latin_letter_clips": 0,
+        "wer": 0.30080775444264946,
+        "word_edits": 931,
+        "words": 3095
+      }
+    }
+  },
+  "source_bytes": 1392377739,
+  "step_seconds": 14.485816625997359,
+  "tokens": 48613
+}
