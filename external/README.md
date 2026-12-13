@@ -34,6 +34,20 @@ I regraded the eight sets of [released predictions](https://github.com/AbhishekB
 
 The final four entries compare prompts within two model families. The 374 authored examples represent one annotator's judgments. The paper also includes 28 unreleased rows. The 123-case public benchmark overlaps this set. I counted each public example once. C missed 178 required edits and changed five clean inputs, enough to rule out automatic use. A future comparison needs an independent test because these results motivated model development.
 
+## Could the training text explain that change?
+
+I checked all 374 public test records against the 2,714 fitting examples and 623 validation examples used for C. I compared inputs with inputs and primary answers with primary answers after folding case and collapsing whitespace. One test input and one reference normalized to empty. No nonempty string matched, even at a RapidFuzz ratio of 90 or above. This check cannot exclude semantic or template overlap. Of 44 fictional test personas, 34 also appear in fitting and nine in validation. None of this establishes what a pretrained language model saw.
+
+To estimate how sensitive the results were to the mix of writing styles I resampled fictional personas 10,000 times with replacement, preserving all paired outcomes for each persona. The seed was 20261213. Each clean and required-edit subset has 42 groups. Damage uses all 44. Intervals are the middle 95% of the paired bootstrap estimates, in percentage points. They describe this authored collection and do not provide uncertainty over speakers or people using dictation.
+
+| C minus baseline | Clean retained ↑ | Required edits correct ↑ | Damage flags ↓ |
+|---|---:|---:|---:|
+| Copy | −2.72 [−5.37, −0.59] | +6.32 [+2.53, +9.62] | +1.07 [+0.23, +2.31] |
+| Ungated C | +11.41 [+6.42, +17.95] | −7.37 [−12.14, −3.83] | −7.49 [−11.17, −4.80] |
+| flow-ft | +8.15 [+4.55, +12.65] | −41.05 [−48.20, −32.91] | −8.56 [−11.84, −5.77] |
+
+Run `uv run --locked --offline python -m external.compare` after generating C's outputs below. To score another frozen run on the same rows add `--predictions FILE --frozen SHA256`, with one JSON object containing `id` and `text` per line. The runner checks the full file digest and requires every test ID exactly once.
+
 ## What happens when the input comes from speech?
 
 I scored the supplied oral text against the cleaned target in all 917 AASR-Bench records. Mean character distance is the arithmetic mean of Levenshtein distance divided by target length, preserving case, spaces and punctuation. Lower is better. Valid alternative wordings may score poorly. The Chinese rows are an out-of-language control.
@@ -43,7 +57,7 @@ I scored the supplied oral text against the cleaned target in all 917 AASR-Bench
 | English oral text, 407 | 0.403962 | 0.403311 | 0.402501 | 0.379927 |
 | Chinese oral text, 510 | 0.568000 | 0.568000 | 0.568000 | 0.567858 |
 
-I replayed the first five English recordings in file order from each of eight English scenes. Raw Whisper Base and its output edited by B both scored 0.228245 mean distance to the clean text, with two exact matches each. B requested 23 reviews. No recordings were skipped. [Jiang et al., Tables 3 and 12](https://arxiv.org/pdf/2607.28175) use 6,637 rubric questions, Gemma-4-31B-IT and majority voting. Their Qwen3-ASR-1.7B setup scores 79.95 Overall with the 1B refiner and 83.42 with the 4B refiner. These judge scores cannot be inferred from character distance.
+The paper reports that 16.36% of the full benchmark was recorded manually and the rest synthesized. I did not infer individual recording provenance. I replayed the first five English recordings in file order from each of eight English scenes. Raw Whisper Base and its output edited by B both scored 0.228245 mean distance to the clean text, with two exact matches each. B requested 23 reviews. No recordings were skipped. [Jiang et al., Tables 3 and 12](https://arxiv.org/pdf/2607.28175) use 6,637 rubric questions, Gemma-4-31B-IT and majority voting. Their Qwen3-ASR-1.7B setup scores 79.95 Overall with the 1B refiner and 83.42 with the 4B refiner. These judge scores cannot be inferred from character distance.
 
 For Brazilian Portuguese I used the first complete row group of shard zero, 100 spontaneous NURC-SP recordings totaling 709.114 seconds. No empty or discarded output. I case-folded text and extracted Unicode word runs. I computed unit-cost word edits per clip, then divided the sum by the 1,915 reference words. I checked the published index by reference text and duration before joining the [authors’ outputs](https://github.com/nilc-nlp/tarsila-asr/tree/2996a60ca6ba17064eb508f0f010405030979f71/h100) by ID. Only the Small systems ran here. The other two rows rescore published predictions.
 

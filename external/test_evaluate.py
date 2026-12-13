@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from external import evaluate
+from external import compare, evaluate
 
 
 class Metrics(unittest.TestCase):
@@ -31,6 +31,20 @@ class Metrics(unittest.TestCase):
                 path.write_bytes(b"different")
                 with self.assertRaises(ValueError):
                     evaluate.checked("file")
+
+    def test_complete_predictions_only(self):
+        row = {"id":"x", "text":"ok"}
+        with self.assertRaises(ValueError):
+            compare.keyed([row, row], {"x"}, "text")
+        with self.assertRaises(ValueError):
+            compare.keyed([row], {"x", "y"}, "text")
+        with self.assertRaises(ValueError):
+            compare.keyed([row], {"x"}, "wrong")
+        self.assertEqual(compare.keyed([row], {"x"}, "text"), {"x":"ok"})
+
+    def test_clustered_interval(self):
+        result = compare.interval([("p1", 1), ("p1", 1), ("p2", 1)], 100)
+        self.assertEqual(result, dict(groups=2, delta_pp=100, low=100, high=100))
 
     def test_average_per_reference(self):
         self.assertAlmostEqual(evaluate.distance([("abc", "ab"), ("b", "b")]), 0.25)
