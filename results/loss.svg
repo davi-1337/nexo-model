@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="413" viewBox="0 0 950 413" role="img"><title>Loss during training</title>
+<rect width="950" height="413" fill="#091923" rx="18"/>
+<text x="35" y="45" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#edfbff" text-anchor="start">Loss during training</text>
+<text x="35" y="79" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#a7c7d1" text-anchor="start">Mean assistant-token loss on the sampled update, logarithmic scale</text>
+<path d="M110 115 L900 115" stroke="#24404c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="94" y="121" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="end">1</text>
+<path d="M110 170 L900 170" stroke="#24404c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="94" y="176" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="end">0.1</text>
+<path d="M110 225 L900 225" stroke="#24404c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="94" y="231" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="end">0.01</text>
+<path d="M110 280 L900 280" stroke="#24404c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="94" y="286" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="end">0.001</text>
+<path d="M110 335 L900 335" stroke="#24404c" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="94" y="341" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="end">0.0001</text>
+<text x="110.0" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">1</text>
+<text x="210.14084507042253" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">10</text>
+<text x="321.40845070422534" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">20</text>
+<text x="432.67605633802816" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">30</text>
+<text x="543.943661971831" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">40</text>
+<text x="655.2112676056338" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">50</text>
+<text x="766.4788732394367" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">60</text>
+<text x="900.0" y="364" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="middle">72</text>
+<text x="500" y="397" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#a7c7d1" text-anchor="middle">Optimizer step</text>
+<path d="M555 37 L582 37" stroke="#6df1ce" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="593" y="43" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#6df1ce" text-anchor="start">Rank 8</text>
+<path d="M110.0 132.0 L210.1 149.8" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M210.1 149.8 L321.4 156.1" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M321.4 156.1 L432.7 243.5" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M432.7 243.5 L543.9 197.2" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M543.9 197.2 L655.2 236.4" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M655.2 236.4 L766.5 195.2" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M766.5 195.2 L877.7 202.0" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M877.7 202.0 L900.0 258.5" stroke="#6df1ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="110.0" cy="132.0" r="4" fill="#6df1ce"/>
+<circle cx="210.1" cy="149.8" r="4" fill="#6df1ce"/>
+<circle cx="321.4" cy="156.1" r="4" fill="#6df1ce"/>
+<circle cx="432.7" cy="243.5" r="4" fill="#6df1ce"/>
+<circle cx="543.9" cy="197.2" r="4" fill="#6df1ce"/>
+<circle cx="655.2" cy="236.4" r="4" fill="#6df1ce"/>
+<circle cx="766.5" cy="195.2" r="4" fill="#6df1ce"/>
+<circle cx="877.7" cy="202.0" r="4" fill="#6df1ce"/>
+<circle cx="900.0" cy="258.5" r="4" fill="#6df1ce"/>
+<path d="M700 37 L727 37" stroke="#ffc676" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="738" y="43" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#ffc676" text-anchor="start">Targeted rank 16</text>
+<path d="M110.0 126.9 L210.1 167.0" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M210.1 167.0 L321.4 186.3" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M321.4 186.3 L432.7 227.7" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M432.7 227.7 L543.9 228.5" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M543.9 228.5 L655.2 234.6" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M655.2 234.6 L766.5 227.3" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M766.5 227.3 L877.7 244.4" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M877.7 244.4 L900.0 293.4" stroke="#ffc676" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="110.0" cy="126.9" r="4" fill="#ffc676"/>
+<circle cx="210.1" cy="167.0" r="4" fill="#ffc676"/>
+<circle cx="321.4" cy="186.3" r="4" fill="#ffc676"/>
+<circle cx="432.7" cy="227.7" r="4" fill="#ffc676"/>
+<circle cx="543.9" cy="228.5" r="4" fill="#ffc676"/>
+<circle cx="655.2" cy="234.6" r="4" fill="#ffc676"/>
+<circle cx="766.5" cy="227.3" r="4" fill="#ffc676"/>
+<circle cx="877.7" cy="244.4" r="4" fill="#ffc676"/>
+<circle cx="900.0" cy="293.4" r="4" fill="#ffc676"/>
+</svg>

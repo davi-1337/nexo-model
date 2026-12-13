@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="308" viewBox="0 0 950 308" role="img"><title>How the proposal gate edits a correction</title>
+<rect width="950" height="308" fill="#091923" rx="18"/>
+<text x="35" y="44" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#edfbff" text-anchor="start">How the proposal gate edits a correction</text>
+<text x="35" y="83" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#6df1ce" text-anchor="start">The invoice is $10, sorry, $12.</text>
+<rect x="35" y="114" width="196" height="92" rx="10" fill="#10343c"/>
+<text x="48" y="148" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#edfbff" text-anchor="start">Find spans</text>
+<text x="48" y="179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="start">$10   /   sorry   /   $12</text>
+<path d="M236 160 L258 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M253 155 L258 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M253 165 L258 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="264" y="114" width="196" height="92" rx="10" fill="#10343c"/>
+<text x="277" y="148" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#edfbff" text-anchor="start">Check types</text>
+<text x="277" y="179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="start">Both amounts use $</text>
+<path d="M465 160 L487 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M482 155 L487 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M482 165 L487 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="493" y="114" width="196" height="92" rx="10" fill="#10343c"/>
+<text x="506" y="148" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#edfbff" text-anchor="start">Score the edit</text>
+<text x="506" y="179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="start">Sum active weights</text>
+<path d="M694 160 L716 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M711 155 L716 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M711 165 L716 160" stroke="#6df1ce" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="722" y="114" width="196" height="92" rx="10" fill="#10343c"/>
+<text x="735" y="148" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#edfbff" text-anchor="start">Recheck</text>
+<text x="735" y="179" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#a7c7d1" text-anchor="start">Look for ambiguity</text>
+<text x="35" y="251" font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#6df1ce" text-anchor="start">The invoice is $12.</text>
+<text x="35" y="282" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#a7c7d1" text-anchor="start">Unresolved corrections return the original transcript for review.</text>
+</svg>

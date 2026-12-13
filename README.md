@@ -1,62 +1,71 @@
-# Nexo model lab
+# Dizfio
 
-On an M4 Pro, the adapter changed “Se der, imprime 61, quer dizer, 10 etiquetas” to “Se der, imprime 10 etiquetas.” The untuned model translated it and retained both numbers. On another input the adapter changed “Até agora li 30 capítulos.” into “Ainda não li 30 capítulos.” That reversal blocks automatic insertion.
+I gave my dictation editor a sentence that needed no editing.
 
-This repository trains a research editor for dictation. The [app](https://github.com/davi-1337/nexo) runs independently. Its runtime does not load this experimental adapter.
+> Até agora li 30 capítulos.<br>
+> *I've read 30 chapters so far.*
 
-## Five-minute local run
+It gave me this.
 
-Use Apple Silicon with MLX Metal, Python 3.12, Make, uv and at least 3 GB free. The initial 890 MB model download depends on bandwidth. We tested macOS 26.7 on an M4 Pro with 24 GiB. No microphone or login is needed.
+> Ainda não li 30 capítulos.<br>
+> *I haven't read 30 chapters yet.*
+
+The number survived. My first check for wrong numbers passed.
+
+This was a text test, so I couldn't blame the speech recognizer. I turned down the strength of the adapter I'd trained and ran the exact same input again.
+
+| LoRA scale | What came back |
+|---:|---|
+| 10 | Ainda não li 30 capítulos. |
+| 7.5 | Ainda não li 30 capítulos. |
+| 5 | Ainda li 30 capítulos. |
+| 2.5 | Até agora li 30 capítulos. |
+
+So why not leave it at 2.5? On the same 30 English development examples, the average fraction of characters I'd have to edit went from 4.54% to 9.81%. I also caught the model greeting the person who was dictating.
+
+**Dizfio** is the experimental editor for [Nexo](https://github.com/davi-1337/nexo). The name comes from *diz*, “say”, and *o fio da ideia*, the thread of a thought. The repository contains two attempts to follow that thread. One rewrites the message. The other has to point at the part it wants to change.
+
+Neither has earned automatic insertion. The [original Nexo-1 adapter](https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f) stays available to reproduce the bug. The newer weights stay local.
+
+## Try the smaller experiment
+
+I tested this on an M4 Pro with 24 GiB of memory, macOS 26.7, Apple Command Line Tools, Swift 6.3.3 and uv. You need no microphone, account, speech model or sibling checkout. The first command after cloning downloads the locked Python dependencies. The remaining steps work offline.
 
 ```sh
 git clone https://github.com/davi-1337/nexo-model
 cd nexo-model
-make setup
-make doctor fixtures test
-make baseline train-smoke train evaluate export verify-release
-uv run --offline python compare.py .local/q25-dev.json .local/export-dev.json
+uv sync --locked
+make dizfio
+echo '"The invoice is $10, sorry, $12."' | .local/v2/portable/dizfio
+make check-dizfio benchmark2
 ```
 
-Only setup downloads dependencies and the pinned base. Each training target writes to its own directory beneath .local. The default evaluation uses development text. Inspect .local/export/manifest.json, freeze its adapters.safetensors hash, then explicitly run:
+The result includes `"text":"The invoice is $12."`, a review decision and local processing time. Replace the sentence with a JSON string of your own. Use a disposable example since shell history can keep what you type. The tool writes its result to standard output.
 
-```sh
-make bench FROZEN=$(shasum -a 256 .local/export/adapters.safetensors | cut -d ' ' -f1)
-```
+![An invoice correction passes through span extraction, type checking, scoring and review](results/gate.svg)
 
-This public benchmark is synthetic. There is no private challenge data here. Inspect .local/export-bench.json for individual predictions. The native app does not support the MLX research adapter. To roll back, keep using the deterministic editor. Deleting this checkout removes the run artifacts. uv and Hugging Face may also keep shared download caches.
+The first gate has **134 learned coefficients**. I generate possible edits in Swift, label them by comparing the edited versions to the intended text and fit a logistic regression in Python. The compiled Swift editor sums a few weights and checks a threshold. It can run without Python once built. The second experiment adds 19 weights to help decide when to ask for review.
 
-## What runs
+## What changed?
 
-```text
-original templates → family splits → training chats → frozen int4 base + LoRA
-                                      dev prompts → greedy generation
-                                                      ↓
-                           full references ← numeric + edit-distance scorer
-                                                      ↓
-                       hash-checked adapter → fresh process → public benchmark
-```
+I moved from ten training templates about quantities to 38 families covering questions, corrections, unfinished thoughts and other things that went wrong in the first run. On the original example, both new language model adapters left the sentence alone. On a different example, one confidently deleted a correction and left a wooden box that was meant to be metal.
 
-- [Technical report](docs/report.md), [training and failure analysis](docs/research.md), [model card](docs/model.md)
-- [NexoCorpus](docs/NexoCorpus.md) and [NexoBench](docs/NexoBench.md) describe the rights, splits and annotation policy. Original synthetic rows are CC0-1.0. Original code uses [Apache-2.0](LICENSE).
-- [Exchange contract](schema/golden.json) v1 uses segment IDs and monotonic milliseconds. Run `make doctor` for positive and negative validation.
+![Exact text matches on the same 90 synthetic development cases](results/matches.svg)
 
-For an optional comparison download the extra candidates with `HF_HUB_DISABLE_XET=1 uv run --locked python fetch.py q3 q35 refiner`, then run `make screen`. These screens use the first eight development rows. They do not reproduce upstream speech pipelines.
+Look at the last row. I removed the learned decision entirely and let the editor apply every proposal that passed its structural checks. I got the same score. I repeated that comparison on 102 public test cases. The two versions both matched 80. Neither asked for clarification on the three ambiguous cases.
 
-If model files are missing, reconnect and repeat setup. On a digest mismatch restore the pinned files and regenerate the export from a trusted run. Do not use an unchecked checkpoint. If the Metal check fails, confirm that Python and uv are native arm64 processes. No CPU training result has been validated.
+The extra review model caught two of six ambiguous messages on a fresh 93-case test. It missed the other four. [The experiments](docs/dizfio.md) cover the training curves, grouped uncertainty, what the controls ruled out and the remaining failures.
 
-See [contributing](CONTRIBUTING.md), [security](SECURITY.md), [changes](CHANGELOG.md) and [notices](NOTICE).
+## What happens with audio?
 
-## Public artifacts
+In the [app replay](https://github.com/davi-1337/nexo/blob/main/docs/audio.md), a synthetic speaker says “The concert is on Wednesday. Actually, Saturday.” At 3.2 seconds Whisper heard “Act truly”. At 3.6 seconds the transcript read “The concert is on Wednesday. Actually, Saturday.” Nexo's native editor showed “The concert is on Saturday.” That run used the app's existing rules. The model comparisons above start with synthetic text.
 
-- [NexoCorpus v1](https://huggingface.co/datasets/davia1337/NexoCorpus/tree/cda8f3baecebdafb372518aeade151f00a0653a1)
-- [NexoBench v1](https://huggingface.co/datasets/davia1337/NexoBench/tree/5856013ac2de8d89cd20d8872170b2090d5e0c35)
-- [Nexo-1](https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f) is a research adapter for MLX only. Review every output. Never route it to automatic insertion.
+## Reproduce the work
 
-Browse the [collection](https://huggingface.co/collections/davia1337/nexo-6b1ec4c7d1e2f4a43caed343). To skip training and evaluate the published checkpoint in a fresh checkout after setup and fixtures:
+- [NexoCorpus and NexoBench](docs/data2.md) explain the scenario splits, negative examples, licensing, speech controls and scoring. [Hub collection](https://huggingface.co/collections/davia1337/nexo-6b1ec4c7d1e2f4a43caed343)
+- [Training and evaluation](docs/dizfio.md) include the larger model runs, [measured scores](results/development.csv), [research log](docs/research.md) and [frozen protocol](docs/study2.md).
+- [Original quickstart](README.v1.md) reproduces Nexo-1, its [model card](docs/model.md) and the [first pilot](docs/report.md). The [exchange contract](schema/golden.json) is independent of the corpus version.
 
-```sh
-uv run hf download davia1337/Nexo-1 --revision ecd11cbf746f84e8aabf2300ff4047214c803f4f --local-dir .local/export
-(cd .local/export && shasum -a 256 -c SHA256SUMS)
-make verify-release
-make bench FROZEN=c9fe0e1ea614da475e770b8edc32a2ea442534d385ab7d5bbb7403e671f230b6
-```
+Run `make test` for unit tests. If Swift is missing, check Command Line Tools. If a generated source hash differs, use the pinned toolchain and rebuild before scoring. The comparison refuses an unexpected hash. Experiment artifacts live in the ignored .local directory. Removing that directory discards local runs. No model is installed into Nexo by these commands.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Apache-2.0](LICENSE) · [Notices](NOTICE)
