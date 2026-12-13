@@ -200,6 +200,61 @@ def audit(rows):
     return worst
 
 
+
+# Optional supplementary controls. FLEURS is CC BY 4.0, so these rows never
+# enter the CC0 set. Check each clip, including WAV headers, before recognition.
+FLEURS = "70bb2e84b976b7e960aa89f1c648e09c59f894dd"
+TSV = "8d266b0545b9efb535cd1c37a176b4772c987b53cc88b25b39d5f5eacc409f8b"
+WAVS = {
+    "10009971053374752024.wav": "4a588e2a1f444e66d5ccd533371c7452df071a8627a62133a938e6ebef01dda4",
+    "10010073088196743714.wav": "aeda734325beba7b803b96ed748f949271b8bb31cd2ed4eeb3d135688bdf3e0e",
+    "10028516295292549404.wav": "7452768c8feec7dd0a7420ec386bab490766d588559b69c2934372115b7829b7",
+}
+
+
+def fleurs_controls(archive, metadata, executable):
+    """Generate reference-aligned ASR error pairs from a pinned training split."""
+    import subprocess
+    import tarfile
+    data = Path(metadata).read_bytes()
+    if hashlib.sha256(data).hexdigest() != TSV:
+        raise ValueError("Unexpected metadata")
+    refs = {x[1]: (x[0],x[2]) for x in (line.split("\t") for line in data.decode().splitlines())}
+    pairs = []
+    seen = set()
+    ROOT.mkdir(parents=True,exist_ok=True)
+    with tarfile.open(archive,"r|gz") as stream:
+        for item in stream:
+            name = Path(item.name).name
+            if name not in WAVS or not item.isfile() or name in seen:
+                continue
+            audio = stream.extractfile(item).read(4_000_000)
+            if hashlib.sha256(audio).hexdigest() != WAVS[name]:
+                raise ValueError("Unexpected FLEURS content")
+            seen.add(name)
+            wav = ROOT/name
+            wav.write_bytes(audio)
+            raw = subprocess.check_output([str(executable),"pt",str(wav),"--cpu","--final-only"])
+            trace = json.loads(raw)
+            if trace["id"] != wav.stem or not trace["final"] or not trace["asr"]:
+                raise ValueError("Missing recognition")
+            group, ref = refs[name]
+            pairs.append(dict(schema=2, id="pt-"+wav.stem,group="fleurs-"+group,
+                source=f"google/fleurs@{FLEURS}/pt_br/train",rights="CC-BY-4.0",
+                consent="licensed public read speech",language="pt-BR", split="train",
+                mode="faithful",category="recognition",audio=name,sha256=WAVS[name],
+                spans=[dict(start=0,end=len(ref),language="pt-BR")],verbatim=ref,
+                revisions=[dict(ms=trace["audio_ms"],text=trace["asr"],model=trace["model"])],
+                prefixes=[], alternatives=[ref],required=[ref],forbidden=[],negatives=[],
+                repairs=[],review="unadjudicated ASR alignment",review_required=True))
+            if len(seen) == len(WAVS):
+                break
+    if seen != WAVS.keys():
+        raise ValueError("Missing FLEURS training recording")
+    (ROOT/"pt_controls.jsonl").write_text("".join(json.dumps(p,ensure_ascii=False)+"\n" for p in pairs))
+    return pairs
+
+
 if __name__ == "__main__":
     ROOT.mkdir(exist_ok=True,parents=True)
     data={k:make_rows(k) for k in SPLITS}
