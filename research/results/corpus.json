@@ -1,0 +1,380 @@
+{
+  "files": {
+    "barali-aux": {
+      "by_language": {
+        "en": {
+          "copies": 722,
+          "copy_ncer": 0.175656,
+          "rows": 1275
+        }
+      },
+      "categories": {
+        "clarification": 54,
+        "dictated_question": 109,
+        "disfluency_artifact": 38,
+        "instruction_as_text": 54,
+        "no_op": 523,
+        "retraction": 128,
+        "spoken_command": 159,
+        "spoken_symbol": 72,
+        "truncated_input": 36,
+        "wrong_word_right_transcription": 102
+      },
+      "families": 34,
+      "languages": {
+        "en": 1275
+      },
+      "rows": 1275,
+      "sha256": "6c93f483b2e87841e23a4ce60f23563dcea2254006d554b6b293dc75962f318b",
+      "sources": {
+        "cleanup-barali-aux": 1275
+      }
+    },
+    "barali-dev": {
+      "by_language": {
+        "en": {
+          "copies": 158,
+          "copy_ncer": 0.153721,
+          "rows": 323
+        }
+      },
+      "categories": {
+        "clarification": 18,
+        "dictated_question": 21,
+        "disfluency_artifact": 30,
+        "instruction_as_text": 18,
+        "no_op": 110,
+        "retraction": 27,
+        "spoken_command": 42,
+        "spoken_symbol": 21,
+        "truncated_input": 9,
+        "wrong_word_right_transcription": 27
+      },
+      "families": 9,
+      "languages": {
+        "en": 323
+      },
+      "rows": 323,
+      "sha256": "620e1675140f8411c2c3aac3dc7437d6cdae1d7c58bcdfbbbaa868bfb6352fcd",
+      "sources": {
+        "cleanup-barali-dev": 323
+      }
+    },
+    "dev": {
+      "by_language": {
+        "en": {
+          "copies": 20,
+          "copy_ncer": 0.182774,
+          "rows": 36
+        },
+        "mixed": {
+          "copies": 20,
+          "copy_ncer": 0.185433,
+          "rows": 36
+        },
+        "pt": {
+          "copies": 20,
+          "copy_ncer": 0.214992,
+          "rows": 36
+        }
+      },
+      "categories": {
+        "ambiguous": 3,
+        "copy": 54,
+        "delay": 3,
+        "fragment": 3,
+        "hesitation": 6,
+        "identifier": 3,
+        "multiple": 3,
+        "numeric": 3,
+        "repair": 27,
+        "restart": 3
+      },
+      "families": 24,
+      "languages": {
+        "en": 36,
+        "mixed": 36,
+        "pt": 36
+      },
+      "rows": 108,
+      "sha256": "ca3a6d0ea6b7adc224a7ef277a769c727ea38d670d57bd419f74fe67de521577",
+      "sources": {
+        "cards-dev": 108
+      }
+    },
+    "test": {
+      "by_language": {
+        "en": {
+          "copies": 20,
+          "copy_ncer": 0.162671,
+          "rows": 36
+        },
+        "mixed": {
+          "copies": 20,
+          "copy_ncer": 0.145948,
+          "rows": 36
+        },
+        "pt": {
+          "copies": 20,
+          "copy_ncer": 0.171708,
+          "rows": 36
+        }
+      },
+      "categories": {
+        "ambiguous": 3,
+        "copy": 54,
+        "delay": 3,
+        "fragment": 3,
+        "hesitation": 6,
+        "identifier": 3,
+        "multiple": 3,
+        "numeric": 3,
+        "repair": 27,
+        "restart": 3
+      },
+      "families": 24,
+      "languages": {
+        "en": 36,
+        "mixed": 36,
+        "pt": 36
+      },
+      "rows": 108,
+      "sha256": "a3b1eeeaaeeecd4ce9637bdd41a54d95072701cba71ec8c101039a92c970923f",
+      "sources": {
+        "cards-test": 108
+      }
+    },
+    "train": {
+      "by_language": {
+        "en": {
+          "copies": 143,
+          "copy_ncer": 0.147068,
+          "rows": 374
+        },
+        "mixed": {
+          "copies": 80,
+          "copy_ncer": 0.181472,
+          "rows": 251
+        },
+        "pt": {
+          "copies": 131,
+          "copy_ncer": 0.162538,
+          "rows": 374
+        }
+      },
+      "categories": {
+        "ambiguous": 3,
+        "copy": 320,
+        "delay": 12,
+        "dictated_question": 4,
+        "fragment": 3,
+        "hesitation": 220,
+        "identifier": 9,
+        "instruction_as_text": 3,
+        "multiple": 3,
+        "no_op": 20,
+        "numeric": 12,
+        "punctuation": 26,
+        "repair": 312,
+        "restart": 39,
+        "retraction": 6,
+        "spoken_command": 3,
+        "spoken_symbol": 1,
+        "truncated_input": 1,
+        "wrong_word_right_transcription": 2
+      },
+      "families": 282,
+      "languages": {
+        "en": 374,
+        "mixed": 251,
+        "pt": 374
+      },
+      "rows": 999,
+      "sha256": "b5ac81daadc49d04f8c7f6a4e3130d33869dcff9c9ee4176d996ce80ddfe54b3",
+      "sources": {
+        "cards-train": 753,
+        "cleanup-train": 40,
+        "fleurs-en_us": 83,
+        "fleurs-pt_br": 28,
+        "semfence": 95
+      }
+    }
+  },
+  "filters": {
+    "cards-dev": {
+      "emitted": 108,
+      "families": 24,
+      "scenarios": 72
+    },
+    "cards-test": {
+      "emitted": 108,
+      "families": 24,
+      "scenarios": 72
+    },
+    "cards-train": {
+      "emitted": 753,
+      "families": 80,
+      "scenarios": 240
+    },
+    "cleanup-barali-aux": {
+      "bounds": 685,
+      "contact_or_identifier": 67,
+      "emitted": 1275,
+      "exact": 2,
+      "language": 9,
+      "mode": 385,
+      "near": 4,
+      "new_number": 10,
+      "raw": 2541,
+      "rewrite": 24,
+      "span": 2,
+      "unsupported_guess": 78
+    },
+    "cleanup-barali-dev": {
+      "bounds": 148,
+      "contact_or_identifier": 20,
+      "emitted": 323,
+      "language": 7,
+      "mode": 107,
+      "new_number": 2,
+      "raw": 623,
+      "rewrite": 4,
+      "unsupported_guess": 12
+    },
+    "cleanup-train": {
+      "bounds": 50,
+      "contact_or_identifier": 20,
+      "emitted": 40,
+      "language": 18,
+      "mode": 35,
+      "raw": 173,
+      "rewrite": 4,
+      "unsupported_guess": 6
+    },
+    "fleurs-en_us": {
+      "bounds": 567,
+      "contact_or_proper_name": 327,
+      "emitted": 83,
+      "outside_reviewed_pool": 282,
+      "raw": 2602,
+      "reserved_or_repeat": 1126,
+      "shape": 217
+    },
+    "fleurs-pt_br": {
+      "bounds": 668,
+      "contact_or_proper_name": 255,
+      "emitted": 28,
+      "outside_reviewed_pool": 326,
+      "raw": 2793,
+      "reserved_or_repeat": 1346,
+      "shape": 170
+    },
+    "semfence": {
+      "bounds": 1558,
+      "contact_or_proper_name": 257,
+      "emitted": 95,
+      "non_collector": 6011,
+      "outside_reviewed_pool": 681,
+      "raw": 9937,
+      "register": 939,
+      "shape": 396
+    }
+  },
+  "historical_validation": {
+    "excluded": {
+      "bounds": 148,
+      "contact_or_identifier": 20,
+      "language": 7,
+      "mode": 107,
+      "new_number": 2,
+      "rewrite": 4,
+      "unsupported_guess": 12
+    },
+    "raw": 623,
+    "sha256": "883c8a6336630cef4cac98a4c293356ff0bc9da0c1f32c4ec5e375688186a0ce"
+  },
+  "quarantine": {
+    "aasr": 917,
+    "barali-heldout": 374,
+    "en_us-dev": 394,
+    "en_us-test": 647,
+    "nexo-v1-bench": 54,
+    "nexo-v1-dev": 80,
+    "nexo-v2-bench": 102,
+    "nexo-v2-dev": 90,
+    "pt_br-dev": 386,
+    "pt_br-test": 919,
+    "sem-test": 311,
+    "sem-validation": 427,
+    "tarsila": 62111,
+    "uttermark-de-bench": 34
+  },
+  "recipes": {
+    "approved.txt": "a736db57325a6edf6ddabf96b777a4e0196575efd318a978d927b2f708d6f8a0",
+    "build.py": "7588232d704ff6d489ea9722bd0b27d64229aac711058fca0c6a8ca919be4948",
+    "cards.txt": "0502853858b58fc1832d981a08d070c6331a04ddf92cf68ec13fdfd964eeb960",
+    "corpus.py": "2dc0c00af2d4cfc7e1aa3085b3f09ca99e1fb24295a547fd67ec9c45c36ff78e",
+    "corpus2.py": "847f7fda0d4deae7f3d06c2cb7ae49652329b02021024ee8302f0e744b439acc",
+    "sources.py": "d1b81ac5fea4e17229a21444c71391bc383f0725c75f617412a9d60b2624185b"
+  },
+  "schema": 3,
+  "seed": "1213-a",
+  "upstream": {
+    "aasr.jsonl": {
+      "sha256": "09ea7a9977b9e6633ca1c8e1cb3f5e717f5c35b5364d8355ba37d92eff92eecc",
+      "url": "https://huggingface.co/datasets/Andrew0425/AASR-Bench/resolve/802577d4ee1424653b0152e9e37b7b4a1fa5efbf/data/benchmark.jsonl"
+    },
+    "barali-heldout.jsonl": {
+      "sha256": "cc478d515b2bea448f1e57d7efd4bf08196002384d238dbad225865ddc627cc4",
+      "url": "https://raw.githubusercontent.com/AbhishekBarali/dictation-cleanup-dataset/a587a62960bc40b24c717c2524d03062c9208ffa/heldout-374.jsonl"
+    },
+    "barali-train.jsonl": {
+      "sha256": "044de2f7804fe9e0fa229a54ca5e3e77ac56763320c3130d6fab12b7e4706aa5",
+      "url": "https://raw.githubusercontent.com/AbhishekBarali/dictation-cleanup-dataset/a587a62960bc40b24c717c2524d03062c9208ffa/train-3337.jsonl"
+    },
+    "en_us-dev.tsv": {
+      "sha256": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/dev.tsv"
+    },
+    "en_us-test.tsv": {
+      "sha256": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/test.tsv"
+    },
+    "en_us-train.tsv": {
+      "sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/en_us/train.tsv"
+    },
+    "pt_br-dev.tsv": {
+      "sha256": "69a60f2ef2964da22ac38c3fe223a5ff5d59b9d7fb8ccfcc7003737fc7a1f69c",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pt_br/dev.tsv"
+    },
+    "pt_br-test.tsv": {
+      "sha256": "4a7b8ae8ce07c355dcd2cf087a6486c7c3ab931d751b9a9218a9ee0cd798964b",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pt_br/test.tsv"
+    },
+    "pt_br-train.tsv": {
+      "sha256": "8d266b0545b9efb535cd1c37a176b4772c987b53cc88b25b39d5f5eacc409f8b",
+      "url": "https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data/pt_br/train.tsv"
+    },
+    "sem-test.jsonl": {
+      "sha256": "bda031784e94d3d7a644f54adff27ee324819c2936b8ea6a278ee517f6aa80e7",
+      "url": "https://huggingface.co/datasets/semfence/ptbr-sentences/resolve/2cd0650752f35687d780ac08b0279a8c364e1a87/data/test.jsonl"
+    },
+    "sem-train.jsonl": {
+      "sha256": "951d315f3bbd6da226b504dc899af47eb24b2127c62813cef1b2b60330fc5eeb",
+      "url": "https://huggingface.co/datasets/semfence/ptbr-sentences/resolve/2cd0650752f35687d780ac08b0279a8c364e1a87/data/train.jsonl"
+    },
+    "sem-validation.jsonl": {
+      "sha256": "76164fb85490b9a5cfdebe9ebe94562f2926b5a50a47e2a30400bcb5bdac936c",
+      "url": "https://huggingface.co/datasets/semfence/ptbr-sentences/resolve/2cd0650752f35687d780ac08b0279a8c364e1a87/data/validation.jsonl"
+    },
+    "tarsila.csv": {
+      "sha256": "a601335a1802fa46fda19a176150f598964c42bb488a657e43ab1b9c5455dbfa",
+      "url": "https://media.githubusercontent.com/media/nilc-nlp/tarsila-asr/2996a60ca6ba17064eb508f0f010405030979f71/h100/tarsila-asr-index.csv"
+    },
+    "uttermark-de.jsonl": {
+      "sha256": "cc3099344784f37249654fc6681357fad80098bc4ccf2ee0e43c1293305dfc59",
+      "url": "https://raw.githubusercontent.com/davi-1337/uttermark/934b1ce3eb71e6555e773c16da9265ec3f2a1d7f/data/de.jsonl"
+    }
+  }
+}
