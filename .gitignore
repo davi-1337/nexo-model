@@ -1,0 +1,22 @@
+# Local instructions. Use these rules in both sibling source repositories too.
+[Pp][Rr][Dd].[Mm][Dd]
+[Ii][Mm][Pp][Ll][Ee][Mm][Ee][Nn][Tt].[Mm][Dd]
+.local/
+.venv/
+.env*
+.build/
+build/
+dist/
+__pycache__/
+*.log
+*.safetensors
+*.bin
+*.wav
+*.pem
+*.key
+*.token
+.cache/
+checkpoints/
+models/
+private/
+.DS_Store
