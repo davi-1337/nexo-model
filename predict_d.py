@@ -76,7 +76,4 @@ if __name__ == "__main__":
     parser.add_argument("split", choices=["dev", "heldout"])
     parser.add_argument("frozen")
     args = parser.parse_args()
-    if args.split == "dev" and (OUT / "defer-dev").exists():
-        print("Development generation deferred")
-    else:
-        run(args.split, args.frozen)
+    run(args.split, args.frozen)
