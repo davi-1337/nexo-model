@@ -17,8 +17,8 @@ def intervene(family):
     it = iter(replacements)
     altered = [next(it) if r["group"] == family else r for r in original]
     assert [r["language"] for r in altered] == [r["language"] for r in original]
-    lab.read = lambda split: list(altered) if split == "train" else read(split)
-    lab.train(Namespace(run="minus-"+family, steps=68, accum=8, resume=False, tiny=None, shuffle=False))
+    lab.train(Namespace(run="minus-"+family, steps=68, accum=8, resume=False, tiny=None, shuffle=False),
+              loader=lambda split: list(altered) if split == "train" else read(split))
 
 
 def probe(run,full=False):

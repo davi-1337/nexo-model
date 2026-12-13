@@ -66,8 +66,8 @@ def save(run, model, optimizer, step):
     (run/"step").write_text(str(step))
 
 
-def train(args):
-    mx.random.seed(42)
+def train(args, *, loader=read, lr=1e-4, seed=42):
+    mx.random.seed(seed)
     model, tok = load(str(BASE))
     print("Base parameters", get_total_parameters(model))
     model.freeze()
@@ -77,7 +77,7 @@ def train(args):
     assert all(k.endswith(("lora_a", "lora_b")) for k in params)
     print("Trainable", sum(t.size for t in params.values()))
     frozen = [(k, id(v)) for k, v in tree_flatten(model.parameters()) if k not in params]
-    opt = optim.Adam(learning_rate=1e-4)
+    opt = optim.Adam(learning_rate=lr)
     run = ROOT/args.run
     start = 0
     if args.resume:
@@ -85,15 +85,15 @@ def train(args):
         opt.state = tree_unflatten(list(mx.load(str(run/"optim.safetensors")).items()))
         start = int((run/"step").read_text())
         assert start < args.steps
-    data = read("train")
-    random.Random(42).shuffle(data)
+    data = loader("train")
+    random.Random(seed).shuffle(data)
     if args.tiny:
         data = data[:args.tiny]
     targets = [r["alternatives"][0] for r in data]
     if args.shuffle:
         random.Random(84).shuffle(targets)
     pairs = [example(tok, r, target) for r, target in zip(data, targets)]
-    valid = [example(tok, r) for r in read("dev")[:9]]
+    valid = [example(tok, r) for r in loader("dev")[:9]]
     x, n = pairs[0]
     print(tok.decode(x[0,:n].tolist()), "[LOSS]", tok.decode(x[0,n:].tolist()))
     print("Before", float(loss(model, x, n)), "Validation", statistics.mean(float(loss(model,*z)) for z in valid))
