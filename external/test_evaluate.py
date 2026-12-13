@@ -46,6 +46,13 @@ class Metrics(unittest.TestCase):
         result = compare.interval([("p1", 1), ("p1", 1), ("p2", 1)], 100)
         self.assertEqual(result, dict(groups=2, delta_pp=100, low=100, high=100))
 
+    def test_pool_long_messages(self):
+        metrics = compare.by_length([
+            dict(identity=True, exact=True, damaged=False, bucket="500_plus"),
+            dict(identity=False, exact=False, damaged=True, bucket="800_plus"),
+        ])
+        self.assertEqual(metrics["500+"], {"retained": (1, 1), "correct_edits": (0, 1), "damage": (1, 2)})
+
     def test_average_per_reference(self):
         self.assertAlmostEqual(evaluate.distance([("abc", "ab"), ("b", "b")]), 0.25)
 

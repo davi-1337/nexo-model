@@ -82,6 +82,22 @@ def paired(rows, a, b):
         print(name, interval(pairs), flush=True)
 
 
+def by_length(scored):
+    bands = {"under_50": "<50", "50_199": "50-199", "200_499": "200-499",
+             "500_plus": "500+", "800_plus": "500+"}
+    results = {}
+    for label in dict.fromkeys(bands.values()):
+        group = [r for r in scored if bands[r["bucket"]] == label]
+        clean = [r for r in group if r["identity"]]
+        edits = [r for r in group if not r["identity"]]
+        results[label] = {
+            "retained": (sum(r["exact"] for r in clean), len(clean)),
+            "correct_edits": (sum(r["exact"] for r in edits), len(edits)),
+            "damage": (sum(r["damaged"] for r in group), len(group)),
+        }
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions", type=Path, help="One JSON object per line, fields id and text")
@@ -121,6 +137,8 @@ def main():
         print(name, "retained", result["passthrough"]["hits"], "edited", result["edit"]["hits"],
               "damage", result["damage"]["rows"], flush=True)
         graded[name] = result["per_row"]
+        for band, rates in by_length(graded[name]).items():
+            print(name, band, rates)
     for a, b in comparisons:
         print(a, "minus", b)
         paired(rows, graded[a], graded[b])

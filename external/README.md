@@ -48,6 +48,10 @@ To estimate how sensitive the results were to the mix of writing styles I resamp
 
 Run `uv run --locked --offline python -m external.compare` after generating C's outputs below. To score another frozen run on the same rows add `--predictions FILE --frozen SHA256`, with one JSON object containing `id` and `text` per line. The runner checks the full file digest and requires every test ID exactly once.
 
+### Length check before testing a generative editor
+
+A token limit can truncate a long message even if the opening is correct. Use the author's length labels, pooling the 52 rows marked `500_plus` with the four marked `800_plus`. The resulting group has 26 clean and 30 edit cases. Keep all outputs in the denominator. Count any generation cap hits separately. Report clean retention, edit accuracy and damage in each band.
+
 ## What happens when the input comes from speech?
 
 I scored the supplied oral text against the cleaned target in all 917 AASR-Bench records. Mean character distance is the arithmetic mean of Levenshtein distance divided by target length, preserving case, spaces and punctuation. Lower is better. Valid alternative wordings may score poorly. The Chinese rows are an out-of-language control.
