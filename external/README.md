@@ -1,12 +1,12 @@
 # External checks on DizFIO
 
-DizFIO B left all 184 clean messages alone in the public Dictation Cleanup test. Then I fed it the 190 messages that needed a change. It left all of those alone too. A model that copies the input would have done exactly as well. The [follow-up experiment](../docs/cleanup.md) learned to select formatting edits on the upstream **training** set. I froze it before scoring the public test as DizFIO C.
+DizFIO B left all 184 clean messages alone in the public Dictation Cleanup test. Then I fed it the 190 messages that needed a change. It left all of those alone too. A model that copies the input would have done exactly as well. The [follow-up experiment](../docs/cleanup.md) learned to select formatting edits on the upstream **training** set. I froze it before scoring the public test as DizFIO C. I then tried a [rank-16 adapter](../docs/d.md) called DizFIO D. It made more correct edits and damaged more messages.
 
 Results from 13 December 2026 on Apple M4 Pro, 24 GiB, macOS 26.7. These are local runs of the experimental editors. The original Nexo-1 adapter and the shipping app use different editing paths. No human judges or cloud inference participated.
 
 | Benchmark | Local run | What can be compared |
 |---|---|---|
-| [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset/blob/a587a62960bc40b24c717c2524d03062c9208ffa/SCORING.md) | C preserved **179/184**, made **12/190** required edits and triggered **4/374** damage flags | Upstream scorer on every public row. SpeakoFlow Mini preserved 164 and made 90 correct edits. |
+| [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset/blob/a587a62960bc40b24c717c2524d03062c9208ffa/SCORING.md) | C preserved **179/184**, made **12/190** required edits and triggered **4/374** damage flags. D scored **136/184**, **38/190** and **65/374**, respectively. | Upstream scorer on every public row. SpeakoFlow Mini preserved 164 and made 90 correct edits. |
 | [AASR-Bench](https://huggingface.co/datasets/Andrew0425/AASR-Bench/tree/802577d4ee1424653b0152e9e37b7b4a1fa5efbf) | B and C matched **54/407** English and **76/510** Chinese clean texts from supplied oral text. Whisper Base + B matched **2/40** on a separate English audio sample. | Local text diagnostics only. No official rubric score. |
 | [Tarsila-ASR](https://huggingface.co/datasets/nilc-nlp/TARSILA-ASR/tree/2785788cf674adc35caf83c297942dab3592a1b8) | Small Q5_1 + B produced **295/1,915** word errors on 100 NURC-SP clips. | On those same 100 clips, the authors’ fine-tuned large model had **100/1,915** errors. |
 | [GSR-Bench](https://arxiv.org/pdf/2610.41292) | No run. I could not locate an official downloadable speech test set or evaluation package. | Table 1 reports **4.54/5** for TeleASR followed by an LLM on GSR-Refine. Other tracks use different metrics. |
@@ -22,6 +22,7 @@ I regraded the eight sets of [released predictions](https://github.com/AbhishekB
 | Copy | 184 | 0 | 0 |
 | DizFIO B | 184 | 0 | 0 |
 | DizFIO C | 179 | 12 | 4 |
+| DizFIO D | 136 | 38 | 65 |
 | C without the classifier | 158 | 26 | 32 |
 | flow-ft | 164 | 90 | 36 |
 | gemma4-e2b | 163 | 21 | 21 |
@@ -51,6 +52,24 @@ Run `uv run --locked --offline python -m external.compare` after generating C's 
 ### Length check before testing a generative editor
 
 A token limit can truncate a long message even if the opening is correct. Use the author's length labels, pooling the 52 rows marked `500_plus` with the four marked `800_plus`. The resulting group has 26 clean and 30 edit cases. Keep all outputs in the denominator. Count any generation cap hits separately. Report clean retention, edit accuracy and damage in each band.
+
+I froze those bands in [42e01d3](https://github.com/davi-1337/nexo-model/commit/42e01d3) before D finished training. The following counts include one output that hit the generation limit. Three outputs were empty, including two from nonempty inputs. No rows were dropped.
+
+| Upstream length band | C clean retained | D clean retained | C edits correct | D edits correct | C damage | D damage |
+|---|---:|---:|---:|---:|---:|---:|
+| Under 50 | 70/73 | 59/73 | 6/80 | 26/80 | 1/153 | 15/153 |
+| 50–199 | 40/40 | 25/40 | 4/40 | 5/40 | 0/80 | 25/80 |
+| 200–499 | 43/45 | 31/45 | 2/40 | 5/40 | 3/85 | 14/85 |
+| 500+ | 26/26 | 21/26 | 0/30 | 2/30 | 0/56 | 11/56 |
+
+D got 20 more edits right in the shortest band alone. Its worst damage rate was 25/80 in the next band. The same paired bootstrap gives the following differences in percentage points.
+
+| D minus baseline | Clean retained ↑ | Required edits correct ↑ | Damage flags ↓ |
+|---|---:|---:|---:|
+| C | −23.37 [−30.91, −17.13] | +13.68 [+5.62, +20.37] | +16.31 [+12.90, +20.20] |
+| flow-ft | −15.22 [−21.11, −9.63] | −27.37 [−36.30, −20.54] | +7.75 [+3.46, +11.88] |
+
+The frozen outputs for D had SHA-256 `6a4d2cea01d71dcebafecd59d73f49b9d54eb74a0c0ffd455a2d961b6ef5f534`. Use the [D training and inference recipe](../docs/d.md) to generate predictions locally. The public test was already familiar from B and C. These are follow-up experiments on the same collection.
 
 ## What happens when the input comes from speech?
 
