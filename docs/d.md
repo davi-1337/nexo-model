@@ -73,3 +73,16 @@ D got 26 more edits right than C. It also changed 43 additional clean messages a
 Three outputs were empty, including two for nonempty inputs. One output hit the generation cap. All remain in the table. That limit alone cannot explain the 28 missed edits in the longest group. Short-context training is one possible cause. We did not isolate it in this run.
 
 The 374 predictions took 201.4 seconds after model loading. MLX reported 91,702 prompt tokens, 70,001 generated tokens, 551.6 generated tokens per second across the batch and a peak of 3.09 GB. The local JSONL SHA-256 is `6a4d2cea01d71dcebafecd59d73f49b9d54eb74a0c0ffd455a2d961b6ef5f534`.
+
+## Research packaging
+
+The [model card](model_d.md) describes the D adapter. It includes the public score for this checkpoint and identifies which other measurements used B or C. The B and C experiments remain reproducible from their respective source. They are absent from this adapter.
+
+To stage this exact checkpoint after training, run the following from the source root with the pinned base in `.local/q25`. The command checks the learned weights against the published experiment. It stops if a fresh training run yields different bytes. It also refuses to replace an existing directory.
+
+```sh
+HF_HUB_OFFLINE=1 uv run --locked --offline python release_d.py --build --smoke
+(cd .local/d-hub && shasum -a 256 -c SHA256SUMS)
+```
+
+For an existing bundle use `release_d.py --folder PATH --smoke` without `--build`. The folder must contain only the eight files listed by the release script. If using a Hub download with a local cache directory, copy just the seven files named by `SHA256SUMS` and the checksum file to a clean folder first. The verifier checks the base, tokenizer, adapter, card, provenance and license files and repeats three short inputs offline. A successful check includes reproducing the missed line break. It establishes artifact identity and repeatable behavior on these probes only.
