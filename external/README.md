@@ -1,0 +1,89 @@
+# External checks on DizFIO
+
+DizFIO B left all 184 clean messages alone in the public Dictation Cleanup test. Then I fed it the 190 messages that needed a change. It left all of those alone too. A model that copies the input would have done exactly as well. The [follow-up experiment](../docs/cleanup.md) learned to select formatting edits on the upstream **training** set. I froze it before scoring the public test as DizFIO C.
+
+Results from 13 December 2026 on Apple M4 Pro, 24 GiB, macOS 26.7. These are local runs of the experimental editors. The original Nexo-1 adapter and the shipping app use different editing paths. No human judges or cloud inference participated.
+
+| Benchmark | Local run | What can be compared |
+|---|---|---|
+| [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset/blob/a587a62960bc40b24c717c2524d03062c9208ffa/SCORING.md) | C preserved **179/184**, made **12/190** required edits and triggered **4/374** damage flags | Upstream scorer on every public row. SpeakoFlow Mini preserved 164 and made 90 correct edits. |
+| [AASR-Bench](https://huggingface.co/datasets/Andrew0425/AASR-Bench/tree/802577d4ee1424653b0152e9e37b7b4a1fa5efbf) | B and C matched **54/407** English and **76/510** Chinese clean texts from supplied oral text. Whisper Base + B matched **2/40** on a separate English audio sample. | Local text diagnostics only. No official rubric score. |
+| [Tarsila-ASR](https://huggingface.co/datasets/nilc-nlp/TARSILA-ASR/tree/2785788cf674adc35caf83c297942dab3592a1b8) | Small Q5_1 + B produced **295/1,915** word errors on 100 NURC-SP clips. | On those same 100 clips, the authors’ fine-tuned large model had **100/1,915** errors. |
+| [GSR-Bench](https://arxiv.org/pdf/2610.41292) | No run. I could not locate an official downloadable speech test set or evaluation package. | Table 1 reports **4.54/5** for TeleASR followed by an LLM on GSR-Refine. Other tracks use different metrics. |
+
+## What did the scorer reward?
+
+The scoring and hash checks include a local test suite. Run `uv run --locked --offline python -m unittest external.test_evaluate`.
+
+I regraded the eight sets of [released predictions](https://github.com/AbhishekBarali/dictation-cleanup-dataset/tree/a587a62960bc40b24c717c2524d03062c9208ffa/model-outputs/heldout-374). The counts matched the published scoring guide. Every input was scored, including requests for manual review. B flagged 149. C never requests review. A damage flag means the output dropped a word present in both input and reference. An otherwise correct edit may have several accepted renderings.
+
+| System | Clean retained /184 ↑ | Required edits correct /190 ↑ | Damage flags /374 ↓ |
+|---|---:|---:|---:|
+| Copy | 184 | 0 | 0 |
+| DizFIO B | 184 | 0 | 0 |
+| DizFIO C | 179 | 12 | 4 |
+| C without the classifier | 158 | 26 | 32 |
+| flow-ft | 164 | 90 | 36 |
+| gemma4-e2b | 163 | 21 | 21 |
+| qwen35-08b-base | 159 | 8 | 26 |
+| qwen35-9b | 160 | 48 | 28 |
+| s1-mini-ours | 27 | 10 | 203 |
+| s1-mini-own | 45 | 15 | 197 |
+| sotto-lfm25-ours | 18 | 10 | 269 |
+| sotto-lfm25-own | 22 | 6 | 262 |
+
+The final four entries compare prompts within two model families. The 374 authored examples represent one annotator's judgments. The paper also includes 28 unreleased rows. The 123-case public benchmark overlaps this set. I counted each public example once. C missed 178 required edits and changed five clean inputs, enough to rule out automatic use. A future comparison needs an independent test because these results motivated model development.
+
+## What happens when the input comes from speech?
+
+I scored the supplied oral text against the cleaned target in all 917 AASR-Bench records. Mean character distance is the arithmetic mean of Levenshtein distance divided by target length, preserving case, spaces and punctuation. Lower is better. Valid alternative wordings may score poorly. The Chinese rows are an out-of-language control.
+
+| AASR input | Copy | B | C | C without classifier |
+|---|---:|---:|---:|---:|
+| English oral text, 407 | 0.403962 | 0.403311 | 0.402501 | 0.379927 |
+| Chinese oral text, 510 | 0.568000 | 0.568000 | 0.568000 | 0.567858 |
+
+I replayed the first five English recordings in file order from each of eight English scenes. Raw Whisper Base and its output edited by B both scored 0.228245 mean distance to the clean text, with two exact matches each. B requested 23 reviews. No recordings were skipped. [Jiang et al., Tables 3 and 12](https://arxiv.org/pdf/2607.28175) use 6,637 rubric questions, Gemma-4-31B-IT and majority voting. Their Qwen3-ASR-1.7B setup scores 79.95 Overall with the 1B refiner and 83.42 with the 4B refiner. These judge scores cannot be inferred from character distance.
+
+For Brazilian Portuguese I used the first complete row group of shard zero, 100 spontaneous NURC-SP recordings totaling 709.114 seconds. No empty or discarded output. I case-folded text and extracted Unicode word runs. I computed unit-cost word edits per clip, then divided the sum by the 1,915 reference words. I checked the published index by reference text and duration before joining the [authors’ outputs](https://github.com/nilc-nlp/tarsila-asr/tree/2996a60ca6ba17064eb508f0f010405030979f71/h100) by ID. Only the Small systems ran here. The other two rows rescore published predictions.
+
+| System | Word errors | Pooled WER | Mean per-clip WER |
+|---|---:|---:|---:|
+| Whisper Small Q5_1 | 295 | 15.405% | 16.818% |
+| Whisper Small Q5_1 + DizFIO B | 295 | 15.405% | 16.818% |
+| Whisper large-v3 | 159 | 8.303% | 9.715% |
+| Whisper large3-ft-75k | 100 | 5.222% | 5.935% |
+
+B requested one review. [Leal et al., Table 4](https://www.isca-archive.org/interspeech_2026/leal26_interspeech.pdf) report 15.40% WER for large3-ft-75k across their full suite with a different normalizer. The paper lists 62,094 clips. The pinned Hub test split reports 62,111. The similar-looking 15.405% above is from a single source and cannot support a tie. The test clips can share speakers. These are descriptive comparisons without speaker-level confidence intervals.
+
+I checked the GSR preprint, GitHub and the Hub for the authors’ speech benchmark. The paper describes a mix of public and proprietary scenarios. The named judges include GPT-4o and DeepSeek-v4. Substituting other data or judges would yield a different test. I found no verified live global ranking across the four tasks.
+
+## Reproduce on Apple Silicon
+
+From the model repository root, run the [DizFIO C training steps](../docs/cleanup.md) first if using the optional candidate argument. Swift 6.3.3 and Python 3.12 were used. The fetch commands cache pinned inputs and the published scoring scripts under `.local/external`. Every download is checked against a SHA-256 digest before use. The evaluation step runs the verified upstream Python scorer. Inspect it before running.
+
+```sh
+uv sync --locked
+make dizfio
+uv run --locked --offline python external/evaluate.py fetch-text
+uv run --locked --offline python external/evaluate.py text --candidate cleanup.py
+```
+
+Omit `--candidate cleanup.py` for B alone with peers. For audio, use FFmpeg 9.1 and the [Nexos replay CLI](https://github.com/davi-1337/nexo/tree/7d5a7930fffd97ce94e9f124503430a442a54813). The recorded version had the same Audio.swift and Replay.swift sources as that revision. Both languages use the complete file in one pass, locked language, greedy Metal decoding, 16 kHz mono PCM. The downstream editor receives the raw recognition field. The app's own editing pass is excluded. This test measures final accuracy only.
+
+```sh
+make -C ../nexo profile-assets .build/replay
+uv run --locked --offline python external/evaluate.py fetch-audio
+uv venv --python 3.12 .local/external/venv
+uv pip install --python .local/external/venv/bin/python rapidfuzz==3.14.3 pyarrow==22.0.0
+PY=.local/external/venv/bin/python
+"$PY" external/evaluate.py pt --replay ../nexo/.build/replay
+"$PY" external/evaluate.py published-pt
+"$PY" external/evaluate.py en --replay ../nexo/.build/replay
+```
+
+The local runs used `sandbox-exec -p '(version 1)(allow default)(deny network*)'` before the Python command. Only setup and downloads require a network. For clean-room reruns start with an empty local cache. Recordings and outputs stay in ignored storage. The 40 English WAVs are verified against the digest-pinned upstream manifest. The Brazilian shard is about 633 MB.
+
+## Sources and use
+
+Abhishek Barali's [Dictation Cleanup Dataset](https://github.com/AbhishekBarali/dictation-cleanup-dataset/tree/a587a62960bc40b24c717c2524d03062c9208ffa) is CC BY 4.0. The experiment scores outputs against its supplied references. The AASR data card asserts no redistribution license. The [NURC-SP source](https://huggingface.co/datasets/nilc-nlp/CORAA-NURC-SP-Audio-Corpus) is CC BY-NC-ND 4.0. Speech was used solely for local noncommercial research evaluation. No third-party example, audio, derived transcript, external grader source or fitted weight is distributed here. This report contains aggregate results. The scripts do not train on external test cases.
