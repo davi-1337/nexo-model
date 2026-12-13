@@ -28,3 +28,18 @@ screen:
 bench:
 	@test -n "$(FROZEN)" || (echo "Set FROZEN to the frozen adapter SHA-256"; exit 1)
 	$(RUN) lab.py verify --bench "$(FROZEN)"
+
+.PHONY: data2 dizfio check-dizfio benchmark2 stage-data
+data2:
+	$(RUN) corpus2.py
+dizfio: data2
+	$(RUN) portable.py export
+	$(RUN) portable.py vectors
+	$(RUN) review.py
+	$(RUN) -m unittest test_dizfio
+check-dizfio:
+	$(RUN) bench2.py .local/v2/trained-dev.json --baseline .local/v2/all-dev.json
+benchmark2:
+	$(RUN) bench2.py --swift 830f69bcdee6aa14169716372fe5d20fdc82c559df0d46da5d413a4f11e5a203
+stage-data:
+	$(RUN) stage_data.py
