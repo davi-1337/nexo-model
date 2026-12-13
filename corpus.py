@@ -51,7 +51,7 @@ def chat(speech, target=None):
 
 
 def sentence(s):
-    return s if s.endswith("?") else s + "."
+    return s if s.endswith(("?", ".", "!")) else s + "."
 
 
 def rows(split, families, repeats):
