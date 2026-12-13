@@ -63,6 +63,7 @@ In the [app replay](https://github.com/davi-1337/nexo/blob/main/docs/audio.md), 
 ## Reproduce the work
 
 - [UtterMark](docs/uttermark.md) compares 13 editors and controls on the same public messages.
+- [DizFIO C](docs/cleanup.md) learns when to apply English dictation edits on a separately licensed dataset.
 - [NexoCorpus and NexoBench](docs/data2.md) explain the scenario splits, negative examples, licensing, speech controls and scoring. [Hub collection](https://huggingface.co/collections/davia1337/nexo-6b1ec4c7d1e2f4a43caed343)
 - [Training and evaluation](docs/dizfio.md) include the larger model runs, [measured scores](results/development.csv), [research log](docs/research.md) and [frozen protocol](docs/study2.md).
 - [Original quickstart](README.v1.md) reproduces Nexo-1, its [model card](docs/model.md) and the [first pilot](docs/report.md). The [exchange contract](schema/golden.json) is independent of the corpus version.
