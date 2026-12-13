@@ -24,3 +24,7 @@ All local follow-up measurements, limitations, hardware, commands and decisions 
 ## German evaluation · 13 December 2026
 
 The [Nyra Verbatim Speech Benchmark](https://github.com/nyrahealth/nyra_verbatim_speech_benchmark) separates retention of disfluencies from error against intended text. [Kordt et al.](https://www.isca-archive.org/interspeech_2026/kordt26_interspeech.pdf) study how to retain hesitations during recognition. Those are useful controls for the stage before editing. [Our German experiment](uttermark.md) starts from supplied text, so it cannot tell us whether a recognizer kept a hesitation or dropped a correction. It uses separate synthetic messages and no recordings from either source.
+
+## Reward optimization · 13 December 2026
+
+I tested a [one-step policy with a frozen reference](policy.md) on licensed English training pairs. It corrected two fewer external messages than matched imitation. The test distinguishes the effect of a stronger preservation penalty from that of a different set of edit actions.
