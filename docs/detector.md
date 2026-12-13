@@ -12,15 +12,20 @@ I fixed a 95% clean retention target before looking at validation scores. I fitt
 |C with detector|184|3|1|
 |First proposal|158|26|32|
 |First proposal with detector|183|10|5|
+|D|136|38|65|
+|D with detector|172|21|25|
 
 These are paired comparisons of saved text under the same grader. The gate lost nine correct edits to preserve five more clean messages with C. It cannot recover a missed edit. This experiment used the known aggregate results of C to choose a question. I froze the detector before re-evaluating. The evaluation set has been reused.
 
-After the [external setup](../external/README.md) and [C run](cleanup.md), use the locked environment.
+On the frozen [D output](d.md), the same cutoff saved 36 clean messages and suppressed 17 correct edits. There were still 25 damage flags. This is a separate experiment. The public D adapter contains no detector.
+
+After the [external setup](../external/README.md) and [C run](cleanup.md), use the locked environment. The last command also requires the [D run](d.md).
 
 ```sh
 uv run --locked --offline python detect.py
 uv run --locked --offline python -m unittest test_detect
 uv run --locked --offline python score_detector.py .local/external/DizFIO_C.jsonl .local/external/Ungated.jsonl
+uv run --locked --offline python score_detector.py .local/d/heldout.jsonl
 ```
 
 The detector SHA-256 is `14ac9dcd32db21380e963c0769f0ec4d10efe02d8f98887661744e45d1d6c17d`. The CLI rejects a different file. Each decision reads only the input and candidate strings. No IDs, categories, personas, acceptable answers or benchmark labels become features.
