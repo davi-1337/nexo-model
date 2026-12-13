@@ -1,0 +1,59 @@
+{
+  "bench": {
+    "caps": 0,
+    "scores": {
+      "n": 102,
+      "mean": 0.1669793783,
+      "exact": 53,
+      "lexical_drift": 47,
+      "review": 0,
+      "needs_review": 3,
+      "missed_review": 3,
+      "alarms": 25,
+      "silent_alarm": 25,
+      "repairs": 24,
+      "repaired_exact": 12,
+      "clean": 33,
+      "changed_clean": 5,
+      "by_alarm": {
+        "condition": 6,
+        "negation": 4,
+        "number": 7,
+        "repair": 12,
+        "unresolved": 3
+      },
+      "median_ms": null
+    }
+  },
+  "de": {
+    "caps": 0,
+    "scores": {
+      "n": 34,
+      "mean": 0.0616019152,
+      "exact": 24,
+      "lexical_drift": 10,
+      "review": 0,
+      "needs_review": 1,
+      "missed_review": 1,
+      "alarms": 4,
+      "silent_alarm": 4,
+      "repairs": 8,
+      "repaired_exact": 7,
+      "clean": 11,
+      "changed_clean": 3,
+      "by_alarm": {
+        "foil": 2,
+        "number": 4,
+        "repair": 1,
+        "unresolved": 1
+      },
+      "median_ms": null
+    }
+  },
+  "cleanup": {
+    "keep": 134,
+    "fix": 19,
+    "damage": 87,
+    "caps": 1
+  }
+}

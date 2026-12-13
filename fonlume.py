@@ -1,0 +1,147 @@
+"""Fetch pinned LoRA files or preview short dictation on Apple Silicon."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+os.environ["HF_HUB_DISABLE_IMPLICIT_TOKEN"] = "1"
+ROOT = Path(__file__).resolve().parent
+MODELS = {
+    "edit": (
+        "davia1337/Fonlume-2-Edit-3B",
+        {
+            "adapters.safetensors": "3abd6edb6ec58da8096181b5243c1d725a8913e4b63965c5ddb48b89af9608dd",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
+    "asr": (
+        "davia1337/Fonlume-2-ASR-2B",
+        {
+            "adapter.safetensors": "9db26e51b43f1a5fc5c36872f64401baa1b14b688b9d69bae718220efba99276",
+        },
+    ),
+}
+
+
+def validate(folder, files):
+    for name, digest in files.items():
+        with (folder / name).open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+                raise ValueError(f"Wrong adapter file {name}")
+    if {p.name for p in folder.glob("*.safetensors")} != {
+        n for n in files if n.endswith(".safetensors")
+    }:
+        raise ValueError("Unexpected weights in adapter directory")
+
+
+def fetch(kind, revision, folder):
+    from huggingface_hub import hf_hub_download
+
+    repo, files = MODELS[kind]
+    if revision is None:
+        revision = json.loads((ROOT / "research/release.json").read_text())[kind]
+    if not re.fullmatch("[a-f0-9]{40}", revision):
+        raise ValueError("Expected immutable Hub commit")
+    for name in [
+        *files,
+        "LICENSE",
+        "NOTICE",
+        "manifest.json",
+        "README.md",
+        "SHA256SUMS",
+    ]:
+        hf_hub_download(
+            repo, filename=name, revision=revision, token=False, local_dir=folder
+        )
+    validate(folder, files)
+    print("Verified", repo, revision)
+
+
+def listen(folder, path, language, base):
+    import numpy as np
+    import soundfile as sf
+
+    sys.path.insert(0, str(ROOT / "lab/large"))
+    from large import network, switch, transcribe, verify
+
+    with sf.SoundFile(path) as audio:
+        if (
+            audio.channels != 1
+            or audio.samplerate != 16000
+            or not 1 <= len(audio) <= 35 * 16000
+        ):
+            raise ValueError("Use 16 kHz mono audio up to 35 s")
+        wave = audio.read(dtype="float32")
+    if not np.isfinite(wave).all():
+        raise ValueError("Invalid samples")
+    verify()
+    m = network(None if base else folder / "adapter.safetensors")
+    switch(m, 0.0 if base else 0.25)
+    print(transcribe(m, wave, language))
+
+
+def edit(folder, serial, base, raw):
+    from v2edit import nanbeige as n
+    from v2edit.lookahead import preview
+    from v2edit.review import review
+
+    n.verify()
+    n.PROFILES["tuned"] = (n.BASE, folder)
+    n.DIGEST = MODELS["edit"][1]["adapters.safetensors"]
+    m, t = n.open_model("base" if base else "tuned")
+    decode = n.suggest if serial else preview
+    for line in sys.stdin:
+        source = line.rstrip("\n")
+        text = decode(m, t, source)
+        print(
+            json.dumps(
+                {"source": source, "suggestion": text, "review": True, "reason": "raw"}
+                if raw
+                else review(source, text),
+                ensure_ascii=False,
+            ),
+            flush=True,
+        )
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="action", required=True)
+    get = sub.add_parser("fetch")
+    get.add_argument("kind", choices=MODELS)
+    get.add_argument("--revision")
+    listen_cmd = sub.add_parser("asr")
+    listen_cmd.add_argument("audio", type=Path)
+    listen_cmd.add_argument("--language", choices=["auto", "pt", "en"], default="auto")
+    text_cmd = sub.add_parser("edit")
+    text_cmd.add_argument("--serial", action="store_true")
+    text_cmd.add_argument(
+        "--raw",
+        action="store_true",
+        help="Show the candidate before conservative review checks",
+    )
+    for cmd in (listen_cmd, text_cmd):
+        cmd.add_argument("--base", action="store_true")
+    for cmd in (get, listen_cmd, text_cmd):
+        cmd.add_argument("--adapter", type=Path)
+    args = p.parse_args()
+    kind = args.kind if args.action == "fetch" else args.action
+    folder = args.adapter or ROOT / ".local/v2/released" / kind
+    if args.action == "fetch":
+        return fetch(kind, args.revision, folder)
+    if not args.base:
+        validate(folder, MODELS[kind][1])
+    if Path.cwd().resolve() != ROOT:
+        p.error("Run from the nexo-model root")
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    if kind == "asr":
+        return listen(folder, args.audio, args.language, args.base)
+    edit(folder, args.serial, args.base, args.raw)
+
+
+if __name__ == "__main__":
+    main()

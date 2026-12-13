@@ -1,0 +1,46 @@
+{
+  "dev": {
+    "score": {
+      "n": 108,
+      "clean": 60,
+      "keep": 60,
+      "edit": 48,
+      "fix": 31,
+      "wrong": 4,
+      "number_or_negation": 1,
+      "empty": 0,
+      "cer": 0.055379,
+      "utility": 27
+    },
+    "reasons": {
+      "candidate": 35,
+      "unchanged": 64,
+      "missing_word": 3,
+      "condition_or_polarity": 3,
+      "unsupported_number": 1,
+      "length": 2
+    }
+  },
+  "test": {
+    "score": {
+      "n": 108,
+      "clean": 60,
+      "keep": 60,
+      "edit": 48,
+      "fix": 27,
+      "wrong": 3,
+      "number_or_negation": 0,
+      "empty": 0,
+      "cer": 0.07242,
+      "utility": 24
+    },
+    "reasons": {
+      "missing_word": 4,
+      "candidate": 30,
+      "unchanged": 58,
+      "ambiguous_number": 5,
+      "unsupported_number": 4,
+      "condition_or_polarity": 7
+    }
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 242" role="img" aria-labelledby="title desc">
+<title id="title">Fonlume 2</title><desc id="desc">A gold pulse traces the inner edge of an open letter F. Speech and editing on Apple Silicon.</desc>
+<defs>
+<linearGradient id="ground" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#101d31"/><stop offset="1" stop-color="#172c41"/></linearGradient>
+<linearGradient id="ink" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#49cbb9"/><stop offset="1" stop-color="#bafadc"/></linearGradient>
+</defs>
+<rect width="1024" height="242" rx="24" fill="url(#ground)"/>
+<path d="M72 178v-56a62 62 0 0 1 62-62h62M103 178v-53a34 34 0 0 1 34-34h44" stroke="url(#ink)" stroke-width="17" stroke-linecap="round" fill="none"/>
+<path stroke="#ffc772" stroke-width="12" stroke-linecap="round" fill="none" d="M137 137v22m23-41v55m23-37v22"/>
+<g font-family="Helvetica Neue,Helvetica,Arial,sans-serif" fill="#f6f7f5">
+<text x="247" y="133" font-size="93" font-weight="600" letter-spacing="-4">Fonlume <tspan fill="#ffc772" font-weight="300">2</tspan></text>
+<text x="253" y="179" font-size="24" fill="#acdddb" letter-spacing="1">Speech recognition and dictation editing</text>
+<g fill="#9bbcc8" font-size="16" letter-spacing="2"><text x="848" y="70">RESEARCH</text><text x="848" y="96">DEC 2026</text></g>
+</g></svg>

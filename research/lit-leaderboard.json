@@ -1,0 +1,192 @@
+{
+  "retrieved_utc": "2026-12-13T21:13:44.705082+00:00",
+  "url": "https://hf-audio-open-asr-leaderboard.hf.space/config",
+  "display_order_sha256": "85603072d2be9b27590620b7040bdf77a1aa63ee15953444284e68981509b9c5",
+  "english_headers": [
+    "Rank",
+    "Rank Δ",
+    "model",
+    "Average WER ⬇️",
+    "RTFx ⬆️️",
+    "VoiceCodeBench Entity Match ⬆️",
+    "AMI-Cleaned",
+    "Earnings22-Cleaned-AA-chunked",
+    "Gigaspeech-Cleaned",
+    "SPGISpeech",
+    "URGENT24",
+    "Voice Arena Monsoon",
+    "Voxpopuli-AA-Cleaned",
+    "Private (scripted)",
+    "Private (conversational)"
+  ],
+  "multilingual_headers": [
+    "Rank",
+    "Model",
+    "Average Rank ⬇️",
+    "Average ER ⬇️",
+    "Coverage",
+    "🇨🇳 Chinese",
+    "🇩🇪 German",
+    "🇫🇷 French",
+    "🇮🇹 Italian",
+    "🇪🇸 Spanish",
+    "🇵🇹 Portuguese",
+    "🇮🇳 Hindi",
+    "🇳🇱 Dutch",
+    "🇦🇲 Armenian",
+    "🇵🇰 Urdu",
+    "🇻🇳 Vietnamese"
+  ],
+  "english_rows": 80,
+  "multilingual_rows": 81,
+  "portuguese_scores": 55,
+  "english_first_five_name_and_wer": [
+    [
+      "yoob/yoob-asr-pro-v1",
+      4.47
+    ],
+    [
+      "zoom/scribe_v2.1_pro",
+      4.87
+    ],
+    [
+      "SperoAI/odesa-1-proNEW",
+      4.96
+    ],
+    [
+      "CohereLabs/cohere-transcribe-2.0 🤗NEWPARETO",
+      4.97
+    ],
+    [
+      "ishiki-labs/ishiki-asr-1.0 🤗 🧩",
+      5.02
+    ]
+  ],
+  "multilingual_first_five_name_coverage_portuguese": [
+    [
+      "microsoft/azure-speech-09-2026",
+      "10/11",
+      2.94
+    ],
+    [
+      "openai/gpt-transcribe",
+      "11/11",
+      3.74
+    ],
+    [
+      "eesi-ai/nur-v1NEW",
+      "10/11",
+      3.15
+    ],
+    [
+      "yoob/yoob-asr-pro-v1",
+      "10/11",
+      3.62
+    ],
+    [
+      "modulate/multilingual",
+      "11/11",
+      4.9
+    ]
+  ],
+  "lowest_five_displayed_portuguese": [
+    [
+      "CohereLabs/cohere-transcribe-2.0 🤗NEW",
+      2.82
+    ],
+    [
+      "elevenlabs/scribe_v2",
+      2.9
+    ],
+    [
+      "microsoft/azure-speech-09-2026",
+      2.94
+    ],
+    [
+      "eesi-ai/nur-v1NEW",
+      3.15
+    ],
+    [
+      "SperoAI/odesa-1-proNEW",
+      3.39
+    ]
+  ],
+  "portuguese_comparators": [
+    [
+      "CohereLabs/cohere-transcribe-2.0 🤗NEW",
+      2.82
+    ],
+    [
+      "TheStageAI/thewhisper-large-v3-turbo 🤗",
+      3.62
+    ],
+    [
+      "mistralai/Voxtral-Small-24B-2507 🤗",
+      3.77
+    ],
+    [
+      "CohereLabs/cohere-transcribe-2.0-nano 🤗NEW",
+      3.82
+    ],
+    [
+      "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B 🤗",
+      4.08
+    ],
+    [
+      "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-FP8 🤗",
+      4.12
+    ],
+    [
+      "openai/whisper-large-v3-turbo 🤗",
+      4.62
+    ],
+    [
+      "moondream/parakeet-ultra 🤗",
+      4.88
+    ],
+    [
+      "mistralai/Voxtral-Mini-3B-2507 🤗",
+      4.9
+    ],
+    [
+      "openai/whisper-large-v3 🤗PARETO",
+      4.94
+    ],
+    [
+      "CohereLabs/cohere-transcribe-03-2026 🤗",
+      6.0
+    ],
+    [
+      "nvidia/parakeet-tdt-0.6b-v3 🤗",
+      6.08
+    ],
+    [
+      "Qwen/Qwen3-ASR-1.7B-hf 🤗",
+      6.16
+    ],
+    [
+      "mistralai/Voxtral-Mini-4B-Realtime-2602 🤗",
+      6.22
+    ],
+    [
+      "nvidia/parakeet-tdt-0.6b-v3 (fast-gpu-asr) 🤗",
+      6.22
+    ],
+    [
+      "nvidia/canary-1b-v2 🤗",
+      6.26
+    ],
+    [
+      "nvidia/nemotron-3.5-asr-streaming-0.6b 🤗",
+      8.25
+    ],
+    [
+      "qvac/TranscribePsy-250M-EU-sub 🤗",
+      8.78
+    ],
+    [
+      "Qwen/Qwen3-ASR-0.6B-hf 🤗",
+      10.0
+    ]
+  ]
+}

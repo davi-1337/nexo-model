@@ -1,0 +1,38 @@
+# Evaluation protocol and observed results
+
+13 December 2026. Compare each candidate with its own frozen control on the same inputs. Keep the [development decisions](training-methodology.md) separate from the [reused evaluation samples](datasets.md). These are offline component tests.
+
+## Recognition
+
+Use 16 kHz mono audio, a known language, greedy decoding and a 112-token ceiling. The [scorer](../lab/speech/evaluate.py) case-folds NFC text, extracts Unicode words and joins them with spaces. Divide summed edit distances by total reference words for WER and by characters including spaces for CER. The scores below show word errors **before → after** adaptation on 100 readings per language.
+
+| Fit | Portuguese / 3,095 words | English / 2,162 words |
+|---|---:|---:|
+| [S1](../lab/speech/results/holdout.json) | 931 → 1,102 | 185 → 235 |
+| [S2](../lab/nano/results/holdout.json) | 148 → 172 | 42 → 46 |
+| [S3 Mac](../lab/large/results/holdout.json) | 98 → 105 | 37 → 37 |
+| [S3 A100](../lab/large/results/cuda/holdout.json) | 98 → 97 | 37 → 37 |
+
+The required WER reductions were two percentage points per language for S1, one mean point for S2 and 0.25 mean points for S3. All four fits fell short. [S3's only A100 gain](large-results.md) changed “IX” to “nove”. Both S3 updates ran on the same six-bit Mac base. The paired 95% WER intervals resample readers 10,000 times, with only four Portuguese and 20 English readers. Warm processing times start from audio in memory. The S3 replay checked text identity after an interrupted timing run.
+
+## Editing
+
+On the 108 authored messages, count exact clean copies, exact repairs and other changes to inputs needing repair. Utility equals repairs minus four per changed clean message and one per wrong edit. Copy scores zero. Character error here uses the original target strings. For paired comparisons, [resample scenario families together](../v2edit/metrics.py). [Number and polarity flags](../v2edit/metrics.py) can miss swapped owners and lost conditions.
+
+| System | Kept / 60 | Fixed / 48 | Wrong edits | Flags | Utility |
+|---|---:|---:|---:|---:|---:|
+| [E4 selected](results/edit-evaluation.json) | 60 | 9 | 0 | 0 | 9 |
+| [G1 base](results/rewrite-test.json) | 43 | 5 | 11 | 6 | −74 |
+| [G1 tuned](results/rewrite-test.json) | 50 | 38 | 6 | 4 | −8 |
+| [N1 base](results/nanbeige-eval.json) | 35 | 2 | 25 | 38 | −123 |
+| [N1 tuned](results/nanbeige-eval.json) | 48 | 7 | 6 | 11 | −47 |
+
+G1 and N1 scores use trimmed batch outputs capped at 96 tokens. Six tuned N1 test outputs reached the cap. The [serial path](../v2edit/nanbeige.py) falls back to the input on truncation. One of its first 24 tuned results differed from batch output. The compact N1 variant missed the [development CER limit](experiment-registry.md). These measurements exclude key release, insertion and human acceptance.
+
+### N2 follow-up
+
+The [second fit](results/nanbeige-n2-eval.json) with a mixed 4/6/8-bit MLX backbone and a full precision adapter scored 56/60 unchanged and 39/48 exact repairs. The 108 inputs include three language groups of 20 clean and 16 repair items each. PT-BR scored 18 and 12, English 19 and 15, mixed 19 and 12. There were seven wrong edits, six numerical or condition flags, no truncations and utility 16. Test CER was 2.09%. Exact gains over the identical base were +58 with a paired family bootstrap range of +43 to +73. Against G1 it was +7, range −2 to +17. The 5,000 resamples use seed 214 over 24 families and count exact matches, with varying sample sizes. Training data and evaluation families were separated. Use of this test across generations, shared generation rules, small sample sizes and selection bias still limit inference.
+
+A four-bit output head reduced the weight file from 2,489,539,448 to 2,234,341,971 bytes. On development, CER rose from 16.77% to 18.13% despite equal fix and copy counts. This exceeds the 0.5 percentage point tolerance. On test the smaller model retained 55 and fixed 39. The selected MLX base is 70.1% smaller on disk than the original BF16 shards. There is no matched generation comparison to BF16. See [training and runtime differences](licensing.md).
+
+A [post hoc review filter](../v2edit/review.py) declines unsupported digits, certain multiple-number changes, condition differences, missing words without cues and large expansions. On the same [batch results](results/nanbeige-n2-review.json), it kept all 60 clean items, fixed 27 and made three wrong edits. Zero flags by this heuristic does not establish safety. Its thresholds were written after viewing the errors. A fresh test is essential. A line emitted by the CLI is always a suggestion requiring review.

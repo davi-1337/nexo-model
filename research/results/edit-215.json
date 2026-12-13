@@ -1,0 +1,608 @@
+{
+  "base": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+  "code": {
+    "actions.py": "1c8bc3a43a3effcbace2cfff078b840eabc9361e176d0d24f66a04b6a177b2b3",
+    "base.py": "22af0d684c5b522c2d601826d1c4614a61a10d8fe35ed950ee592bc5d828226a",
+    "cleanup.py": "8941c9bd22c6f409ef45313d81e1cddf8a0472969df8fbf0642984fcef59be6c",
+    "edit_actions.py": "8cab23b0ab816cded2a090d928c1bf0d910aa33fd9c0ebda7047ee00167a2d73",
+    "metrics.py": "f7b6ab60b589591a9ad4b0108a54b7f19750dcae659c0a4bac903857bf8c4ae6",
+    "model.py": "174392dbfec26ff44d4273e5c0431f5b6ce3498822efa6de7552f27e760c6454",
+    "train.py": "f429f92a753ac5c2913bd93b9fa5449db2e03dc364a64ba3bda18bfb8f00a142"
+  },
+  "contextual": {
+    "base": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+    "branch": "supervised",
+    "cer": 0.074532,
+    "clean": 218,
+    "contextual": true,
+    "edit": 213,
+    "empty": 0,
+    "fix": 31,
+    "group": "strict",
+    "keep": 217,
+    "n": 431,
+    "number_or_negation": 0,
+    "parameters": 106625,
+    "sha256": "67acd0716b9d81697896321af7b7b27a03028e1547ef8a6f2e3abfaf139d059a",
+    "threshold": 0.85,
+    "utility": 4,
+    "wrong": 23
+  },
+  "data": {
+    "barali-aux": "6c93f483b2e87841e23a4ce60f23563dcea2254006d554b6b293dc75962f318b",
+    "barali-dev": "620e1675140f8411c2c3aac3dc7437d6cdae1d7c58bcdfbbbaa868bfb6352fcd",
+    "dev": "ca3a6d0ea6b7adc224a7ef277a769c727ea38d670d57bd419f74fe67de521577",
+    "train": "b5ac81daadc49d04f8c7f6a4e3130d33869dcff9c9ee4176d996ce80ddfe54b3"
+  },
+  "dev": {
+    "active": 100,
+    "copy": {
+      "cer": 0.091803,
+      "clean": 218,
+      "edit": 213,
+      "empty": 0,
+      "fix": 0,
+      "keep": 218,
+      "n": 431,
+      "number_or_negation": 0,
+      "utility": 0,
+      "wrong": 0
+    },
+    "first": {
+      "cer": 0.066487,
+      "clean": 218,
+      "edit": 213,
+      "empty": 0,
+      "fix": 47,
+      "keep": 205,
+      "n": 431,
+      "number_or_negation": 0,
+      "utility": -45,
+      "wrong": 40
+    },
+    "oracle": 53,
+    "prior_oracle": 40
+  },
+  "device": "cpu",
+  "expanded": {
+    "ceiling": {
+      "active": 644,
+      "copy": {
+        "cer": 0.105771,
+        "clean": 1076,
+        "edit": 1198,
+        "empty": 0,
+        "fix": 0,
+        "keep": 1076,
+        "n": 2274,
+        "number_or_negation": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "first": {
+        "cer": 0.07826,
+        "clean": 1076,
+        "edit": 1198,
+        "empty": 0,
+        "fix": 388,
+        "keep": 976,
+        "n": 2274,
+        "number_or_negation": 0,
+        "utility": -168,
+        "wrong": 156
+      },
+      "oracle": 417,
+      "prior_oracle": 145
+    },
+    "context-reward": [
+      {
+        "cer": 0.071518,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 37,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": 9,
+        "wrong": 20
+      },
+      {
+        "cer": 0.074847,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 34,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": 13,
+        "wrong": 13
+      },
+      {
+        "cer": 0.075318,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 33,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 13,
+        "wrong": 12
+      },
+      {
+        "cer": 0.078489,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 27,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 9,
+        "wrong": 10
+      }
+    ],
+    "context-supervised": [
+      {
+        "cer": 0.074113,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 35,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": 13,
+        "wrong": 14
+      },
+      {
+        "cer": 0.075685,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 34,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": 15,
+        "wrong": 11
+      },
+      {
+        "cer": 0.077336,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 30,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 12,
+        "wrong": 10
+      },
+      {
+        "cer": 0.08014,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 11,
+        "wrong": 7
+      }
+    ],
+    "lexical-reward": [
+      {
+        "cer": 0.072698,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 35,
+        "keep": 214,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": 1,
+        "wrong": 18
+      },
+      {
+        "cer": 0.072147,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 35,
+        "keep": 215,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": 5,
+        "wrong": 18
+      },
+      {
+        "cer": 0.072226,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 31,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 9,
+        "wrong": 18
+      },
+      {
+        "cer": 0.073248,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 29,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 8,
+        "wrong": 17
+      }
+    ],
+    "lexical-supervised": [
+      {
+        "cer": 0.073929,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 33,
+        "keep": 214,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": 1,
+        "wrong": 16
+      },
+      {
+        "cer": 0.078489,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 27,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": 16,
+        "wrong": 7
+      },
+      {
+        "cer": 0.083049,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 16,
+        "keep": 218,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 11,
+        "wrong": 5
+      },
+      {
+        "cer": 0.087636,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 12,
+        "keep": 218,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 11,
+        "wrong": 1
+      }
+    ],
+    "pilot": {
+      "exact_resume": true,
+      "final": [
+        0.0009199242922477424,
+        7.123321056365967
+      ],
+      "initial": [
+        0.5871173739433289,
+        0.8493319153785706
+      ],
+      "n": 8
+    }
+  },
+  "fit_veto": false,
+  "seed": 215,
+  "selected": {
+    "base": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+    "branch": "supervised",
+    "cer": 0.086089,
+    "clean": 218,
+    "contextual": false,
+    "edit": 213,
+    "empty": 0,
+    "fix": 14,
+    "group": "strict",
+    "keep": 218,
+    "n": 431,
+    "number_or_negation": 0,
+    "parameters": 32897,
+    "sha256": "9b3431c8b823601be05c1bb1b184f130686e79cf9d1a1f72bf6d9e0b7b97793c",
+    "threshold": 0.95,
+    "utility": 5,
+    "wrong": 9
+  },
+  "strict": {
+    "ceiling": {
+      "active": 348,
+      "copy": {
+        "cer": 0.139112,
+        "clean": 354,
+        "edit": 645,
+        "empty": 0,
+        "fix": 0,
+        "keep": 354,
+        "n": 999,
+        "number_or_negation": 0,
+        "utility": 0,
+        "wrong": 0
+      },
+      "first": {
+        "cer": 0.082956,
+        "clean": 354,
+        "edit": 645,
+        "empty": 0,
+        "fix": 297,
+        "keep": 345,
+        "n": 999,
+        "number_or_negation": 0,
+        "utility": 219,
+        "wrong": 42
+      },
+      "oracle": 300,
+      "prior_oracle": 21
+    },
+    "context-reward": [
+      {
+        "cer": 0.071702,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 37,
+        "keep": 213,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": -9,
+        "wrong": 26
+      },
+      {
+        "cer": 0.072803,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 35,
+        "keep": 215,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": -2,
+        "wrong": 25
+      },
+      {
+        "cer": 0.074532,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 31,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 4,
+        "wrong": 23
+      },
+      {
+        "cer": 0.077703,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 2,
+        "wrong": 20
+      }
+    ],
+    "context-supervised": [
+      {
+        "cer": 0.072278,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 36,
+        "keep": 213,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": -10,
+        "wrong": 26
+      },
+      {
+        "cer": 0.074716,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 32,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": 1,
+        "wrong": 23
+      },
+      {
+        "cer": 0.074532,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 31,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 4,
+        "wrong": 23
+      },
+      {
+        "cer": 0.078149,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 25,
+        "keep": 217,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 3,
+        "wrong": 18
+      }
+    ],
+    "lexical-reward": [
+      {
+        "cer": 0.076943,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": -3,
+        "wrong": 21
+      },
+      {
+        "cer": 0.077363,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": -2,
+        "wrong": 20
+      },
+      {
+        "cer": 0.077363,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": -2,
+        "wrong": 20
+      },
+      {
+        "cer": 0.079485,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 21,
+        "keep": 218,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 3,
+        "wrong": 18
+      }
+    ],
+    "lexical-supervised": [
+      {
+        "cer": 0.077651,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 26,
+        "keep": 215,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.5,
+        "utility": -6,
+        "wrong": 20
+      },
+      {
+        "cer": 0.080324,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 21,
+        "keep": 216,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.7,
+        "utility": -5,
+        "wrong": 18
+      },
+      {
+        "cer": 0.083783,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 17,
+        "keep": 218,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.85,
+        "utility": 5,
+        "wrong": 12
+      },
+      {
+        "cer": 0.086089,
+        "clean": 218,
+        "edit": 213,
+        "empty": 0,
+        "fix": 14,
+        "keep": 218,
+        "n": 431,
+        "number_or_negation": 0,
+        "threshold": 0.95,
+        "utility": 5,
+        "wrong": 9
+      }
+    ],
+    "pilot": {
+      "exact_resume": true,
+      "final": [
+        0.0009199242922477424,
+        7.123321533203125
+      ],
+      "initial": [
+        0.5871173739433289,
+        0.8493319153785706
+      ],
+      "n": 8
+    }
+  },
+  "torch": "2.15.0",
+  "wall_s": 42.67356366700005
+}

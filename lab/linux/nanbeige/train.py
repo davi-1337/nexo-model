@@ -350,13 +350,23 @@ def train(model, data, args, device, start):
     nparams = sum(p.numel() for p in weights.values())
     if device == "cuda" and nparams != 425984:
         raise ValueError("Unexpected trainable size")
-    opt = torch.optim.AdamW(weights.values(), lr=8e-5, weight_decay=0.0)
+    extended = getattr(args, "extended", False)
+    rate = 2e-4 if extended else 8e-5
+    opt = torch.optim.AdamW(weights.values(), lr=rate, weight_decay=0.0)
     train_rows, dev_rows = data
     order = chunks(train_rows, args.batch_size)
     tail = order.pop() if len(order[-1]) < args.batch_size else None
     random.Random(SEED).shuffle(order)
     if tail:
         order.append(tail)
+    if extended:
+        for epoch in (1, 2):
+            more = chunks(train_rows, args.batch_size)
+            tail = more.pop() if len(more[-1]) < args.batch_size else None
+            random.Random(SEED + epoch).shuffle(more)
+            order.extend(more)
+            if tail:
+                order.append(tail)
     valid = chunks(dev_rows, args.batch_size)
     identity = {
         "model": MODEL,
@@ -368,7 +378,8 @@ def train(model, data, args, device, start):
         "prompt": PROMPT,
         "trainable": nparams,
         "batch_size": args.batch_size,
-        "lr": 8e-5,
+        "lr": rate,
+        "epochs": 3 if extended else 1,
         "data": {k: v[1] for k, v in DATA.items()},
         "torch": str(torch.__version__),
         "gpu": torch.cuda.get_device_name() if device == "cuda" else "cpu",
@@ -514,7 +525,16 @@ def main():
     )
     parser.add_argument("--seconds", type=int, default=480)
     parser.add_argument("--limit", type=int, choices=[128, 256, 512, 999], default=999)
+    parser.add_argument(
+        "--extended",
+        action="store_true",
+        help="N2: three passes, eight examples per step, LR 0.0002",
+    )
     args = parser.parse_args()
+    if args.extended:
+        if args.batch_size != 8 or args.limit != 999:
+            parser.error("N2 requires --batch-size 8 and the full input")
+        args.limit = 2997
     BASE = args.base
     if args.command == "fetch":
         return fetch(args.small)

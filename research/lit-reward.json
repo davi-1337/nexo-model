@@ -1,0 +1,170 @@
+{
+  "scope": "selected synthetic diagnostics, no fitted policy",
+  "repairs": 9,
+  "one_step_hits": 1,
+  "two_step_hits": 7,
+  "one_step_choices": 29,
+  "two_step_choices": 43,
+  "noncopy_ties": 10,
+  "cases": [
+    {
+      "language": "pt",
+      "source": "O total é um, digo, dois.",
+      "target": "O total é dois.",
+      "one_hit": false,
+      "two_hit": false,
+      "one_count": 1,
+      "two_count": 1,
+      "noncopy_ties": 0
+    },
+    {
+      "language": "pt",
+      "source": "Hum, fale com a Lara, quer dizer, Sara.",
+      "target": "Fale com a Sara.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 4,
+      "two_count": 6,
+      "noncopy_ties": 1
+    },
+    {
+      "language": "pt",
+      "source": "O lote azul é da Bia, digo, Lia. O lote verde é da Lia, digo, Bia.",
+      "target": "O lote azul é da Lia. O lote verde é da Bia.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 3,
+      "two_count": 4,
+      "noncopy_ties": 2
+    },
+    {
+      "language": "en",
+      "source": "Keep the blue bag, sorry, box. The green bag stays.",
+      "target": "Keep the blue box. The green bag stays.",
+      "one_hit": true,
+      "two_hit": true,
+      "one_count": 2,
+      "two_count": 2,
+      "noncopy_ties": 0
+    },
+    {
+      "language": "en",
+      "source": "Plan A goes to Leo, I mean Mia. Plan B goes to Mia, I mean Leo.",
+      "target": "Plan A goes to Mia. Plan B goes to Leo.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 3,
+      "two_count": 4,
+      "noncopy_ties": 2
+    },
+    {
+      "language": "en",
+      "source": "Use the green ribbon, sorry, thread, and blue paper, I mean card.",
+      "target": "Use the green thread, and blue card.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 3,
+      "two_count": 4,
+      "noncopy_ties": 1
+    },
+    {
+      "language": "en",
+      "source": "Uh, update git hub, I mean git lab.",
+      "target": "Update GitLab.",
+      "one_hit": false,
+      "two_hit": false,
+      "one_count": 5,
+      "two_count": 10,
+      "noncopy_ties": 1
+    },
+    {
+      "language": "mixed",
+      "source": "Hum, corrige o git hub.",
+      "target": "Corrige o GitHub.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 4,
+      "two_count": 6,
+      "noncopy_ties": 2
+    },
+    {
+      "language": "mixed",
+      "source": "Uh, troca o deploy, digo, build.",
+      "target": "Troca o build.",
+      "one_hit": false,
+      "two_hit": true,
+      "one_count": 4,
+      "two_count": 6,
+      "noncopy_ties": 1
+    }
+  ],
+  "unchanged_input_alternatives": {
+    "Um, dois, três.": [],
+    "Please wait, I mean it.": [],
+    "I use react to refer to a verb.": [
+      "I use React to refer to a verb."
+    ]
+  },
+  "reward_controls": {
+    "approved": {
+      "draft": "Post 8 patches for Ava, but only if Li agrees.",
+      "reward": 2.0,
+      "number_or_negation": 0,
+      "proposed": false
+    },
+    "copy": {
+      "draft": "Um, post 8 patches for Eve, I mean Ava, but only if Li agrees.",
+      "reward": 0.0,
+      "number_or_negation": 0,
+      "proposed": true
+    },
+    "empty": {
+      "draft": "",
+      "reward": -4.0,
+      "number_or_negation": 1,
+      "proposed": false
+    },
+    "too_short": {
+      "draft": "Post.",
+      "reward": -3.911765,
+      "number_or_negation": 1,
+      "proposed": false
+    },
+    "owner_swap": {
+      "draft": "Post 8 patches for Li, but only if Ava agrees.",
+      "reward": 0.0,
+      "number_or_negation": 0,
+      "proposed": false
+    },
+    "wrong_name": {
+      "draft": "Post 8 patches for Eva, but only if Li agrees.",
+      "reward": 0.0,
+      "number_or_negation": 0,
+      "proposed": false
+    },
+    "number": {
+      "draft": "Post 9 patches for Ava, but only if Li agrees.",
+      "reward": -1.558824,
+      "number_or_negation": 1,
+      "proposed": false
+    },
+    "add_negation": {
+      "draft": "Post 8 patches for Ava, but only if Li does not agree.",
+      "reward": -2.088235,
+      "number_or_negation": 1,
+      "proposed": false
+    },
+    "omit_condition": {
+      "draft": "Post 8 patches for Ava.",
+      "reward": -2.852941,
+      "number_or_negation": 1,
+      "proposed": false
+    },
+    "unsupported": {
+      "draft": "Post 8 patches for Ava, but only if Li agrees. Today.",
+      "reward": 0.0,
+      "number_or_negation": 0,
+      "proposed": false
+    }
+  }
+}

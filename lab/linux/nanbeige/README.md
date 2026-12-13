@@ -94,3 +94,15 @@ MLX_PYTHON="$PWD/.venv/bin/python" .local/v2/edit/env/bin/python -B lab/linux/na
 ```
 
 All five local tests passed on Apple Silicon. A small randomly initialized five-block, two-pass model exercised sharded BF16 loading, gradients, loss equality with the upstream masked-label implementation, exact adapter recovery after 128 examples and native MLX loading. With a nonzero adapter the maximum absolute logit difference between PyTorch and MLX was 1.79 × 10⁻⁷. Independently, all 1,107 prompt token sequences matched between the training tokenizer and the Mac MLX tokenizer. These local checks used no pretrained shards and provide no estimate of full-model quality, GPU throughput or rental cost.
+
+## A100 runs and extended schedule
+
+The historical N1 trainer is available at [40e055c](https://github.com/davi-1337/nexo-model/blob/40e055c390f164f75b75907aa5d4eb7782bade2a/lab/linux/nanbeige/train.py). It ran with a batch size of 16. Use that script for its exact source fingerprint. N2 starts from the same upstream checkpoint in a new, empty output directory. Use the current script and run the following after the setup and fetch steps.
+
+```sh
+timeout 570 nenv/bin/python -u train.py train --base /workspace/nanbeige --extended --seconds 480 --batch-size 8
+```
+
+Use the Python environment from setup in place of `nenv` as needed. Pass `--extended` to resume as well. This mode uses three shuffled passes of 999 pairs and a constant learning rate of 0.0002. Checkpoint directory names count examples seen, including repeats. Read the lowest development loss in `state.json`. Validate the selected adapter checksum and configuration before replay. N2 completed 375 updates, and the minimum occurred at 2,566 presentations, step 321. Transfer only the safe tensor files, JSON metadata and numeric traces for inference. The release omits optimizer state.
+
+See the [N1 log](../../../research/results/nanbeige-training.json), [N2 log](../../../research/results/nanbeige-n2-training.json) and [Mac instructions](../../../research/deployment-macos.md). The state files record precise batch sizes, model identities and script hashes. The original development splits and data extraction commands are in the [corpus card](../../../research/corpus-card.md).
