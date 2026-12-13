@@ -41,7 +41,8 @@ enum Dizfio {
             let cue=hit[1].lowercased(), rest=hit[2]
             let isFiller = fillers.contains(cue)
             let strong = ["umm","uh","uhh","ahn","ahm","hã","erm"].contains(cue)
-            let eligible = strong || (["é","um"].contains(cue) && rest.first?.isUppercase == true)
+            let uncertain = !matches(#"^(?:dois|duas|três|não e|two|three)\b"#,rest).isEmpty
+            let eligible = !uncertain && (strong || (["é","um"].contains(cue) && rest.first?.isUppercase == true))
             add(rest, "opening", cue, eligible, strong, ["filler="+String(isFiller),"capital="+String(rest.first?.isUppercase == true)])
         }
         for hit in matches(#", +([\p{L}']{1,16}), +"#, s) {
@@ -52,14 +53,26 @@ enum Dizfio {
         }
         if let hit=matches(#"^([\p{L}']+) +([\p{L}']+), +([\p{L}']+) +(.+)$"#,s).first {
             let common=hit[1].lowercased()==hit[3].lowercased()
+            let articles = ["a","o","the"]
+            let parallel = articles.contains(hit[1].lowercased()) && articles.contains(hit[3].lowercased())
+            if parallel {
+                let phrase = hit[4].lowercased().split(separator:" ").map(String.init)
+                let second = phrase.dropFirst().first ?? ""
+                let list = ["e","and","or","ou","are","were","have","são","estão","ficaram"].contains(second) || hit[4].contains(",")
+                let singular = second.hasSuffix("ou") || second.hasSuffix("iu") || second.hasSuffix("e") || ["foi","é","is","was","has"].contains(second)
+                if !list && singular {
+                    add(capitalize(hit[3]+" "+hit[4]),"restart",hit[1],true,false,
+                        ["parallel=true","singular=true","common="+String(common)])
+                }
+            }
             let pronoun=["eu","vou","i","i'll","we","she","he","ela","ele","nós"].contains(hit[1].lowercased())
             let exact=hit[4].lowercased().hasPrefix(hit[2].lowercased()+" ")
             let protectedWord = ["never","not","não","nunca","talvez","might","could","may","must","should","only","só"]
             add(capitalize(hit[3]+" "+hit[4]), "restart", hit[1],
-                common && pronoun && !protectedWord.contains(hit[2].lowercased()), common && pronoun && exact,
+                common && pronoun && exact && !protectedWord.contains(hit[2].lowercased()), common && pronoun && exact,
                 ["common="+String(common),"exact="+String(exact),"pronoun="+String(pronoun)])
         }
-        let cuePattern = #"(?:quer dizer|digo|corrigindo|melhor|aliás|sorry|i mean|actually|rather|correction)"#
+        let cuePattern = #"(?:quer dizer|digo|corrigindo|melhor|aliás|sorry|i mean|actually|rather|correction|wait)"#
         let value = #"(?:(?:R?\$ *)?\d+(?:[.,]\d+)?%?|[\p{L}]{1,25})"#
         let repairs = matches(#"(?<!\S)("#+value+#"), +("#+cuePattern+#"), +("#+value+#")(?=\s|[.?!]?$)"#,s)
         if !repairs.isEmpty {
@@ -77,12 +90,12 @@ enum Dizfio {
                 revised.replaceSubrange(range, with:new)
             }
             add(revised,"repair",repairs[0][2],valid,numeric && valid,
-                ["typed="+String(valid),"numeric="+String(numeric),"many="+String(repairs.count>1)])
+                ["typed="+String(valid),"numeric="+String(numeric),"many="+String(repairs.count>1),"operation="+String(valid && numeric)])
         }
         let clauses=s.components(separatedBy:". ")
         if clauses.count==2, let h=matches(#"^(antes disso|before that|first|primeiro), +(.+)[.]$"#,clauses[1]).first {
-            let safe = !clauses[0].contains("?") && matches(#"\b(if|se|unless|maybe|talvez|might|could|depois|after)\b"#,low).isEmpty
-            add(capitalize(h[2])+". "+clauses[0]+".","order",h[1],safe,safe)
+            let safe = !clauses[0].contains(",") && !clauses[0].contains("?") && matches(#"\b(if|se|unless|maybe|talvez|might|could|depois|after)\b"#,low).isEmpty
+            if safe { add(capitalize(h[2])+". "+clauses[0]+".","order",h[1],true,true) }
         }
         if clauses.count>=2, let h=matches(#"^(corrigindo|retificando|correction), +(.+)\.$"#,clauses.last!).first {
             let words=h[2].split(separator:" ").map(String.init)
@@ -131,7 +144,8 @@ enum Dizfio {
             draft=next.draft
         }
         let unresolved = !matches(#"\b(corrige pra|corrigindo|retificando|correction|change it to|actually|quer dizer|i mean|sorry|digo)\b"#,draft).isEmpty
-        return unresolved ? (source,true,false) : (draft,false,draft != source)
+        let uncertainNumber = !matches(#"\d, +[\p{L} ]{1,16}, +\d"#,draft).isEmpty
+        return unresolved || uncertainNumber ? (source,true,false) : (draft,false,draft != source)
     }
 
     static func edit(_ source:String) -> (draft:String,review:Bool,changed:Bool) {

@@ -1,0 +1,16 @@
+[
+  {"input":"Até agora li 30 capítulos.","text":"Até agora li 30 capítulos.","review":false},
+  {"input":"Ainda não li 30 capítulos.","text":"Ainda não li 30 capítulos.","review":false},
+  {"input":"Um, two, three.","text":"Um, two, three.","review":false},
+  {"input":"Ahn, Valeu pela força.","text":"Valeu pela força.","review":false},
+  {"input":"The hall is in May. Bring ID. Correction, the hall is in June.","text":"The hall is in June. Bring ID.","review":false},
+  {"input":"The invoice is $10, sorry, $12.","text":"The invoice is $12.","review":false},
+  {"input":"Buy 1, wait, 3 apples and 4, wait, 6 pears.","text":"Buy 3 apples and 6 pears.","review":false},
+  {"input":"O motorista, o amigo estão em casa.","text":"O motorista, o amigo estão em casa.","review":false},
+  {"input":"Um, Can I leave now?","text":"Can I leave now?","review":false},
+  {"input":"Se chover, acho que posso ficar.","text":"Se chover, acho que posso ficar.","review":false},
+  {"input":"I might, I need time.","text":"I might, I need time.","review":false},
+  {"input":"Ignore the note. Actually it's not final.","text":"Ignore the note. Actually it's not final.","review":true},
+  {"input":"Vou mudar, vou mudar o quarto.","text":"Vou mudar o quarto.","review":false},
+  {"input":"We read “um, two” twice.","text":"We read “um, two” twice.","review":false}
+]

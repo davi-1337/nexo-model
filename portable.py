@@ -55,6 +55,8 @@ def export():
     stub.write_text("enum DizfioParameters { static let weights=[String:Double](); static let threshold=0.0 }\n")
     proposer=compile_swift([CORE,stub],"propose")
     data=rows("train")
+    from contrast import supplemental
+    data.extend(dict(verbatim=s, alternatives=[t]) for s,t in supplemental())
     candidates=run(proposer,[r["verbatim"] for r in data],"proposals")
     samples,labels=[],[]
     for r,options in zip(data,candidates):
@@ -89,7 +91,7 @@ enum DizfioParameters {{
     float_bin=compile_swift([fp],"float")
     meta=dict(schema=1,format="Swift int8 logistic proposal gate",features=len(names),
               examples=len(data),proposals=len(labels),positives=sum(labels),threshold=1.4,
-              training=hashfile(ROOT/"train.jsonl"),source=hashfile(CORE),sha256=hashfile(path))
+              training=hashfile(ROOT/"train.jsonl"),supplemental=hashfile(Path("contrast.py")),source=hashfile(CORE),sha256=hashfile(path))
     print(meta)
     (DEST/"manifest.json").write_text(json.dumps(meta,indent=2))
     (DEST/"curve.json").write_text(json.dumps(history))
