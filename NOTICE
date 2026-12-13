@@ -1,0 +1,5 @@
+Nexo model lab, 2026
+Original code under Apache-2.0. Original synthetic data under CC0-1.0.
+Qwen and AgenticASR model files are separate Apache-2.0 downloads listed in bases.json.
+MLX and MLX-LM by Apple are MIT dependencies. Hugging Face Hub and Transformers are Apache-2.0 dependencies. RapidFuzz is MIT.
+This repository contains neither upstream weights nor third-party recordings.
