@@ -36,7 +36,7 @@ S2 processed 3.992 audio hours in 74.11 seconds of training steps. G1 processed 
 
 ## Paid runs
 
-We used two sequential Vast.ai A100 PCIe 80 GB instances with a 75 GB disk and PyTorch 2.8.0+cu128 in the CUDA 12.8 cuDNN 9 runtime. The first ran S3 CUDA and N1 at USD 1.09444/hour. An interrupted audio transfer required rebuilding the 256 readings on the host and comparing PCM hashes. The second ran N2 at USD 0.8875/hour. We recovered each adapter and validated its SHA-256 before destroying each instance. Both removals and an empty instance list were verified. Observed combined credit decrease after teardown was USD 0.69331. Late adjustments could change it. The amount includes provisioning, model downloads and idle time. No paid inference service or persistent cloud volume was used.
+We used two sequential Vast.ai A100 PCIe 80 GB instances with a 75 GB disk and PyTorch 2.8.0+cu128 in the CUDA 12.8 cuDNN 9 runtime. The first ran S3 CUDA and N1 at USD 1.09444/hour. An interrupted audio transfer required rebuilding the 256 readings on the host and comparing PCM hashes. The second ran N2 at USD 0.8875/hour. We recovered each adapter and validated its SHA-256 before destroying each instance. Both removals and an empty instance list were verified. Observed combined credit decrease after teardown settled at approximately USD 0.70381 at the last check, up from USD 0.69331 immediately after teardown. Late adjustments could change it. The amount includes provisioning, model downloads and idle time. No paid inference service or persistent cloud volume was used.
 
 | Run | Reported elapsed s | Updates | Checkpoint used |
 |---|---:|---:|---:|

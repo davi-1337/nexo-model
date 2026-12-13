@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this research software and its upstream models and data separately."
+title: "Fonlume 2: Offline speech and dictation editing experiments"
+type: software
+authors:
+  - family-names: "de Oliveira"
+    given-names: "Davi Antonio"
+    affiliation: "Independent Researcher, Brazil"
+version: "2.0.0-preview"
+date-released: "2026-12-13"
+repository-code: "https://github.com/davi-1337/nexo-model"
+license: Apache-2.0

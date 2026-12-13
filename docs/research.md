@@ -28,3 +28,9 @@ The [Nyra Verbatim Speech Benchmark](https://github.com/nyrahealth/nyra_verbatim
 ## Reward optimization · 13 December 2026
 
 I tested a [one-step policy with a frozen reference](policy.md) on licensed English training pairs. It corrected two fewer external messages than matched imitation. The test distinguishes the effect of a stronger preservation penalty from that of a different set of edit actions.
+
+## Fonlume 2 · GPU follow-up on 13 December 2026
+
+The [current comparison](../research/state-of-the-art.md) records the model roles and limitations of published WERs. The local trials used [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0/tree/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b) and [Nanbeige4.3-3B](https://huggingface.co/Nanbeige/Nanbeige4.3-3B/tree/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12). The [release record](../research/README.md) covers two A100 rentals, device-specific reproduction, negative studies, disabled automatic insertion and upstream rights.
+
+[Prompt-based speculative decoding for GEC](https://arxiv.org/abs/2612.01605) suggested looking for a fast path through unchanged text. We verified proposals with the target's causal logits. N2 improved both median and p95 on the Mac. N1 had worse p95, an important counterexample for drafts with little overlap. The [measurements](../research/evaluation-protocol.md) include both runs. [Hub dataset configuration](https://huggingface.co/docs/hub/datasets-manual-configuration) allowed the historical default split to stay unchanged while adding the new original-only corpus.

@@ -9,7 +9,8 @@ from mlx_lm.generate import batch_generate
 from external.evaluate import checked, records
 from uttermark_run import GERMAN, PUBLIC, check
 
-from .nanbeige import LIMIT, OUT, extended, open_model, prefix, score, verify, write
+from . import nanbeige as n
+from .nanbeige import LIMIT, OUT, open_model, prefix, score, verify, write
 
 
 def decode(m, t, inputs):
@@ -63,7 +64,12 @@ def main():
     import scoring
     from score_comparison import score_one
 
-    extended()
+    from fonlume import MODELS, validate
+
+    folder = Path(".local/v2/released/edit")
+    validate(folder, MODELS["edit"][1])
+    n.PROFILES["tuned"] = (n.BASE, folder)
+    n.DIGEST = MODELS["edit"][1]["adapters.safetensors"]
     verify()
     m, t = open_model("tuned")
     report = {}

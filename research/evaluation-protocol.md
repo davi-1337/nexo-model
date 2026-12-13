@@ -44,3 +44,25 @@ The clean replay then showed that the first rule counted the two parts of a time
 The [lookahead implementation](../v2edit/lookahead.py) uses up to 16 input tokens per proposal, finds the longest matching output suffix up to eight tokens, checks causal argmax predictions in parallel and removes unaccepted positions from all 44 KV caches. Each request gets a fresh cache. This follows [prompt-based speculative decoding](https://arxiv.org/abs/2612.01605). It needs no separate draft model. Floating point behavior can differ between shapes.
 
 After warm-up, alternate which decoder goes first for each of the 108 test prompts. The [N2 replay](results/nanbeige-n2-speed.json) had zero output disagreements. Median latency fell from 532.58 to 290.57 ms, p95 from 736.42 to 386.54 and p99 from 847.95 to 464.90. Total elapsed fell from 59.71 to 32.83 seconds. Timing covers tokenization, generation and detokenization, excluding loading, the review filter, speech recognition, UI and insertion. The [N1 replay](results/nanbeige-speed.json) also matched, but p95 increased from 2,080 to 2,363 ms. Draft verification can slow a model that rarely copies.
+
+## External text stress tests
+
+The [full-count report](results/nanbeige-n2-external.json) includes unprocessed examples in every denominator. The short-message protocol copies inputs of at least 96 tokens, reserved prompts and outputs that reach the cap. We use known oral transcripts and greedy N2, without the post hoc CLI rules. The [transfer script](../v2edit/transfer.py) records bypasses and caps before scoring. These runs assess text editing only.
+
+| Suite | Exact / total | Bypassed / capped | What went wrong |
+|---|---:|---:|---|
+| [UtterMark](https://github.com/davi-1337/uttermark/tree/934b1ce3eb71e6555e773c16da9265ec3f2a1d7f) | 57 / 102 | 0 / 0 | Four of 33 clean cases changed, 24 alarms |
+| UtterMark German supplement | 30 / 34 | 0 / 0 | Three alarms. German was outside training |
+| [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset) | 195 / 374 | 168 / 0 | 167/184 clean unchanged, 28/190 edits matched, 29 damage flags |
+| [AASR-Bench](https://huggingface.co/datasets/Andrew0425/AASR-Bench) English transcripts | 55 / 407 | 139 / 1 | 53/54 clean unchanged and 2/353 edits matched. CER 28.11% |
+
+The AASR result is literal agreement with a reference, **not an AASR score**. We did not run the audio track, Chinese split or official judge. This adapter frequently falls short on long-form restructuring. See the [comparison with published evaluations](state-of-the-art.md) for GSR-Bench and Tarsila-ASR. We could not verify a complete GSR-Bench distribution. The speech test used 100 NURC-SP clips from the Tarsila source. It cannot stand for the full 62,094-clip suite.
+
+After the [editor setup](deployment-macos.md), use an adjacent UtterMark checkout at the listed revision and the pinned public text sources. The model and scoring are local. The script checks scorer and data hashes. The text report goes to `.local/v2/nanbeige/n2-external.json`. The filenames in the release describe N2. For an independent replication, keep a separate checkout.
+
+```sh
+git clone https://github.com/davi-1337/uttermark ../uttermark
+git -C ../uttermark checkout 934b1ce3eb71e6555e773c16da9265ec3f2a1d7f
+.venv/bin/python external/evaluate.py fetch-text
+HF_HUB_OFFLINE=1 .venv/bin/python -m v2edit.transfer
+```

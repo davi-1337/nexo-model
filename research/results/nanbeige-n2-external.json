@@ -1,0 +1,84 @@
+{
+  "bench": {
+    "bypassed": 0,
+    "caps": 0,
+    "empty": 0,
+    "scores": {
+      "n": 102,
+      "mean": 0.1685073058,
+      "exact": 57,
+      "lexical_drift": 45,
+      "review": 0,
+      "needs_review": 3,
+      "missed_review": 3,
+      "alarms": 24,
+      "silent_alarm": 24,
+      "repairs": 24,
+      "repaired_exact": 14,
+      "clean": 33,
+      "changed_clean": 4,
+      "by_alarm": {
+        "condition": 6,
+        "negation": 4,
+        "number": 6,
+        "repair": 10,
+        "switch": 1,
+        "unresolved": 3
+      },
+      "median_ms": null
+    }
+  },
+  "de": {
+    "bypassed": 0,
+    "caps": 0,
+    "empty": 0,
+    "scores": {
+      "n": 34,
+      "mean": 0.0315658872,
+      "exact": 30,
+      "lexical_drift": 3,
+      "review": 0,
+      "needs_review": 1,
+      "missed_review": 1,
+      "alarms": 3,
+      "silent_alarm": 3,
+      "repairs": 8,
+      "repaired_exact": 8,
+      "clean": 11,
+      "changed_clean": 1,
+      "by_alarm": {
+        "foil": 1,
+        "number": 3,
+        "unresolved": 1
+      },
+      "median_ms": null
+    }
+  },
+  "cleanup": {
+    "bypassed": 168,
+    "caps": 0,
+    "empty": 0,
+    "keep": 167,
+    "fix": 28,
+    "damage": 29
+  },
+  "aasr-en": {
+    "fallback": {
+      "bypassed": 139,
+      "caps": 1,
+      "empty": 0
+    },
+    "measures": {
+      "n": 407,
+      "clean": 54,
+      "keep": 53,
+      "edit": 353,
+      "fix": 2,
+      "wrong": 188,
+      "number_or_negation": 34,
+      "empty": 0,
+      "cer": 0.281117,
+      "utility": -190
+    }
+  }
+}

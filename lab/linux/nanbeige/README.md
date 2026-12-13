@@ -2,7 +2,7 @@
 
 This is a standalone experiment for the [pinned Nanbeige4.3-3B release](https://huggingface.co/Nanbeige/Nanbeige4.3-3B/tree/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12). The [publisher](https://huggingface.co/Nanbeige/Nanbeige4.3-3B) marks it Apache-2.0. The base and its implementation stay separate from this directory's source files. The [configuration](https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12/config.json) describes 22 physical blocks shared across two passes. The checkpoint includes 4,169,800,704 parameters counting embeddings and the output projection. The two weight files require 8,339,624,728 bytes. Keep extra room for the environment and checkpoints.
 
-CUDA runs both the frozen language model and the new trainable projections in this experiment. The [mmBERT kit](../README.md) has a different training path. Speech recognition remains a separate MLX experiment on the Mac.
+CUDA runs both the frozen language model and the new trainable projections in this experiment. The [mmBERT kit](../README.md) has a different training path. [Speech recognition](../cohere/README.md) has its own CUDA trainer and MLX evaluation.
 
 ## Run on an existing worker
 

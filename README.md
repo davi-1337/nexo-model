@@ -1,4 +1,50 @@
-# DizFIO
+# Fonlume 2
+
+![Fonlume 2](research/assets/fonlume.svg)
+
+Two local experiments for [Nexos](https://github.com/davi-1337/nexo). The recognizer listens to short English and Brazilian Portuguese clips. The editor tries to keep what you meant after a false start. Both are small trainable additions to existing models. The app does not install them.
+
+> A chamada começa às 14h15, quer dizer, 15h15 se o sinal voltar.
+
+The preview returned “A chamada começa às 15h15 se o sinal voltar.” The condition survived. On another test, the raw editor turned “dezoito por cento” into “10%”. The review check rejects that change and keeps the original sentence.
+
+[Run the previews](research/deployment-macos.md) · [Hugging Face collection](https://huggingface.co/collections/davia1337/fonlume-2-6b1f2370f5980c9eeda17cfa) · [Research report](research/README.md) · [Earlier DizFIO experiments](#dizfio)
+
+## What changed on the same inputs?
+
+| Experiment | Before | After | What the result means |
+|---|---:|---:|---|
+| [Cohere Transcribe 2 adapter](https://huggingface.co/davia1337/Fonlume-2-ASR-2B) | 98 Portuguese word errors | 97 of 3,095 words | Only “IX” versus “nove”. English stayed at 37 of 2,162. |
+| [Nanbeige4.3-3B adapter](https://huggingface.co/davia1337/Fonlume-2-Edit-3B) | 37 exact drafts | 95 of 108 | Raw greedy generation on short authored scenarios. Four clean messages changed. |
+| Extra review checks | 56 clean messages kept | 60 of 60 | Exact edits fell from 39 to 28 of 48. These checks followed error analysis. |
+| Verified prompt copying | 533 ms | 291 ms | Median warm editing time on an M4 Pro. All 108 serial suggestions matched. |
+
+This is a research preview. The English public [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset) test was harder. It yielded 28 exact edits of 190, with 167 of 184 clean messages preserved. The short-input evaluation copied 168 of the 374 prompts without decoding. A local timing starts after model loading and excludes recording and insertion. The [test protocol](research/evaluation-protocol.md) covers the matched conditions and failures.
+
+## Try the editor
+
+Use Apple Silicon with Python 3.12 and uv. The mixed-precision base takes 2.49 GB. Downloads are explicit. These commands run from the repository root after cloning.
+
+```sh
+git clone https://github.com/davi-1337/nexo-model
+cd nexo-model
+uv sync --locked
+.venv/bin/python -m v2edit.nanbeige_base
+.venv/bin/python fonlume.py fetch edit
+echo 'Play it, um, once more.' | HF_HUB_OFFLINE=1 .venv/bin/python fonlume.py edit
+```
+
+The JSON suggestion reads “Play it once more.” Keep the process open for repeated messages. For audio, follow the [speech quickstart](research/deployment-macos.md#transcribe-speech). The [A100 trainers](lab/linux/cohere/README.md) and [three-pass editing schedule](lab/linux/nanbeige/README.md) are separate from inference.
+
+The [public corpus](https://huggingface.co/datasets/davia1337/NexoCorpus) adds an opt-in `v3` configuration with 753 original synthetic training pairs and 108 validation pairs. The [full local recipe](research/corpus-card.md) builds 999 training pairs. The model downloads contain no foundation weights, private recordings or test inputs.
+
+Davi Antonio de Oliveira, Independent Researcher, Brazil. OpenAI Codex (GPT-6) assisted with research, implementation, training, evaluation and writing. See [citation](CITATION.cff), [upstream credits](research/licensing.md) and [release revisions](research/release.json).
+
+---
+
+## DizFIO
+
+The original experiments below remain available for reproduction.
 
 I gave my dictation editor a sentence that needed no editing.
 
