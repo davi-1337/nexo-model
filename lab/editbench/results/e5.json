@@ -1,0 +1,654 @@
+{
+  "adapter_sha256": "3abd6edb6ec58da8096181b5243c1d725a8913e4b63965c5ddb48b89af9608dd",
+  "differences": 0,
+  "exact_vs_copy": {
+    "guarded": {
+      "exact_gain": 28,
+      "groups": 24,
+      "interval": [
+        16,
+        40
+      ]
+    },
+    "preview": {
+      "exact_gain": 35,
+      "groups": 24,
+      "interval": [
+        19,
+        49
+      ]
+    }
+  },
+  "guard_sha256": "1a8b2d6a4d4d7df5b6f03f65c14b28a83645ccab6a1944388eadf8ea35a63a34",
+  "input_sha256": "a3b1eeeaaeeecd4ce9637bdd41a54d95072701cba71ec8c101039a92c970923f",
+  "limit": 96,
+  "load_verify_s": 1.669,
+  "macOS": "26.7",
+  "machine": "arm64",
+  "measurements": {
+    "all": {
+      "all": {
+        "copy": {
+          "cer": 0.15595,
+          "clean": 60,
+          "edit": 48,
+          "empty": 0,
+          "fix": 0,
+          "keep": 60,
+          "n": 108,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.065584,
+          "clean": 60,
+          "edit": 48,
+          "empty": 0,
+          "fix": 28,
+          "keep": 60,
+          "n": 108,
+          "number_or_negation": 0,
+          "utility": 25,
+          "wrong": 3
+        },
+        "ms": {
+          "guarded": {
+            "p50": 262.3,
+            "p95": 339.89,
+            "p99": 465.15
+          },
+          "preview": {
+            "p50": 262.29,
+            "p95": 339.87,
+            "p99": 465.11
+          },
+          "serial": {
+            "p50": 515.94,
+            "p95": 694.71,
+            "p99": 779.02
+          }
+        },
+        "preview": {
+          "cer": 0.020936,
+          "clean": 60,
+          "edit": 48,
+          "empty": 0,
+          "fix": 39,
+          "keep": 56,
+          "n": 108,
+          "number_or_negation": 6,
+          "utility": 16,
+          "wrong": 7
+        }
+      }
+    },
+    "category": {
+      "ambiguous": {
+        "copy": {
+          "cer": 0.0,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 3,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 3,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.291209,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 3,
+          "utility": -12,
+          "wrong": 0
+        }
+      },
+      "copy": {
+        "copy": {
+          "cer": 0.0,
+          "clean": 54,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 54,
+          "n": 54,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 54,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 54,
+          "n": 54,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.001676,
+          "clean": 54,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 53,
+          "n": 54,
+          "number_or_negation": 0,
+          "utility": -4,
+          "wrong": 0
+        }
+      },
+      "delay": {
+        "copy": {
+          "cer": 0.741117,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.51269,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 1,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 1,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 3,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 3,
+          "wrong": 0
+        }
+      },
+      "fragment": {
+        "copy": {
+          "cer": 0.0,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 3,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 3,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.0,
+          "clean": 3,
+          "edit": 0,
+          "empty": 0,
+          "fix": 0,
+          "keep": 3,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        }
+      },
+      "hesitation": {
+        "copy": {
+          "cer": 0.150442,
+          "clean": 0,
+          "edit": 6,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 6,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 6,
+          "empty": 0,
+          "fix": 6,
+          "keep": 0,
+          "n": 6,
+          "number_or_negation": 0,
+          "utility": 6,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 6,
+          "empty": 0,
+          "fix": 6,
+          "keep": 0,
+          "n": 6,
+          "number_or_negation": 0,
+          "utility": 6,
+          "wrong": 0
+        }
+      },
+      "identifier": {
+        "copy": {
+          "cer": 0.461538,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.461538,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.012821,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 2,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 1,
+          "wrong": 1
+        }
+      },
+      "multiple": {
+        "copy": {
+          "cer": 0.463636,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 3,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 3,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 3,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 3,
+          "wrong": 0
+        }
+      },
+      "numeric": {
+        "copy": {
+          "cer": 0.49505,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.49505,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.019802,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 1,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 2,
+          "utility": -1,
+          "wrong": 2
+        }
+      },
+      "repair": {
+        "copy": {
+          "cer": 0.315397,
+          "clean": 0,
+          "edit": 27,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 27,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.099338,
+          "clean": 0,
+          "edit": 27,
+          "empty": 0,
+          "fix": 15,
+          "keep": 0,
+          "n": 27,
+          "number_or_negation": 0,
+          "utility": 12,
+          "wrong": 3
+        },
+        "preview": {
+          "cer": 0.031457,
+          "clean": 0,
+          "edit": 27,
+          "empty": 0,
+          "fix": 21,
+          "keep": 0,
+          "n": 27,
+          "number_or_negation": 1,
+          "utility": 17,
+          "wrong": 4
+        }
+      },
+      "restart": {
+        "copy": {
+          "cer": 0.359551,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 0,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 3,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 3,
+          "wrong": 0
+        },
+        "preview": {
+          "cer": 0.0,
+          "clean": 0,
+          "edit": 3,
+          "empty": 0,
+          "fix": 3,
+          "keep": 0,
+          "n": 3,
+          "number_or_negation": 0,
+          "utility": 3,
+          "wrong": 0
+        }
+      }
+    },
+    "lang": {
+      "en": {
+        "copy": {
+          "cer": 0.152443,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 0,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.046254,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 10,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 9,
+          "wrong": 1
+        },
+        "ms": {
+          "guarded": {
+            "p50": 256.15,
+            "p95": 324.92,
+            "p99": 400.64
+          },
+          "preview": {
+            "p50": 256.14,
+            "p95": 324.91,
+            "p99": 400.6
+          },
+          "serial": {
+            "p50": 449.72,
+            "p95": 601.71,
+            "p99": 633.77
+          }
+        },
+        "preview": {
+          "cer": 0.016287,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 15,
+          "keep": 19,
+          "n": 36,
+          "number_or_negation": 1,
+          "utility": 10,
+          "wrong": 1
+        }
+      },
+      "mixed": {
+        "copy": {
+          "cer": 0.150158,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 0,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.082019,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 8,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 7,
+          "wrong": 1
+        },
+        "ms": {
+          "guarded": {
+            "p50": 269.65,
+            "p95": 392.92,
+            "p99": 465.15
+          },
+          "preview": {
+            "p50": 269.62,
+            "p95": 392.89,
+            "p99": 465.11
+          },
+          "serial": {
+            "p50": 545.07,
+            "p95": 728.67,
+            "p99": 779.02
+          }
+        },
+        "preview": {
+          "cer": 0.022082,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 12,
+          "keep": 19,
+          "n": 36,
+          "number_or_negation": 3,
+          "utility": 5,
+          "wrong": 3
+        }
+      },
+      "pt": {
+        "copy": {
+          "cer": 0.165279,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 0,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 0,
+          "wrong": 0
+        },
+        "guarded": {
+          "cer": 0.067905,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 10,
+          "keep": 20,
+          "n": 36,
+          "number_or_negation": 0,
+          "utility": 9,
+          "wrong": 1
+        },
+        "ms": {
+          "guarded": {
+            "p50": 265.04,
+            "p95": 357.07,
+            "p99": 479.39
+          },
+          "preview": {
+            "p50": 265.04,
+            "p95": 357.06,
+            "p99": 479.35
+          },
+          "serial": {
+            "p50": 567.63,
+            "p95": 708.08,
+            "p99": 917.1
+          }
+        },
+        "preview": {
+          "cer": 0.024343,
+          "clean": 20,
+          "edit": 16,
+          "empty": 0,
+          "fix": 12,
+          "keep": 18,
+          "n": 36,
+          "number_or_negation": 2,
+          "utility": 1,
+          "wrong": 3
+        }
+      }
+    }
+  },
+  "mlx_peak_bytes": 2882366156,
+  "model": "davia1337/Fonlume-2-Edit-3B",
+  "review_reasons": {
+    "ambiguous_number": 7,
+    "candidate": 20,
+    "condition_or_polarity": 4,
+    "local_number_repair": 11,
+    "missing_word": 4,
+    "unchanged": 58,
+    "unsupported_number": 4
+  },
+  "runner_sha256": "42752b47607e2b6b04c1c7894822760464d9afe177e0ea6c21f9937fb51f6bdf",
+  "schema": 1,
+  "sum_ms": {
+    "guarded": 29458.221,
+    "preview": 29456.452,
+    "serial": 57441.725
+  }
+}

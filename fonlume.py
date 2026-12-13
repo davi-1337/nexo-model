@@ -144,4 +144,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        # The terminal also sends SIGINT to the parent recording loop.
+        raise SystemExit(130) from None

@@ -2,13 +2,22 @@
 
 ![Fonlume 2](research/assets/fonlume.svg)
 
-Two local experiments for [Nexos](https://github.com/davi-1337/nexo). The recognizer listens to short English and Brazilian Portuguese clips. The editor tries to keep what you meant after a false start. Both are small trainable additions to existing models. The app does not install them.
+Two local experiments for dictation on Apple Silicon. The recognizer listens to short English and Brazilian Portuguese clips. The editor tries to keep what you meant after a false start. Both are small trainable additions to existing models. Each requires a pinned base model.
 
 > A chamada começa às 14h15, quer dizer, 15h15 se o sinal voltar.
 
 The preview returned “A chamada começa às 15h15 se o sinal voltar.” The condition survived. On another test, the raw editor turned “dezoito por cento” into “10%”. The review check rejects that change and keeps the original sentence.
 
 [Run the previews](research/deployment-macos.md) · [Hugging Face collection](https://huggingface.co/collections/davia1337/fonlume-2-6b1f2370f5980c9eeda17cfa) · [Research report](research/README.md) · [Earlier DizFIO experiments](#dizfio)
+
+## Replaying the published models
+
+| Run | Strength | Limitation |
+|---|---|---|
+| [ASR, 696 paired inputs](research/asrbench.md) | On 32 noisy Portuguese readings the adapter reduced word errors from 72 to 67. | The clean Portuguese follow-up improved by one word in 3,195. One date lost its year. Both recognizers emitted text in seven of 36 non-speech trials. |
+| [Editor, 108 pairs](lab/editbench/) | The raw model fixed 15 of 16 English messages. Verified copying reduced median time from 516 to 262 ms with 108 matching outputs. | Four clean messages changed. Review checks protected all 60 clean messages but dropped 11 exact fixes. |
+
+These are controlled regressions on the released adapters. The speech comparison includes repeated voices, synthetic conditions and non-speech controls. The editing corpus contains short authored scenarios. Neither test measures how quickly people accept a draft.
 
 ## What changed on the same inputs?
 

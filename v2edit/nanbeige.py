@@ -10,8 +10,10 @@ import time
 from pathlib import Path
 
 import mlx.core as mx
-from mlx_lm import load
 from mlx_lm.generate import batch_generate, stream_generate
+from mlx_lm.tokenizer_utils import SPMStreamingDetokenizer, TokenizerWrapper
+from mlx_lm.utils import load_adapters, load_model
+from transformers import LlamaTokenizer
 
 from .metrics import paired, score
 from .nanbeige_base import BASE, sha, verify
@@ -92,6 +94,28 @@ def prefix(tokenizer, text):
     return tokens
 
 
+def tokenizer(root):
+    """Read the pinned Llama BPE directly without asking Transformers to build an LM."""
+    tok = LlamaTokenizer.from_pretrained(root, local_files_only=True)
+    wrapper = TokenizerWrapper(tok, SPMStreamingDetokenizer)
+    sample = "<|im_start|>user\nA vida é curta.<|im_end|>\n"
+    if wrapper.encode(sample, add_special_tokens=False) != [
+        166100,
+        2714,
+        13,
+        152378,
+        59321,
+        5354,
+        969,
+        1366,
+        152361,
+        166101,
+        13,
+    ]:
+        raise ValueError("Wrong BPE and control tokens")
+    return wrapper
+
+
 def open_model(profile):
     root, adapter = PROFILES[profile]
     if root == SMALL:
@@ -104,11 +128,13 @@ def open_model(profile):
         raise ValueError("Wrong LoRA settings")
     if adapter and sha(adapter / "adapters.safetensors") != DIGEST:
         raise ValueError("Wrong N1 adapter")
-    m, t = load(
-        str(root),
-        adapter_path=str(adapter) if adapter else None,
-        tokenizer_config={"trust_remote_code": False, "local_files_only": True},
-    )
+    m, config = load_model(root, trust_remote_code=False)
+    if config.get("model_type") != "nanbeige" or config["num_hidden_layers"] != 22:
+        raise ValueError("Incompatible Nanbeige weights")
+    if adapter:
+        m = load_adapters(m, str(adapter))
+    m.eval()
+    t = tokenizer(root)
     if t.eos_token_ids != {166101} or len(m.make_cache()) != 44:
         raise ValueError("Unexpected tokenizer or model")
     return m, t

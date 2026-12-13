@@ -1,0 +1,1205 @@
+{
+  "conversations": {
+    "brazilian": {
+      "base": {
+        "audio_seconds": 129.7900625,
+        "cer": 0.07271597265382225,
+        "char_edits": 117,
+        "chars": 1609,
+        "deletions": 15,
+        "empty": 0,
+        "insertions": 7,
+        "p50_p95_p99_ms": [
+          184.2531665001843,
+          348.0985205003435,
+          368.09467130037774
+        ],
+        "rtf": 0.02518775210547036,
+        "substitutions": 14,
+        "wer": 0.1,
+        "word_edits": 36,
+        "words": 360
+      },
+      "blocked": 0,
+      "clips": 16,
+      "paired": {
+        "improved": 0,
+        "tied": 16,
+        "worse": 0
+      },
+      "released": {
+        "audio_seconds": 129.7900625,
+        "cer": 0.07271597265382225,
+        "char_edits": 117,
+        "chars": 1609,
+        "deletions": 15,
+        "empty": 0,
+        "insertions": 7,
+        "p50_p95_p99_ms": [
+          186.90020799976992,
+          367.8697502502928,
+          404.33705004966214
+        ],
+        "rtf": 0.026399546498396435,
+        "substitutions": 14,
+        "wer": 0.1,
+        "word_edits": 36,
+        "words": 360
+      }
+    },
+    "nurc": {
+      "base": {
+        "audio_seconds": 709.114,
+        "cer": 0.04576937476600524,
+        "char_edits": 489,
+        "chars": 10684,
+        "deletions": 67,
+        "empty": 0,
+        "insertions": 34,
+        "p50_p95_p99_ms": [
+          184.5091455002148,
+          357.3008715000469,
+          389.60960616070275
+        ],
+        "rtf": 0.028376958842999178,
+        "substitutions": 31,
+        "wer": 0.06892950391644909,
+        "word_edits": 132,
+        "words": 1915
+      },
+      "blocked": 0,
+      "clips": 100,
+      "paired": {
+        "improved": 2,
+        "tied": 97,
+        "worse": 1
+      },
+      "released": {
+        "audio_seconds": 709.114,
+        "cer": 0.04633096218644702,
+        "char_edits": 495,
+        "chars": 10684,
+        "deletions": 68,
+        "empty": 0,
+        "insertions": 33,
+        "p50_p95_p99_ms": [
+          190.69639550025386,
+          353.4454434497092,
+          414.23254258043096
+        ],
+        "rtf": 0.029697590402955786,
+        "substitutions": 31,
+        "wer": 0.06892950391644909,
+        "word_edits": 132,
+        "words": 1915
+      }
+    },
+    "partner": {
+      "base": {
+        "audio_seconds": 108.58,
+        "cer": 0.0612878200155159,
+        "char_edits": 79,
+        "chars": 1289,
+        "deletions": 13,
+        "empty": 0,
+        "insertions": 3,
+        "p50_p95_p99_ms": [
+          173.58249999961117,
+          301.54821825044564,
+          348.68614364995665
+        ],
+        "rtf": 0.026808022131149238,
+        "substitutions": 6,
+        "wer": 0.07885304659498207,
+        "word_edits": 22,
+        "words": 279
+      },
+      "blocked": 0,
+      "clips": 16,
+      "paired": {
+        "improved": 0,
+        "tied": 16,
+        "worse": 0
+      },
+      "released": {
+        "audio_seconds": 108.58,
+        "cer": 0.0612878200155159,
+        "char_edits": 79,
+        "chars": 1289,
+        "deletions": 13,
+        "empty": 0,
+        "insertions": 3,
+        "p50_p95_p99_ms": [
+          177.87916700035566,
+          331.1626255006104,
+          365.87632510031654
+        ],
+        "rtf": 0.0280867332657926,
+        "substitutions": 6,
+        "wer": 0.07885304659498207,
+        "word_edits": 22,
+        "words": 279
+      }
+    }
+  },
+  "matched_s3_counts": {
+    "brazilian": {
+      "base": true,
+      "released": true
+    },
+    "en": {
+      "base": true,
+      "released": true
+    },
+    "nurc": {
+      "base": true,
+      "released": true
+    },
+    "partner": {
+      "base": true,
+      "released": true
+    },
+    "pt": {
+      "base": true,
+      "released": true
+    }
+  },
+  "no_speech": {
+    "all": {
+      "base": {
+        "guarded": 7,
+        "raw": 11,
+        "trials": 36
+      },
+      "released": {
+        "guarded": 7,
+        "raw": 10,
+        "trials": 36
+      }
+    },
+    "auto": {
+      "base": {
+        "guarded": 0,
+        "raw": 1,
+        "trials": 12
+      },
+      "released": {
+        "guarded": 0,
+        "raw": 1,
+        "trials": 12
+      }
+    },
+    "en": {
+      "base": {
+        "guarded": 6,
+        "raw": 8,
+        "trials": 12
+      },
+      "released": {
+        "guarded": 6,
+        "raw": 8,
+        "trials": 12
+      }
+    },
+    "noise": {
+      "base": {
+        "guarded": 1,
+        "raw": 1,
+        "trials": 9
+      },
+      "released": {
+        "guarded": 1,
+        "raw": 1,
+        "trials": 9
+      }
+    },
+    "pt": {
+      "base": {
+        "guarded": 1,
+        "raw": 2,
+        "trials": 12
+      },
+      "released": {
+        "guarded": 1,
+        "raw": 1,
+        "trials": 12
+      }
+    },
+    "pulse": {
+      "base": {
+        "guarded": 3,
+        "raw": 3,
+        "trials": 9
+      },
+      "released": {
+        "guarded": 3,
+        "raw": 3,
+        "trials": 9
+      }
+    },
+    "sine": {
+      "base": {
+        "guarded": 3,
+        "raw": 3,
+        "trials": 9
+      },
+      "released": {
+        "guarded": 3,
+        "raw": 3,
+        "trials": 9
+      }
+    },
+    "zero": {
+      "base": {
+        "guarded": 0,
+        "raw": 4,
+        "trials": 9
+      },
+      "released": {
+        "guarded": 0,
+        "raw": 3,
+        "trials": 9
+      }
+    }
+  },
+  "primary": {
+    "checks": {
+      "en_cer": true,
+      "en_empty": true,
+      "en_p95": true,
+      "en_rtf": true,
+      "en_wer": true,
+      "mean_decreased_by_0_25_pp": false,
+      "pt_cer": false,
+      "pt_empty": true,
+      "pt_p95": true,
+      "pt_rtf": true,
+      "pt_wer": true
+    },
+    "mean_wer_delta_pp": -0.01564945226917058,
+    "passed": false
+  },
+  "readings": {
+    "additional": {
+      "en": {
+        "base": {
+          "audio_seconds": 715.2250625,
+          "cer": 0.006138963817319319,
+          "char_edits": 66,
+          "chars": 10751,
+          "clips": 100,
+          "deletions": 5,
+          "empty": 0,
+          "exact": 77,
+          "insertions": 4,
+          "last_match": 99,
+          "marked": 100,
+          "negation_matches": 25,
+          "negations": 25,
+          "number_word_matches": 16,
+          "number_words": 17,
+          "p50_p95_p99_ms": [
+            249.65056200016988,
+            589.112087849753,
+            792.6291040799438
+          ],
+          "readers": 20,
+          "rtf": 0.041985742658444104,
+          "substitutions": 28,
+          "upper": 100,
+          "wer": 0.017900338655055636,
+          "word_edits": 37,
+          "words": 2067
+        },
+        "identical_text": 100,
+        "only_case_or_separators": 0,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 100
+        },
+        "released": {
+          "audio_seconds": 715.2250625,
+          "cer": 0.006138963817319319,
+          "char_edits": 66,
+          "chars": 10751,
+          "clips": 100,
+          "deletions": 5,
+          "empty": 0,
+          "exact": 77,
+          "insertions": 4,
+          "last_match": 99,
+          "marked": 100,
+          "negation_matches": 25,
+          "negations": 25,
+          "number_word_matches": 16,
+          "number_words": 17,
+          "p50_p95_p99_ms": [
+            266.19143800007805,
+            572.7946982002322,
+            813.6813141700812
+          ],
+          "readers": 20,
+          "rtf": 0.042578076837176876,
+          "substitutions": 28,
+          "upper": 100,
+          "wer": 0.017900338655055636,
+          "word_edits": 37,
+          "words": 2067
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 1549.2200625,
+          "cer": 0.02567672941962794,
+          "char_edits": 461,
+          "chars": 17954,
+          "clips": 100,
+          "deletions": 69,
+          "empty": 0,
+          "exact": 36,
+          "insertions": 10,
+          "last_match": 90,
+          "marked": 55,
+          "negation_matches": 36,
+          "negations": 36,
+          "number_word_matches": 4,
+          "number_words": 21,
+          "p50_p95_p99_ms": [
+            469.8582500000157,
+            695.3192017496804,
+            789.5809295795518
+          ],
+          "readers": 4,
+          "rtf": 0.030813603205582,
+          "substitutions": 82,
+          "upper": 89,
+          "wer": 0.050391236306729266,
+          "word_edits": 161,
+          "words": 3195
+        },
+        "identical_text": 67,
+        "only_case_or_separators": 26,
+        "paired": {
+          "ci95": [
+            -0.0012547051442910915,
+            0.0006416426050689766
+          ],
+          "delta_wer": -0.00031298904538341156,
+          "improved": 3,
+          "tied": 95,
+          "worse": 2
+        },
+        "released": {
+          "audio_seconds": 1549.2200625,
+          "cer": 0.025788125208867106,
+          "char_edits": 463,
+          "chars": 17954,
+          "clips": 100,
+          "deletions": 70,
+          "empty": 0,
+          "exact": 35,
+          "insertions": 9,
+          "last_match": 90,
+          "marked": 36,
+          "negation_matches": 36,
+          "negations": 36,
+          "number_word_matches": 5,
+          "number_words": 21,
+          "p50_p95_p99_ms": [
+            484.04841699993995,
+            773.3484214999859,
+            1297.227866839558
+          ],
+          "readers": 4,
+          "rtf": 0.033423802834980414,
+          "substitutions": 81,
+          "upper": 86,
+          "wer": 0.050078247261345854,
+          "word_edits": 160,
+          "words": 3195
+        }
+      }
+    },
+    "both_clean": {
+      "en": {
+        "base": {
+          "audio_seconds": 1475.030125,
+          "cer": 0.005146726862302483,
+          "char_edits": 114,
+          "chars": 22150,
+          "clips": 200,
+          "deletions": 12,
+          "empty": 0,
+          "exact": 151,
+          "insertions": 6,
+          "last_match": 198,
+          "marked": 200,
+          "negation_matches": 48,
+          "negations": 48,
+          "number_word_matches": 23,
+          "number_words": 25,
+          "p50_p95_p99_ms": [
+            209.4433545003085,
+            490.6238268004922,
+            753.1990319998928
+          ],
+          "readers": 20,
+          "rtf": 0.03326043947949594,
+          "substitutions": 56,
+          "upper": 200,
+          "wer": 0.017498226531094823,
+          "word_edits": 74,
+          "words": 4229
+        },
+        "identical_text": 199,
+        "only_case_or_separators": 1,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 200
+        },
+        "released": {
+          "audio_seconds": 1475.030125,
+          "cer": 0.005146726862302483,
+          "char_edits": 114,
+          "chars": 22150,
+          "clips": 200,
+          "deletions": 12,
+          "empty": 0,
+          "exact": 151,
+          "insertions": 6,
+          "last_match": 198,
+          "marked": 200,
+          "negation_matches": 48,
+          "negations": 48,
+          "number_word_matches": 23,
+          "number_words": 25,
+          "p50_p95_p99_ms": [
+            212.11585400033073,
+            500.14001104941553,
+            601.6377743405318
+          ],
+          "readers": 20,
+          "rtf": 0.034026641543340265,
+          "substitutions": 56,
+          "upper": 200,
+          "wer": 0.017498226531094823,
+          "word_edits": 74,
+          "words": 4229
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 3054.94175,
+          "cer": 0.018465024072500707,
+          "char_edits": 652,
+          "chars": 35310,
+          "clips": 200,
+          "deletions": 82,
+          "empty": 0,
+          "exact": 87,
+          "insertions": 21,
+          "last_match": 185,
+          "marked": 116,
+          "negation_matches": 80,
+          "negations": 80,
+          "number_word_matches": 13,
+          "number_words": 32,
+          "p50_p95_p99_ms": [
+            373.92564599986144,
+            626.0705621499709,
+            751.1941278300488
+          ],
+          "readers": 4,
+          "rtf": 0.026017664668402683,
+          "substitutions": 156,
+          "upper": 177,
+          "wer": 0.041176470588235294,
+          "word_edits": 259,
+          "words": 6290
+        },
+        "identical_text": 137,
+        "only_case_or_separators": 55,
+        "paired": {
+          "ci95": [
+            -0.0006420545746388443,
+            0.0
+          ],
+          "delta_wer": -0.0003179650238473768,
+          "improved": 4,
+          "tied": 194,
+          "worse": 2
+        },
+        "released": {
+          "audio_seconds": 3054.94175,
+          "cer": 0.0184083828943642,
+          "char_edits": 650,
+          "chars": 35310,
+          "clips": 200,
+          "deletions": 83,
+          "empty": 0,
+          "exact": 86,
+          "insertions": 20,
+          "last_match": 185,
+          "marked": 82,
+          "negation_matches": 80,
+          "negations": 80,
+          "number_word_matches": 15,
+          "number_words": 32,
+          "p50_p95_p99_ms": [
+            379.87272949976614,
+            686.2619458496736,
+            1112.0703029101135
+          ],
+          "readers": 4,
+          "rtf": 0.027682068418488057,
+          "substitutions": 154,
+          "upper": 171,
+          "wer": 0.040858505564387915,
+          "word_edits": 257,
+          "words": 6290
+        }
+      }
+    },
+    "matched_clean": {
+      "en": {
+        "base": {
+          "audio_seconds": 256.1350625,
+          "cer": 0.005423553719008265,
+          "char_edits": 21,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 24,
+          "insertions": 2,
+          "last_match": 32,
+          "marked": 32,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 7,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            290.69193750046907,
+            577.6050001498334,
+            727.2788757498804
+          ],
+          "readers": 20,
+          "rtf": 0.03922453023392749,
+          "substitutions": 10,
+          "upper": 32,
+          "wer": 0.019230769230769232,
+          "word_edits": 14,
+          "words": 728
+        },
+        "identical_text": 32,
+        "only_case_or_separators": 0,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 32
+        },
+        "released": {
+          "audio_seconds": 256.1350625,
+          "cer": 0.005423553719008265,
+          "char_edits": 21,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 24,
+          "insertions": 2,
+          "last_match": 32,
+          "marked": 32,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 7,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            274.81027100020583,
+            544.1261521499199,
+            746.2216414602246
+          ],
+          "readers": 20,
+          "rtf": 0.038163224275469136,
+          "substitutions": 10,
+          "upper": 32,
+          "wer": 0.019230769230769232,
+          "word_edits": 14,
+          "words": 728
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 484.38,
+          "cer": 0.03346047156726768,
+          "char_edits": 193,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 28,
+          "empty": 0,
+          "exact": 9,
+          "insertions": 1,
+          "last_match": 28,
+          "marked": 17,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 0,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            443.63225000006423,
+            658.946847399784,
+            785.7423504995861
+          ],
+          "readers": 4,
+          "rtf": 0.03020227403484294,
+          "substitutions": 32,
+          "upper": 28,
+          "wer": 0.0590513068731849,
+          "word_edits": 61,
+          "words": 1033
+        },
+        "identical_text": 22,
+        "only_case_or_separators": 7,
+        "paired": {
+          "ci95": [
+            -0.0026690391459074734,
+            0.002859866539561487
+          ],
+          "delta_wer": 0.0,
+          "improved": 1,
+          "tied": 30,
+          "worse": 1
+        },
+        "released": {
+          "audio_seconds": 484.38,
+          "cer": 0.03294036061026352,
+          "char_edits": 190,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 29,
+          "empty": 0,
+          "exact": 8,
+          "insertions": 1,
+          "last_match": 28,
+          "marked": 12,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 1,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            457.1398749999389,
+            699.4653795003159,
+            849.0949197302145
+          ],
+          "readers": 4,
+          "rtf": 0.03147085130888633,
+          "substitutions": 31,
+          "upper": 27,
+          "wer": 0.0590513068731849,
+          "word_edits": 61,
+          "words": 1033
+        }
+      }
+    },
+    "noise": {
+      "en": {
+        "base": {
+          "audio_seconds": 256.1350625,
+          "cer": 0.005940082644628099,
+          "char_edits": 23,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 25,
+          "insertions": 1,
+          "last_match": 32,
+          "marked": 32,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 6,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            253.7682084998778,
+            497.7207125003133,
+            526.8607607895774
+          ],
+          "readers": 20,
+          "rtf": 0.03429859473455952,
+          "substitutions": 10,
+          "upper": 31,
+          "wer": 0.017857142857142856,
+          "word_edits": 13,
+          "words": 728
+        },
+        "identical_text": 32,
+        "only_case_or_separators": 0,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 32
+        },
+        "released": {
+          "audio_seconds": 256.1350625,
+          "cer": 0.005940082644628099,
+          "char_edits": 23,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 25,
+          "insertions": 1,
+          "last_match": 32,
+          "marked": 32,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 6,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            260.15683300011005,
+            532.8973705002227,
+            541.706520270136
+          ],
+          "readers": 20,
+          "rtf": 0.037236220823922375,
+          "substitutions": 10,
+          "upper": 31,
+          "wer": 0.017857142857142856,
+          "word_edits": 13,
+          "words": 728
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 484.38,
+          "cer": 0.03796809986130374,
+          "char_edits": 219,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 25,
+          "empty": 0,
+          "exact": 6,
+          "insertions": 2,
+          "last_match": 28,
+          "marked": 21,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 1,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            425.6137494999166,
+            601.2890169999081,
+            915.9011125596594
+          ],
+          "readers": 4,
+          "rtf": 0.02882959023080388,
+          "substitutions": 45,
+          "upper": 28,
+          "wer": 0.0696999031945789,
+          "word_edits": 72,
+          "words": 1033
+        },
+        "identical_text": 16,
+        "only_case_or_separators": 8,
+        "paired": {
+          "ci95": [
+            -0.009652509652509652,
+            -0.0010582010582010583
+          ],
+          "delta_wer": -0.00484027105517909,
+          "improved": 4,
+          "tied": 28
+        },
+        "released": {
+          "audio_seconds": 484.38,
+          "cer": 0.03710124826629681,
+          "char_edits": 214,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 28,
+          "empty": 0,
+          "exact": 7,
+          "insertions": 1,
+          "last_match": 28,
+          "marked": 11,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 1,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            435.1007709997248,
+            765.7745019001593,
+            942.2602410202035
+          ],
+          "readers": 4,
+          "rtf": 0.030954853202032017,
+          "substitutions": 38,
+          "upper": 26,
+          "wer": 0.06485963213939981,
+          "word_edits": 67,
+          "words": 1033
+        }
+      }
+    },
+    "original": {
+      "en": {
+        "base": {
+          "audio_seconds": 759.8050625,
+          "cer": 0.004210895692604614,
+          "char_edits": 48,
+          "chars": 11399,
+          "clips": 100,
+          "deletions": 7,
+          "empty": 0,
+          "exact": 74,
+          "insertions": 2,
+          "last_match": 99,
+          "marked": 100,
+          "negation_matches": 23,
+          "negations": 23,
+          "number_word_matches": 7,
+          "number_words": 8,
+          "p50_p95_p99_ms": [
+            168.81658300007985,
+            378.35543749956736,
+            403.3823255901007
+          ],
+          "readers": 20,
+          "rtf": 0.025047075526693042,
+          "substitutions": 28,
+          "upper": 100,
+          "wer": 0.017113783533765033,
+          "word_edits": 37,
+          "words": 2162
+        },
+        "identical_text": 99,
+        "only_case_or_separators": 1,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 100
+        },
+        "released": {
+          "audio_seconds": 759.8050625,
+          "cer": 0.004210895692604614,
+          "char_edits": 48,
+          "chars": 11399,
+          "clips": 100,
+          "deletions": 7,
+          "empty": 0,
+          "exact": 74,
+          "insertions": 2,
+          "last_match": 99,
+          "marked": 100,
+          "negation_matches": 23,
+          "negations": 23,
+          "number_word_matches": 7,
+          "number_words": 8,
+          "p50_p95_p99_ms": [
+            174.52727050022077,
+            404.7925913499057,
+            423.8393739199728
+          ],
+          "readers": 20,
+          "rtf": 0.025976944134935592,
+          "substitutions": 28,
+          "upper": 100,
+          "wer": 0.017113783533765033,
+          "word_edits": 37,
+          "words": 2162
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 1505.7216875,
+          "cer": 0.011004839824844435,
+          "char_edits": 191,
+          "chars": 17356,
+          "clips": 100,
+          "deletions": 13,
+          "empty": 0,
+          "exact": 51,
+          "insertions": 11,
+          "last_match": 95,
+          "marked": 61,
+          "negation_matches": 44,
+          "negations": 44,
+          "number_word_matches": 9,
+          "number_words": 11,
+          "p50_p95_p99_ms": [
+            313.6914584997612,
+            399.19049584996174,
+            417.2942374995
+          ],
+          "readers": 4,
+          "rtf": 0.021083177596856732,
+          "substitutions": 74,
+          "upper": 88,
+          "wer": 0.031663974151857836,
+          "word_edits": 98,
+          "words": 3095
+        },
+        "identical_text": 70,
+        "only_case_or_separators": 29,
+        "paired": {
+          "ci95": [
+            -0.001009421265141319,
+            0.0
+          ],
+          "delta_wer": -0.00032310177705977385,
+          "improved": 1,
+          "tied": 99
+        },
+        "released": {
+          "audio_seconds": 1505.7216875,
+          "cer": 0.010774371975109472,
+          "char_edits": 187,
+          "chars": 17356,
+          "clips": 100,
+          "deletions": 13,
+          "empty": 0,
+          "exact": 51,
+          "insertions": 11,
+          "last_match": 95,
+          "marked": 46,
+          "negation_matches": 44,
+          "negations": 44,
+          "number_word_matches": 10,
+          "number_words": 11,
+          "p50_p95_p99_ms": [
+            325.8024374999877,
+            415.52885239971147,
+            440.8142983395374
+          ],
+          "readers": 4,
+          "rtf": 0.021774462633553326,
+          "substitutions": 73,
+          "upper": 85,
+          "wer": 0.03134087237479806,
+          "word_edits": 97,
+          "words": 3095
+        }
+      }
+    },
+    "pause": {
+      "en": {
+        "base": {
+          "audio_seconds": 320.1350625,
+          "cer": 0.005423553719008265,
+          "char_edits": 21,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 24,
+          "insertions": 2,
+          "last_match": 32,
+          "marked": 32,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 7,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            240.29062499994325,
+            459.9395229496167,
+            503.6875157299255
+          ],
+          "readers": 20,
+          "rtf": 0.02569921419650964,
+          "substitutions": 10,
+          "upper": 32,
+          "wer": 0.019230769230769232,
+          "word_edits": 14,
+          "words": 728
+        },
+        "identical_text": 28,
+        "only_case_or_separators": 4,
+        "paired": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "delta_wer": 0.0,
+          "tied": 32
+        },
+        "released": {
+          "audio_seconds": 320.1350625,
+          "cer": 0.005423553719008265,
+          "char_edits": 21,
+          "chars": 3872,
+          "clips": 32,
+          "deletions": 2,
+          "empty": 0,
+          "exact": 24,
+          "insertions": 2,
+          "last_match": 32,
+          "marked": 31,
+          "negation_matches": 5,
+          "negations": 5,
+          "number_word_matches": 7,
+          "number_words": 7,
+          "p50_p95_p99_ms": [
+            241.26433350011212,
+            480.54976249977693,
+            529.126817729948
+          ],
+          "readers": 20,
+          "rtf": 0.0268481435893944,
+          "substitutions": 10,
+          "upper": 32,
+          "wer": 0.019230769230769232,
+          "word_edits": 14,
+          "words": 728
+        }
+      },
+      "pt": {
+        "base": {
+          "audio_seconds": 548.38,
+          "cer": 0.03380721220527046,
+          "char_edits": 195,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 28,
+          "empty": 0,
+          "exact": 8,
+          "insertions": 1,
+          "last_match": 28,
+          "marked": 18,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 0,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            407.1257914997659,
+            496.1203938997187,
+            515.1134825595091
+          ],
+          "readers": 4,
+          "rtf": 0.02312207866443687,
+          "substitutions": 32,
+          "upper": 28,
+          "wer": 0.0590513068731849,
+          "word_edits": 61,
+          "words": 1033
+        },
+        "identical_text": 26,
+        "only_case_or_separators": 5,
+        "paired": {
+          "ci95": [
+            -0.0026690391459074734,
+            0.0
+          ],
+          "delta_wer": -0.000968054211035818,
+          "improved": 1,
+          "tied": 31
+        },
+        "released": {
+          "audio_seconds": 548.38,
+          "cer": 0.03294036061026352,
+          "char_edits": 190,
+          "chars": 5768,
+          "clips": 32,
+          "deletions": 28,
+          "empty": 0,
+          "exact": 8,
+          "insertions": 1,
+          "last_match": 28,
+          "marked": 15,
+          "negation_matches": 12,
+          "negations": 12,
+          "number_word_matches": 1,
+          "number_words": 9,
+          "p50_p95_p99_ms": [
+            420.40614550023747,
+            529.3922064004619,
+            538.5135517700655
+          ],
+          "readers": 4,
+          "rtf": 0.024115728372669967,
+          "substitutions": 31,
+          "upper": 28,
+          "wer": 0.05808325266214908,
+          "word_edits": 60,
+          "words": 1033
+        }
+      }
+    }
+  },
+  "run": {
+    "checksums": "daea20f893e26b67908b88078fcd25de197ae4778be2e2f8f07353da97ae8c37",
+    "configuration": {
+      "alpha": 8,
+      "application": "standalone research CLI",
+      "automatic_insertion": false,
+      "base": "CohereLabs/cohere-transcribe-2.0",
+      "base_revision": "e317dfd3fbb332e2478a9d8f6672a5a73731ce6b",
+      "files": {
+        "adapter.safetensors": "9db26e51b43f1a5fc5c36872f64401baa1b14b688b9d69bae718220efba99276"
+      },
+      "format": "MLX LoRA safetensors",
+      "model": "davia1337/Fonlume-2-ASR-2B",
+      "parameters": 131072,
+      "rank": 4,
+      "runtime": "mlx-community/cohere-transcribe-2.0-6bit",
+      "runtime_revision": "5084d9c8cb806833dbd92568fb333dfb12a4c49a",
+      "runtime_weights_sha256": "dcf851bfeab9fdba574b3427e75620da818b1ad3d6f56a2392b1c75f98dc6ba1",
+      "schema": 1,
+      "source": "https://github.com/davi-1337/nexo-model/tree/c77d2ec85b08f6762c9058f792ba2876a391ad85",
+      "strength": 0.25,
+      "tested_runtime": "Python 3.12, MLX 0.32.5, mlx-audio 0.6.10"
+    },
+    "corpus": "08f2c53bc78af3c4199f8653bfb32b766e7edfd734446ddd4a09aac5aecb8348",
+    "elapsed": 420.9066703340004,
+    "files": {
+      "controls": "05ff5c062d1ae515fbd1028f049bea8351a4bc2c9b1e9d764abec46c5c6e725d",
+      "external": "719a3af0559159466753658f9b5489eb3ffb841ac1324bb46c233df28c40efb4",
+      "readings": "20905aba9b6ad18470553d8fd8ed1a7e0bcacc8394dc3461bebb93d9ff49857c"
+    },
+    "load_ms": 183.5631670001021,
+    "peak_mlx": 2240232496,
+    "peak_rss": 2660286464,
+    "revision": "6f8d0f166df6b1e8e1fbd915e3629a69b92cfae9",
+    "runtime": {
+      "mlx": "0.32.5",
+      "mlx-audio": "0.6.10",
+      "numpy": "2.5.5",
+      "rapidfuzz": "3.14.7"
+    },
+    "sources": {
+      "lab/asrbench/bench.py": "2dd56e9ce26913bcd52f9da61e4494376050eb2b776baf8b6a9af5987cfee6f1",
+      "lab/asrbench/protocol.md": "e96bb66fe37994b9abc97d577eab182d32c6876e8b4d55dbe645bf3a49be20c4",
+      "lab/large/external.py": "d773c0f6f45ccd6e1b32993da5b9ab13252f7f921fbcf8d14bc101d741b9eb6b",
+      "lab/large/large.py": "32de582448cab7a2ae61897fc786752c84cfe774ec83f761e8ace4d0017ed9e1",
+      "lab/nano/study.py": "88fd7c031d73f19bb39be955e0f332d4b95a163c42e4d6234b6f26ae398d35f6",
+      "lab/speech/corpus.py": "10ad80a1c50d8ed26b45b30fd41fbdcb90038cce1cc47d723eb4cb904569cf0a",
+      "lab/speech/evaluate.py": "a8d0cd9b3a07c6b09130f74b477bfe73eb5ae3bf0bba9f5d6a698cb9ca01851d"
+    },
+    "strengths": {
+      "base": 0.0,
+      "released": 0.25
+    },
+    "wall": 420.9093120098114,
+    "warm_ms": {
+      "base": 287.9640829996788,
+      "released": 248.62704199949803
+    }
+  },
+  "scorer_sha256": "a753e9f9c97666a9b999378e68632f75ff49de6e629b4c6c4c6823f733d40af8"
+}
