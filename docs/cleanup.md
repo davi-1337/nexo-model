@@ -31,3 +31,24 @@ For each message, C proposes edits for line breaks, identifier case, repeated sp
 | Learned gate | 37 | 26 | 3 | 275 | 0.14581 |
 
 Distance divides character edits by reference length, with denominator at least one. An earlier version used 109 coefficients, kept the first eligible proposal and required a score of one. It repaired nine messages and damaged one. I tried seven thresholds on validation, added a sentence-capitalization alternative and changed ranking. These results therefore describe development. The final gate sacrificed some correct edits to preserve more clean messages. The deterministic control had higher exact agreement here.
+
+## Independent upstream evaluation
+
+I froze the code and coefficients before scoring the 374 held-out messages using the [dataset author's grader](https://github.com/AbhishekBarali/dictation-cleanup-dataset/tree/a587a62960bc40b24c717c2524d03062c9208ffa/scoring). I had seen B's aggregate score, which motivated the experiment. The held-out rows did not enter fitting or threshold selection.
+
+| System | Preserved /184 | Correct edit /190 | Damage flags /374 | Review requests |
+|---|---:|---:|---:|---:|
+| Copy | 184 | 0 | 0 | 0 |
+| B | 184 | 0 | 0 | 149 |
+| C, first proposal | 158 | 26 | 32 | 0 |
+| C, learned gate | 179 | 12 | 4 | 0 |
+
+The gate gave up 14 correct edits compared with taking the first proposal. It preserved 21 additional clean messages and reduced damage flags by 28. The grader's damage check is separate from exact retention. C still missed 178 required edits and changed five clean messages. This experiment does not qualify for release.
+
+After the training steps above, reproduce with the external runner. The fetch step downloads public test files, peer outputs and the upstream grading scripts. The runner checks file hashes before executing them.
+
+```sh
+make dizfio
+uv run --locked --offline python external/evaluate.py fetch-text
+uv run --locked --offline python external/evaluate.py text --candidate cleanup.py
+```
