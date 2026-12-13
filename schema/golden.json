@@ -1,0 +1,4 @@
+[
+  {"schema":1,"session":"studio","revision":2,"final":false,"language":"en","mode":"natural","segments":[{"id":"s1","ms":[0,1600],"text":"Rehearsal is Wednesday."},{"id":"s2","ms":[1600,2600],"text":"Actually Saturday."}],"previous":"Rehearsal is Wednesday."},
+  {"schema":1,"session":"studio","revision":2,"draft":"Rehearsal is Saturday.","sources":["s1","s2"],"repairs":[{"source":"s1","old":"Wednesday","replacement":"Saturday","evidence":"s2"}],"review":false}
+]

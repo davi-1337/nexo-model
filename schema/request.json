@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "final": {
+      "type": "boolean"
+    },
+    "language": {
+      "enum": [
+        "en",
+        "pt",
+        "pt-BR",
+        "mixed",
+        "auto"
+      ]
+    },
+    "mode": {
+      "enum": [
+        "natural",
+        "structured",
+        "faithful"
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ms": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "ms",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "previous": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "session",
+    "revision",
+    "final",
+    "language",
+    "mode",
+    "segments",
+    "previous"
+  ],
+  "additionalProperties": false
+}
