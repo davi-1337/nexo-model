@@ -52,7 +52,7 @@ for slug in dizfio-a dizfio-b all-edits all-edits-b native; do
 done
 ```
 
-For MLX, follow the [larger sweep](dizfio.md#reproduce) through the two training commands. The runner checks the pinned model or adapter bytes. If retraining produces different weights, assign the new run its own name and digest before comparing. The public Nexo-1 adapter is the only published LoRA here.
+For MLX, follow the [larger sweep](dizfio.md#reproduce) through the two training commands. The runner checks the pinned model or adapter bytes. If retraining produces different weights, assign the new run its own name and digest before comparing. The Nexo-1 adapter is the only published LoRA in this comparison. [DizFIO D](d.md) was trained separately and has no score in this table.
 
 ```sh
 for slug in q25 q3 q35 smol refiner v1 direct targeted; do

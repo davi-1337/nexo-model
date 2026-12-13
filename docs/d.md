@@ -78,6 +78,16 @@ The 374 predictions took 201.4 seconds after model loading. MLX reported 91,702 
 
 The [model card](model_d.md) describes the D adapter. It includes the public score for this checkpoint and identifies which other measurements used B or C. The B and C experiments remain reproducible from their respective source. They are absent from this adapter.
 
+To check the [released adapter](https://huggingface.co/davia1337/DizFIO/tree/c822f6cb0f95de2dd76b9c5321e0188fd445808d) without retraining, start in a fresh source checkout. The first two commands download dependencies, the base and the exact adapter revision. The final commands check the files and load the model offline.
+
+```sh
+make setup
+uv run hf download davia1337/DizFIO --revision c822f6cb0f95de2dd76b9c5321e0188fd445808d --local-dir .local/download-d
+mkdir .local/check-d
+cp .local/download-d/{LICENSE,NOTICE,README.md,adapter_config.json,adapters.safetensors,manifest.json,probe.json,SHA256SUMS} .local/check-d/
+HF_HUB_OFFLINE=1 uv run --locked --offline python release_d.py --folder .local/check-d --smoke
+```
+
 To stage this exact checkpoint after training, run the following from the source root with the pinned base in `.local/q25`. The command checks the learned weights against the published experiment. It stops if a fresh training run yields different bytes. It also refuses to replace an existing directory.
 
 ```sh

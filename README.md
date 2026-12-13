@@ -25,7 +25,9 @@ So why not leave it at 2.5? On the same 30 English development examples, the ave
 
 **DizFIO** is the experimental editor for [Nexo](https://github.com/davi-1337/nexo). The name comes from *diz*, “say”, and *o fio da ideia*, the thread of a thought. The repository contains two attempts to follow that thread. One rewrites the message. The other has to point at the part it wants to change.
 
-Neither has earned automatic insertion. The [original Nexo-1 adapter](https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f) stays available to reproduce the bug. The newer weights stay local.
+Neither has earned automatic insertion. The [original Nexo-1 adapter](https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f) stays available to reproduce the bug. I also released [DizFIO D on Hugging Face](https://huggingface.co/davia1337/DizFIO/tree/c822f6cb0f95de2dd76b9c5321e0188fd445808d) as a separate English research adapter.
+
+On 374 public messages, D got 38 of 190 required edits right. It changed 48 of the 184 messages it should have left alone. Two nonempty messages came back empty. The [download and offline check](docs/d.md#research-packaging) let you reproduce the experiment on Apple Silicon. Keep the original transcript and review the draft.
 
 ## Try the smaller experiment
 
