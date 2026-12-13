@@ -139,6 +139,27 @@ def rows_for(split, frozen=None):
     raise ValueError(split)
 
 
+
+def compare_swift(digest):
+    """Recompile only a frozen export, then open the public benchmark."""
+    import portable
+    source = portable.DEST / "Dizfio.swift"
+    if digest != portable.hashfile(source):
+        raise ValueError("Different Swift export. Freeze the correct source digest.")
+    binary = portable.compile_swift([source],"bench2")
+    rows = make_rows("bench")
+    baseline = None
+    for method in ("all","rules","trained"):
+        result = portable.run(binary,[r["verbatim"] for r in rows],method)
+        outputs = {r["id"]:pred for r,pred in zip(rows,result,strict=True)}
+        report,scores = evaluate(rows,outputs,baseline)
+        if method == "all":
+            baseline = scores
+        path = ROOT / f"{method}-bench.json"
+        path.write_text(json.dumps(outputs,ensure_ascii=False,indent=2))
+        print(method,portable.hashfile(path),json.dumps(report,indent=2))
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("predictions",type=Path,nargs="?")
@@ -146,7 +167,13 @@ if __name__ == "__main__":
     p.add_argument("--split",choices=["dev","bench"],default="dev")
     p.add_argument("--frozen",help="SHA-256 of frozen predictions JSON, required on public benchmark")
     p.add_argument("--failures",action="store_true")
+    p.add_argument("--swift",help="SHA-256 of the Swift source to compile for the public benchmark")
     args = p.parse_args()
+    if args.swift:
+        if args.predictions or args.baseline or args.frozen or args.failures or args.split != "dev":
+            p.error("--swift runs its own frozen comparison and takes no other flags")
+        compare_swift(args.swift)
+        raise SystemExit
     if args.split != "dev" and (args.predictions is None or
             hashlib.sha256(args.predictions.read_bytes()).hexdigest() != args.frozen):
         p.error("Benchmark requires an explicit, matching prediction digest")
