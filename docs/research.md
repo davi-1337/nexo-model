@@ -10,7 +10,7 @@ Decision before running: never promote an adapter unless paired normalized edit 
 - After observing translation and polarity failures we revisited [DPO](https://arxiv.org/abs/2305.18290) and [Interspeech 2026](https://www.isca-archive.org/interspeech_2026/nguyen26_interspeech.pdf). English-Mandarin audio evidence and translation-focused rejections do not validate PT-BR text preferences. Collect independent pairs first.
 - [Hub dataset cards](https://huggingface.co/docs/hub/datasets-cards), [collections](https://huggingface.co/docs/huggingface_hub/guides/collections), [GitHub CLI](https://cli.github.com/manual/gh_repo_create). Export only original text and the delta with explicit dependencies. Require immutable anonymous retrieval before claiming reproducibility.
 
-## Dizfio follow-up · 13 December 2026
+## DizFIO follow-up · 13 December 2026
 
 I separated three problems after the polarity failure. A model can misunderstand the task before tuning, forget a previously correct answer during tuning, or refuse to copy an input when copying is the only useful behavior. [Retention after adaptation, INLG 2026](https://aclanthology.org/2026.inlg-long.27/) motivates checking decoded output instead of relying on the validation loss. The family and scale interventions in [diagnose.py](../diagnose.py) change training examples or effective adapter strength independently. Both family substitutions restored the known sentence, which rules out assigning the whole failure to one template.
 
@@ -19,4 +19,8 @@ I separated three problems after the polarity failure. A model can misunderstand
 - [Sequence-level distillation, EMNLP 2016](https://aclanthology.org/D16-1139/) motivates checking whether a locally stronger editor could supply labels. On the development texts only 33 of 90 Refiner outputs matched the direct editor. One agreement itself differed from the reference. [Factuality-aware preference learning, ACL Findings 2026](https://aclanthology.org/2026.findings-acl.1968/) uses explicit factuality labels. No independent preference verification exists here, so neither those agreements nor a DPO loss are suitable evidence for release.
 - [Hub multi-config guide](https://huggingface.co/docs/datasets/repository_structure) supports versioned split paths. The text-only staging tool builds rows directly from the generator and fails on hash drift. The [dataset and scoring note](data2.md) separates licensed FLEURS recognition controls from CC0 synthetic rows.
 
-All local follow-up measurements, limitations, hardware, commands and decisions are in the [Dizfio report](dizfio.md). The numbers are local text experiments. No vendor speech score or external benchmark is used as a product claim.
+All local follow-up measurements, limitations, hardware, commands and decisions are in the [DizFIO report](dizfio.md). The numbers are local text experiments. No vendor speech score or external benchmark is used as a product claim.
+
+## German evaluation · 13 December 2026
+
+The [Nyra Verbatim Speech Benchmark](https://github.com/nyrahealth/nyra_verbatim_speech_benchmark) separates retention of disfluencies from error against intended text. [Kordt et al.](https://www.isca-archive.org/interspeech_2026/kordt26_interspeech.pdf) study how to retain hesitations during recognition. Those are useful controls for the stage before editing. [Our German experiment](uttermark.md) starts from supplied text, so it cannot tell us whether a recognizer kept a hesitation or dropped a correction. It uses separate synthetic messages and no recordings from either source.

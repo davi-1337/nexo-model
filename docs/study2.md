@@ -1,4 +1,4 @@
-# Dizfio study design · 2026-12-13
+# DizFIO study design · 2026-12-13
 
 Freeze the historical model as a negative control. Diagnose the polarity reversal on the public v1 development family, then run two interventions: downweight adaptation strength at inference, and replace the only training family beginning with “Ainda” with unrelated existing samples at the same positions. Use the same seed, number of optimizer steps, prompt and decoder. If the error exists in the base, reject a pure fine-tuning explanation. If the family intervention fails to eliminate it, reject a single-family explanation. Do not infer unique causation from a successful ablation.
 

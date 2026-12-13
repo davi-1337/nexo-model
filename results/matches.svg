@@ -39,7 +39,7 @@
 <path d="M606 252 L688.8 252" stroke="#85b9e5" stroke-width="10" fill="none" stroke-linecap="round"/>
 <text x="732" y="258" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#85b9e5" text-anchor="start">23</text>
 <text x="865" y="258" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#edfbff" text-anchor="middle">61/90</text>
-<text x="34" y="307" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#edfbff" text-anchor="start">Dizfio gate</text>
+<text x="34" y="307" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#edfbff" text-anchor="start">DizFIO gate</text>
 <path d="M234 301 L342 301" stroke="#294553" stroke-width="10" fill="none" stroke-linecap="round"/>
 <path d="M234 301 L334.8 301" stroke="#6df1ce" stroke-width="10" fill="none" stroke-linecap="round"/>
 <text x="360" y="307" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#6df1ce" text-anchor="start">28</text>

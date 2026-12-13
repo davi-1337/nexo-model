@@ -1,4 +1,4 @@
-"""Run a frozen editor on the public NexoBench v2 texts. No audio, network or private data."""
+"""Run a frozen editor on the public UtterMark texts. No audio, network or private data."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ import time
 from portable import ROOT, DEST, run, hashfile
 
 PUBLIC = "c67cefc98ccf608ee01bc094eac4b4ddd1959bfa6e182e8e636544684277cea0"
-OUT = ROOT/"ditabench"
+GERMAN = "cc3099344784f37249654fc6681357fad80098bc4ccf2ee0e43c1293305dfc59"
 HARDWARE = "Apple M4 Pro, 24 GiB, macOS 26.7, arm64"
 EDITOR = "bc9541d73f0d64f39c2481a02fbdad72cf02645e"
 RECIPE = "1a63c05b58470395b9057362299540438fa2fe2d"
@@ -41,18 +41,19 @@ def check(path, expected):
         raise ValueError("Unexpected SHA-256: "+str(path))
 
 
-def inputs():
-    path = ROOT/"bench.jsonl"
-    check(path,PUBLIC)
+def inputs(german=None):
+    path = german if german else ROOT/"bench.jsonl"
+    count = 34 if german else 102
+    check(path,GERMAN if german else PUBLIC)
     rows = [json.loads(line) for line in path.read_text().splitlines()]
     pairs = [(r["id"],r["verbatim"]) for r in rows]
-    if len(pairs)!=102 or len(dict(pairs))!=102:
+    if len(pairs)!=count or len(dict(pairs))!=count:
         raise ValueError("Unexpected public inputs")
     random.Random(1337).shuffle(pairs)
     return pairs
 
 
-def swift(slug, native_path):
+def swift(slug, native_path, records):
     name,sha=SWIFT[slug]
     source=REPO
     binary=ROOT/("eval-"+slug)
@@ -78,7 +79,6 @@ def swift(slug, native_path):
                 "dizfio-b":"Same edit gate plus 19 learned review coefficients and simple percent normalization."}[slug]
         method+=" Swift 6.3.3, -O."
     subprocess.run(["swiftc","-O",*sources,"-o",binary],check=True)
-    records=inputs()
     result=run(binary,["I agreed."]+[s for _,s in records],mode)[1:]
     out={}
     for (key,_),p in zip(records,result,strict=True):
@@ -88,7 +88,7 @@ def swift(slug, native_path):
     return out, dict(name=name,source=source,revision=sha,hardware=HARDWARE,method=method)
 
 
-def mlx(slug):
+def mlx(slug, records):
     os.environ["HF_HUB_OFFLINE"]="1"
     from lab import mx, load, generate, chat, tokens
     from evaluate2 import STRONG
@@ -122,7 +122,7 @@ def mlx(slug):
         return generate(model,tok,prompt=ids,max_tokens=96,verbose=False).strip()
     predict("I agreed.")
     out={}
-    for key,s in inputs():
+    for key,s in records:
         t=time.perf_counter()
         text=predict(s)
         out[key]=dict(text=text,review=False,ms=(time.perf_counter()-t)*1000)
@@ -136,19 +136,22 @@ def mlx(slug):
     return out,dict(name=name,source=source,revision=sha if adapter else rev,hardware=HARDWARE,method=method)
 
 
-def run_system(slug,native_path=None):
-    out,info=swift(slug,native_path) if slug in SWIFT else mlx(slug)
-    OUT.mkdir(exist_ok=True)
+def run_system(slug,native_path=None,german=None):
+    records=inputs(german)
+    dest=ROOT/("uttermark-de" if german else "uttermark")
+    out,info=swift(slug,native_path,records) if slug in SWIFT else mlx(slug,records)
+    dest.mkdir(parents=True,exist_ok=True)
     for key,obj in [(slug+".meta",info),(slug,out)]:
-        tmp=OUT/(key+".tmp")
+        tmp=dest/(key+".tmp")
         tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
-        tmp.replace(OUT/(key+".json"))
-    print(slug,len(out),hashfile(OUT/(slug+".json")))
+        tmp.replace(dest/(key+".json"))
+    print(slug,len(out),hashfile(dest/(slug+".json")))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("slug",choices=[*MODELS,*SWIFT])
     p.add_argument("--native-path",default="../nexo")
+    p.add_argument("--german",type=Path,help="path to the frozen German de.jsonl")
     args=p.parse_args()
-    run_system(args.slug,args.native_path)
+    run_system(args.slug,args.native_path,args.german)

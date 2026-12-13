@@ -36,7 +36,7 @@ def accuracy():
     title="How often did the editor match the reference?"
     parts=start(440,title)
     parts.extend([text(34,45,title,27,INK,700),text(34,78,"90 development texts  /  17 scenario families  /  30 per language",18,MUTED)])
-    labels=[("v1","Original LoRA"),("direct","Broader training"),("targeted","Targeted training"),("trained","Dizfio gate"),("all","All allowed edits")]
+    labels=[("v1","Original LoRA"),("direct","Broader training"),("targeted","Targeted training"),("trained","DizFIO gate"),("all","All allowed edits")]
     for j,l in enumerate(["PT-BR","English","Mixed"]):
         parts.append(text(234+j*186,124,l,18,MUTED,700))
     parts.append(text(865,124,"Total",18,MUTED,700,"middle"))

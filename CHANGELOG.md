@@ -1,6 +1,6 @@
 # Changes
 
-## Dizfio research update · 2026-12-13
+## DizFIO research update · 2026-12-13
 
 Adds a second synthetic corpus, a grouped meaning benchmark, matched multilingual comparisons, polarity diagnostics, a quantized Swift edit gate and a separate review classifier. No new weights are promoted.
 

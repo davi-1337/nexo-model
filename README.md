@@ -1,4 +1,4 @@
-# Dizfio
+# DizFIO
 
 I gave my dictation editor a sentence that needed no editing.
 
@@ -23,7 +23,7 @@ This was a text test, so I couldn't blame the speech recognizer. I turned down t
 
 So why not leave it at 2.5? On the same 30 English development examples, the average fraction of characters I'd have to edit went from 4.54% to 9.81%. I also caught the model greeting the person who was dictating.
 
-**Dizfio** is the experimental editor for [Nexo](https://github.com/davi-1337/nexo). The name comes from *diz*, “say”, and *o fio da ideia*, the thread of a thought. The repository contains two attempts to follow that thread. One rewrites the message. The other has to point at the part it wants to change.
+**DizFIO** is the experimental editor for [Nexo](https://github.com/davi-1337/nexo). The name comes from *diz*, “say”, and *o fio da ideia*, the thread of a thought. The repository contains two attempts to follow that thread. One rewrites the message. The other has to point at the part it wants to change.
 
 Neither has earned automatic insertion. The [original Nexo-1 adapter](https://huggingface.co/davia1337/Nexo-1/tree/ecd11cbf746f84e8aabf2300ff4047214c803f4f) stays available to reproduce the bug. The newer weights stay local.
 
@@ -62,6 +62,7 @@ In the [app replay](https://github.com/davi-1337/nexo/blob/main/docs/audio.md), 
 
 ## Reproduce the work
 
+- [UtterMark](docs/uttermark.md) compares 13 editors and controls on the same public messages.
 - [NexoCorpus and NexoBench](docs/data2.md) explain the scenario splits, negative examples, licensing, speech controls and scoring. [Hub collection](https://huggingface.co/collections/davia1337/nexo-6b1ec4c7d1e2f4a43caed343)
 - [Training and evaluation](docs/dizfio.md) include the larger model runs, [measured scores](results/development.csv), [research log](docs/research.md) and [frozen protocol](docs/study2.md).
 - [Original quickstart](README.v1.md) reproduces Nexo-1, its [model card](docs/model.md) and the [first pilot](docs/report.md). The [exchange contract](schema/golden.json) is independent of the corpus version.
