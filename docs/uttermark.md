@@ -6,7 +6,7 @@ The most useful comparison was between DizFIO B and a few lines of Swift. B matc
 
 ## German transfer
 
-I also ran the same systems on 34 separate German messages from [UtterMark](https://github.com/davi-1337/uttermark). I kept the prompts, examples, learned weights and rules fixed. Neither LoRA training corpus targets German. Judge this as transfer to a new language. There is no German speech recognition in this test.
+I also ran the same systems on 34 separate German messages from a local UtterMark checkout. I kept the prompts, examples, learned weights and rules fixed. Neither LoRA training corpus targets German. Judge this as transfer to a new language. There is no German speech recognition in this test.
 
 DizFIO A and B each returned the transcript unchanged in all 34 German cases and requested one review. The 11 exact matches were cases that already matched. Nexo native also left all 34 unchanged.
 
@@ -21,7 +21,7 @@ The first speaker explicitly changed the platform to 9. In the second case, did 
 
 ## Results
 
-I scored each track separately with the [UtterMark scorer](https://github.com/davi-1337/uttermark/blob/main/scoring.py). Exact counts an entire message matching an accepted reference. For distance, divide each character edit count by its reference length, then average over messages. Lower is better. Silent counts messages that triggered an automatic check without a review request. Those checks miss some changes in meaning and flag some harmless changes. A system can lower that count by requesting more reviews.
+I scored each track separately with the UtterMark scorer at revision `e3fa777ad37c6bb89529bbb58a38855ecfff1f3f`. Exact counts an entire message matching an accepted reference. For distance, divide each character edit count by its reference length, then average over messages. Lower is better. Silent counts messages that triggered an automatic check without a review request. Those checks miss some changes in meaning and flag some harmless changes. A system can lower that count by requesting more reviews.
 
 | System | Core exact /102 | Distance | Silent | German exact /34 | Distance | Silent |
 |---|---:|---:|---:|---:|---:|---:|
@@ -64,4 +64,4 @@ done
 
 On a 24 GiB M4 Pro, I warmed each system once with “I agreed.” and ran one input at a time in the same shuffled order (seed 1337). Swift times the edit itself. MLX includes prompt preparation and decoding. Neither includes model loading, audio or insertion. Timings vary.
 
-For German, clone UtterMark next to this repository and add `--german ../uttermark/data/de.jsonl` to each runner invocation. The runner checks the separate input digest and writes to `.local/v2/uttermark-de/`. To see exactly which input bytes were accepted, consult the `PUBLIC` and `GERMAN` constants.
+German reproduction requires the separate UtterMark checkout and its frozen data file. If available, add `--german ../uttermark/data/de.jsonl` to each runner invocation. The runner checks the separate input digest and writes to `.local/v2/uttermark-de/`. To see exactly which input bytes were accepted, consult the `PUBLIC` and `GERMAN` constants.
