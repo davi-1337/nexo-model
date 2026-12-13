@@ -1,6 +1,10 @@
 # DizFIO on UtterMark
 
-I ran 13 editors and controls on the same 102 public [NexoBench v2](data2.md) messages. Each got only the transcript. The reference, language and review flag stayed with the scorer. All 34 Brazilian Portuguese, 34 English and 34 mixed messages count, including empty responses.
+[UtterMark website](https://uttermark.davi.fly/) · [Hugging Face Space](https://huggingface.co/spaces/davia1337/UtterMark) · [Source and scorer](https://github.com/davi-1337/uttermark)
+
+The table has 14 rows. I ran 13 editors and controls (five Swift configurations and eight MLX configurations). The fourteenth row, **Copy input**, returns the unedited transcript and never requests review.
+
+Each system saw the same 102 public [NexoBench v2](data2.md) messages. Each got only the transcript. The reference, language and review flag stayed with the scorer. All 34 Brazilian Portuguese, 34 English and 34 mixed messages count, including empty responses.
 
 The most useful comparison was between DizFIO B and a few lines of Swift. B matched six more references than A. When I bypassed both learned decisions and kept the percent rule, all six gains stayed. That leaves no evidence of a learned rewrite advantage here. B routed three messages to review. The public cases were visible during development. [Independent checks](dizfio.md) explain why the weights remain local.
 
