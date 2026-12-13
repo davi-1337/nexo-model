@@ -3,11 +3,18 @@
 import re
 from collections import Counter
 
-from .actions import NEG, NUMBER
+from .actions import NEG
 
 CUE = re.compile(
     r"\b(?:quer dizer|digo|corrigindo|corrige|pera|na verdade|desculpa|melhor|"
     r"correction|correct|sorry|make that|i mean|actually|no|wait|não|scratch that)\b",
+    re.IGNORECASE,
+)
+# A time is a single value. A verbal cue may only replace its adjacent value.
+VALUE = r"(?<![\w.,:+−-])\d+(?:(?:[.,:]|[hH])\d+)*%?(?!\w)"
+NUMBER = re.compile(r"[-+−]?\d+(?:(?:[.,:]|[hH])\d+)*%?")
+DIRECT = re.compile(
+    rf"{VALUE},\s+(?:quer dizer|digo|corrigindo|não|sorry|i mean|no|make that),\s+(?P<replacement>{VALUE})",
     re.IGNORECASE,
 )
 WORDS = re.compile(r"\w+", re.UNICODE)
@@ -22,10 +29,12 @@ def review(source, generated):
         return result(source, "unchanged")
     if not generated.strip() or len(generated) > max(24, len(source) * 1.5):
         return result(source, "length")
+    if DIRECT.sub(r"\g<replacement>", source) == generated:
+        return result(generated, "local_number_repair")
     old, new = NUMBER.findall(source), NUMBER.findall(generated)
     if Counter(new) - Counter(old):
         return result(source, "unsupported_number")
-    if old != new and len(old) > 2 and len(CUE.findall(source)) < 2:
+    if old != new:
         return result(source, "ambiguous_number")
     if [w.casefold() for w in NEG.findall(source)] != [
         w.casefold() for w in NEG.findall(generated)

@@ -1,0 +1,45 @@
+{
+  "profile": "n2-tuned",
+  "window": 16,
+  "disagreements": [],
+  "suggest": {
+    "score": {
+      "n": 108,
+      "clean": 60,
+      "keep": 56,
+      "edit": 48,
+      "fix": 39,
+      "wrong": 7,
+      "number_or_negation": 6,
+      "empty": 0,
+      "cer": 0.020936,
+      "utility": 16
+    },
+    "ms": {
+      "50": 532.58,
+      "95": 736.42,
+      "99": 847.95
+    },
+    "elapsed_s": 59.709603463998974
+  },
+  "preview": {
+    "score": {
+      "n": 108,
+      "clean": 60,
+      "keep": 56,
+      "edit": 48,
+      "fix": 39,
+      "wrong": 7,
+      "number_or_negation": 6,
+      "empty": 0,
+      "cer": 0.020936,
+      "utility": 16
+    },
+    "ms": {
+      "50": 290.57,
+      "95": 386.54,
+      "99": 464.9
+    },
+    "elapsed_s": 32.83016074900115
+  }
+}

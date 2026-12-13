@@ -26,6 +26,22 @@ class ReviewTests(unittest.TestCase):
         )
         self.assertTrue(review("A, hum, dúvida.", "A dúvida.")["review"])
 
+    def test_time_value(self):
+        s = "Start at 14h15, sorry, 15h15 on Monday."
+        self.assertEqual(
+            review(s, "Start at 15h15 on Monday.")["reason"], "local_number_repair"
+        )
+        self.assertEqual(review(s, "Start at 14h15 on Monday.")["suggestion"], s)
+        self.assertEqual(review(s, "Start at 15h15 on Tuesday.")["suggestion"], s)
+
+    def test_local_repairs_only(self):
+        s = "Leva 9, não, 6 e 5, digo, 8."
+        self.assertEqual(review(s, "Leva 6 e 8.")["reason"], "local_number_repair")
+        self.assertEqual(review(s, "Leva 8 e 6.")["suggestion"], s)
+        self.assertEqual(
+            review("Era -3, digo, 5.", "Era 5.")["reason"], "ambiguous_number"
+        )
+
     def test_condition(self):
         self.assertEqual(
             review("Call if possible.", "Call.")["reason"], "condition_or_polarity"
