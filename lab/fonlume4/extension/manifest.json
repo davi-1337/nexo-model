@@ -1,0 +1,86 @@
+{
+  "excluded": {},
+  "extension": {
+    "categories": {
+      "cascade": 114,
+      "choice": 112,
+      "clean": 112,
+      "formatted": 128,
+      "layout": 130,
+      "line": 132,
+      "literal": 148,
+      "literal_break": 2,
+      "long_range": 114,
+      "message": 130,
+      "mixed_break": 114,
+      "nested_left": 112,
+      "nested_right": 112,
+      "paragraph": 130,
+      "prior_version": 112,
+      "punctuation": 130,
+      "quote": 130,
+      "restart": 112,
+      "restate": 114,
+      "retained_suffix": 112,
+      "two_slots": 114
+    },
+    "copies": 612,
+    "groups": 153,
+    "language": {
+      "en": {
+        "rows": 1207,
+        "tokens": 21577,
+        "types": 1264,
+        "word_quantiles": {
+          "0": 6,
+          "100": 37,
+          "25": 14,
+          "50": 18,
+          "75": 22,
+          "95": 27
+        }
+      },
+      "pt": {
+        "rows": 1207,
+        "tokens": 22227,
+        "types": 1322,
+        "word_quantiles": {
+          "0": 7,
+          "100": 41,
+          "25": 14,
+          "50": 18,
+          "75": 22,
+          "95": 28
+        }
+      }
+    },
+    "rows": 2414,
+    "unique_inputs": 2414,
+    "unique_targets": 2287
+  },
+  "files": {
+    "dev": {
+      "rows": 464,
+      "sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda"
+    },
+    "train": {
+      "rows": 7550,
+      "sha256": "6be4b5b693d8c14058dffc3b15c6d95fb40b4c6983357fb59f06ea6146b7acad"
+    },
+    "train-extra": {
+      "rows": 2414,
+      "sha256": "c3fe755e1e07a398f0398996ec7bfaf7a31b7c52975d52ee2f7ac4ce01f78496"
+    }
+  },
+  "frozen": {
+    "dev": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+    "train": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b"
+  },
+  "generated": 2414,
+  "lexicons": {
+    "messages.psv": "fff02e9dce32051be01b65cbfdc6c4e5577983b1ffa86228269e4f223f9fedbd",
+    "reroutes.psv": "a2cffbe2171e88c08bfbd9f530134571a08b22f28bc10a1bc92bf6596de369e1",
+    "situations.psv": "d34e92e9f24eb7316dff2331650d8692b0981c2e4f7ea74639cd1499ab9ffcf3"
+  },
+  "license_extra_only": "Apache-2.0"
+}

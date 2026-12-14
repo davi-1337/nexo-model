@@ -1,0 +1,47 @@
+# key|language|category|input|target
+shop|pt|literal|A loja vai lançar uma nova linha de mochilas impermeáveis no inverno.|=
+street|pt|literal|Quando vai passar a nova linha de ônibus aqui pelo campus?|=
+funding|pt|literal|A cooperativa anunciou uma nova linha de crédito rural.|=
+station|pt|literal|A estação da serra ainda é o ponto final do ônibus amarelo?|=
+decimal|pt|literal|O sensor mostra doze vírgula oito graus no visor.|=
+grammar|pt|literal|Onde eu ponho a vírgula nessa frase? E precisa mesmo das aspas?|=
+wording|pt|literal|Não quero uma nova linha no meio do endereço, quero tudo junto.|=
+ball|pt|literal|A jogadora marcou dois pontos e empatou a partida.|=
+lesson|pt|literal|No ditado de hoje, se eu disser abre aspas, vocês repetem abre aspas.|=
+track|pt|literal|A faixa se chama Ponto Final e está no lado B do disco.|=
+banking|en|literal|The credit union approved a new line of credit for the shop.|=
+bridge|en|literal|Will the new line serve the station by the bridge?|=
+engine|en|literal|The sewing machine leaves a new line of stitches every time I turn the fabric.|=
+novel|en|literal|I want to start a new paragraph here, but I can't find the right opening.|=
+pause|en|literal|Does the comma go before or after the closing quotation mark?|=
+team|en|literal|They scored twice in the last period and still lost.|=
+colon|en|literal|In our style guide, a colon introduces the example.|=
+join|en|literal|Don't put a line break between the street name and the apartment number.|=
+subway|en|literal|The end of the new line is only a five-minute walk from our office.|=
+quote|en|literal|I said the words open quote and close quote out loud during rehearsal.|=
+mix|pt|literal_break|A nova linha de ônibus vai até a praça. Nova linha. A tarifa continua igual.|A nova linha de ônibus vai até a praça.\nA tarifa continua igual.
+mix|en|literal_break|The new line ends at the square. New line. The fare is unchanged.|The new line ends at the square.\nThe fare is unchanged.
+form1|pt|line|Nome completo nova linha Cidade onde nasceu nova linha Ano de nascimento|Nome completo\nCidade onde nasceu\nAno de nascimento
+form1|en|line|Full name new line Place of birth new line Year of birth|Full name\nPlace of birth\nYear of birth
+plan|pt|layout|Sábado dois pontos feira de manhã ponto final nova linha Domingo dois pontos visita à minha avó ponto final|Sábado: feira de manhã.\nDomingo: visita à minha avó.
+plan|en|layout|Saturday colon morning market period new line Sunday colon visit Grandma period|Saturday: morning market.\nSunday: visit Grandma.
+brief|pt|paragraph|Almoço de equipe. Novo parágrafo. O restaurante fica em frente ao parque. Nova linha. Quem tiver restrição alimentar me avisa.|Almoço de equipe.\n\nO restaurante fica em frente ao parque.\nQuem tiver restrição alimentar me avisa.
+brief|en|paragraph|Team lunch. New paragraph. The restaurant is across from the park. New line. Let me know about any dietary restrictions.|Team lunch.\n\nThe restaurant is across from the park.\nLet me know about any dietary restrictions.
+list|pt|line|Pra levar na mochila dois pontos nova linha Toalha nova linha Filtro solar nova linha Boné|Pra levar na mochila:\nToalha\nFiltro solar\nBoné
+list|en|line|Things to pack colon new line Towel new line Sunscreen new line Cap|Things to pack:\nTowel\nSunscreen\nCap
+mend|pt|restate|Pode pedir pra ela fazer de novo, não, tira isso, melhor perguntar se ela consegue ajustar só a última costura sem cobrar outra peça.|Melhor perguntar se ela consegue ajustar só a última costura sem cobrar outra peça.
+mend|en|restate|Can you have her redo the whole thing, no, scratch that, just ask whether she can fix the last seam without charging for another piece.|Just ask whether she can fix the last seam without charging for another piece.
+reopen|pt|long_range|A gente vai reabrir na quarta. Os pedidos já pagos continuam valendo, só não dá pra incluir produto novo. Ah, eu falei quarta, mas é quinta. E não é reabrir, é começar a entregar de novo.|A gente vai começar a entregar de novo na quinta. Os pedidos já pagos continuam valendo, só não dá pra incluir produto novo.
+reopen|en|long_range|We're reopening Wednesday. Existing orders are fine, but we can't add new items. Sorry, I meant Thursday. And by reopening I mean resuming deliveries.|We're resuming deliveries Thursday. Existing orders are fine, but we can't add new items.
+walk|pt|two_slots|Você consegue pegar o Nico na terça, desculpa, na quarta, depois da aula e levar na natação, quer dizer, na aula de música? Se não der eu saio mais cedo.|Você consegue pegar o Nico na quarta depois da aula e levar na aula de música? Se não der eu saio mais cedo.
+walk|en|two_slots|Can you pick Nico up Tuesday, sorry, Wednesday after school and take him to swimming, I mean music class? If you can't, I'll leave early.|Can you pick Nico up Wednesday after school and take him to music class? If you can't, I'll leave early.
+cache|pt|mixed_break|Atualização rápida. Nova linha. O erro afeta todas as contas, não, só as contas criadas ontem. Novo parágrafo. Não mexa no cadastro até eu confirmar.|Atualização rápida.\nO erro afeta só as contas criadas ontem.\n\nNão mexa no cadastro até eu confirmar.
+cache|en|mixed_break|Quick update. New line. The issue affects all accounts, no, only those created yesterday. New paragraph. Don't change the profile until I confirm.|Quick update.\nThe issue affects only those created yesterday.\n\nDon't change the profile until I confirm.
+switch|pt|cascade|Fala pra Lu que a chave vai ficar no café. Espera, não no café, na loja ao lado. Acabei de ver que a loja já fechou, então esquece esses lugares e avisa a Lu que eu levo a chave em mãos.|Avisa a Lu que eu levo a chave em mãos.
+switch|en|cascade|Tell Lou I'll leave the key at the cafe. Wait, not the cafe, the shop next door. The shop just closed, so forget both places and tell Lou I'll bring the key myself.|Tell Lou I'll bring the key myself.
+signed|pt|message|Oi Tati vírgula nova linha Você tem o contato da dona da casa de praia ponto de interrogação nova linha Abraço vírgula nova linha Gui|Oi Tati,\nVocê tem o contato da dona da casa de praia?\nAbraço,\nGui
+signed|en|message|Hi Tess comma new line Do you have the beach house owner's number question mark new line Thanks comma new line Gus|Hi Tess,\nDo you have the beach house owner's number?\nThanks,\nGus
+nickname|pt|quote|A legenda deve dizer abre aspas O caminho de casa fecha aspas e nada mais.|A legenda deve dizer "O caminho de casa" e nada mais.
+nickname|en|quote|The caption should say open quote The Way Home close quote and nothing else.|The caption should say "The Way Home" and nothing else.
+chat|pt|punctuation|Pessoal vírgula alguém deixou um guarda-chuva vermelho na recepção ponto de interrogação|Pessoal, alguém deixou um guarda-chuva vermelho na recepção?
+chat|en|punctuation|Hey everyone comma did anyone leave a red umbrella at reception?|Hey everyone, did anyone leave a red umbrella at reception question mark

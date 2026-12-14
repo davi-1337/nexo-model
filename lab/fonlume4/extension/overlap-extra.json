@@ -1,0 +1,61 @@
+{
+  "against_training": {
+    "extension/train-extra.jsonl": {
+      "sha256": "c3fe755e1e07a398f0398996ec7bfaf7a31b7c52975d52ee2f7ac4ce01f78496",
+      "train_rows": 2414,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {}
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    },
+    "extension/train.jsonl": {
+      "sha256": "6be4b5b693d8c14058dffc3b15c6d95fb40b4c6983357fb59f06ea6146b7acad",
+      "train_rows": 7550,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {
+            "either_nonlexical_collision": 1,
+            "either_raw": 1,
+            "input_nonlexical_collision": 1,
+            "input_raw": 1,
+            "reference_nonlexical_collision": 1,
+            "reference_raw": 1
+          }
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    }
+  },
+  "between_benchmarks": {
+    "dc_against_kanso": {
+      "test_rows": 1500,
+      "matches_by_test_row": {}
+    },
+    "dc_against_transfer": {
+      "test_rows": 144,
+      "matches_by_test_row": {}
+    },
+    "kanso_against_transfer": {
+      "test_rows": 144,
+      "matches_by_test_row": {}
+    }
+  }
+}
