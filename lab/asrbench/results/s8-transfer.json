@@ -1,0 +1,214 @@
+{
+  "conversations": {
+    "brazilian": {
+      "base": {
+        "audio_seconds": 129.7900625,
+        "cer": 0.07271597265382225,
+        "char_edits": 117,
+        "chars": 1609,
+        "deletions": 15,
+        "empty": 0,
+        "insertions": 7,
+        "p50_p95_p99_ms": [
+          148.52391650038044,
+          294.3058647492762,
+          311.290340148571
+        ],
+        "rtf": 0.02082701726876369,
+        "substitutions": 14,
+        "wer": 0.1,
+        "word_edits": 36,
+        "words": 360
+      },
+      "base_matches_s4_counts": true,
+      "blocked": 0,
+      "clips": 16,
+      "s8": {
+        "audio_seconds": 129.7900625,
+        "cer": 0.07395898073337477,
+        "char_edits": 119,
+        "chars": 1609,
+        "deletions": 15,
+        "empty": 0,
+        "insertions": 8,
+        "p50_p95_p99_ms": [
+          151.2846454997998,
+          314.5428227512639,
+          320.9581973512286
+        ],
+        "rtf": 0.021255501213763735,
+        "substitutions": 14,
+        "wer": 0.10277777777777777,
+        "word_edits": 37,
+        "words": 360
+      },
+      "s8_minus_base": {
+        "delta_cer_pp": 0.12430080795525211,
+        "delta_wer_pp": 0.2777777777777768,
+        "improved": 0,
+        "tied": 15,
+        "worse": 1
+      }
+    },
+    "nurc": {
+      "base": {
+        "audio_seconds": 709.114,
+        "cer": 0.04576937476600524,
+        "char_edits": 489,
+        "chars": 10684,
+        "deletions": 67,
+        "empty": 0,
+        "insertions": 34,
+        "p50_p95_p99_ms": [
+          158.8489585001298,
+          284.3533020486575,
+          329.66060041946594
+        ],
+        "rtf": 0.024034839479985384,
+        "substitutions": 31,
+        "wer": 0.06892950391644909,
+        "word_edits": 132,
+        "words": 1915
+      },
+      "base_matches_s4_counts": true,
+      "blocked": 0,
+      "clips": 100,
+      "s8": {
+        "audio_seconds": 709.114,
+        "cer": 0.04417821040808686,
+        "char_edits": 472,
+        "chars": 10684,
+        "deletions": 61,
+        "empty": 0,
+        "insertions": 34,
+        "p50_p95_p99_ms": [
+          162.9218119996949,
+          297.9943580498911,
+          345.95767667002343
+        ],
+        "rtf": 0.024761791528564104,
+        "substitutions": 32,
+        "wer": 0.06631853785900783,
+        "word_edits": 127,
+        "words": 1915
+      },
+      "s8_minus_base": {
+        "delta_cer_pp": -0.15911643579183815,
+        "delta_wer_pp": -0.26109660574412524,
+        "improved": 3,
+        "tied": 97,
+        "worse": 0
+      }
+    },
+    "partner": {
+      "base": {
+        "audio_seconds": 108.58,
+        "cer": 0.0612878200155159,
+        "char_edits": 79,
+        "chars": 1289,
+        "deletions": 13,
+        "empty": 0,
+        "insertions": 3,
+        "p50_p95_p99_ms": [
+          125.74893799956044,
+          249.99223950044325,
+          293.4148143002858
+        ],
+        "rtf": 0.021463840421819834,
+        "substitutions": 6,
+        "wer": 0.07885304659498207,
+        "word_edits": 22,
+        "words": 279
+      },
+      "base_matches_s4_counts": true,
+      "blocked": 0,
+      "clips": 16,
+      "s8": {
+        "audio_seconds": 108.58,
+        "cer": 0.06749418153607448,
+        "char_edits": 87,
+        "chars": 1289,
+        "deletions": 15,
+        "empty": 0,
+        "insertions": 3,
+        "p50_p95_p99_ms": [
+          131.05045849988528,
+          258.2188022502123,
+          297.92752764924444
+        ],
+        "rtf": 0.02197017790570846,
+        "substitutions": 8,
+        "wer": 0.0931899641577061,
+        "word_edits": 26,
+        "words": 279
+      },
+      "s8_minus_base": {
+        "delta_cer_pp": 0.6206361520558576,
+        "delta_wer_pp": 1.4336917562724025,
+        "improved": 0,
+        "tied": 15,
+        "worse": 1
+      }
+    }
+  },
+  "run": {
+    "edacc_sha256": "4b1c27e076df0ff7e7fc7af83ddb8cc5fddba5bc631dca680bd780a5a8293cac",
+    "limitations": "Repeated S4 diagnostic slices. First 100 NURC-SP clips from Tarsila-ASR and 16 turns per participant in one EdAcc session. Neither slice measures general accent coverage. PCM checks use each training scale. They cannot rule out other resamplings, near duplicates or upstream exposure.",
+    "method": "Fresh paired MLX decoding, alternating order, known language, greedy verbatim, 112-token limit, digital silence gate. Corpus WER and CER are fractions.",
+    "mlx_6bit_sha256": "dcf851bfeab9fdba574b3427e75620da818b1ad3d6f56a2392b1c75f98dc6ba1",
+    "runtime": {
+      "mlx": "0.32.5",
+      "mlx-audio": "0.6.10",
+      "numpy": "2.5.5",
+      "rapidfuzz": "3.14.7"
+    },
+    "s4_sha256": "922600f5a5ee93d62d09495342392d786c12dd768d9463eb27f710b8eacd018e",
+    "s7_runner_sha256": "33742231b81daf59f00a23d30b45e0f5ebed516ae35a85f561db0a4ca625c33a",
+    "s7_sha256": {
+      "adapter.safetensors": "f1b4780bc40c02cb7d07970b8df8eb5a044538014d4183b4d1d0dd762e451785",
+      "report.json": "af00ad023e4cc3319834f265c32be9385c26648d680c526a8416d5ce663951dd",
+      "train.jsonl": "89a928292a163c186add9765af69cb564a75210dd173c758b73643ca0269bcdd"
+    },
+    "s8_sha256": {
+      "adapter.safetensors": "d0f7c01414295b5e67a9521dc25e5778865b70952bcc01dc6c1be359d67d58f8",
+      "report.json": "c79399f6de7c9ebdb256050740a3b80b85f73eece82dccbaa0af0807ec2d0c92",
+      "train.jsonl": "4243b36cc81158debb8ed1f2da9254bc87ba593f046db9cd8c892afda256b442"
+    },
+    "script_sha256": "b9471792eb79e56da7ca192e24cda81971eecd1ef95f49fd0205ffa8fccbcee3",
+    "strengths": {
+      "base": 0.0,
+      "s8": 1.0
+    },
+    "tarsila_sha256": "0481425f2c800bafa1cc4ed3825cacd507d8b323e02bd065b2bb25213bfaf804",
+    "training_matches": {
+      "s7": {
+        "brazilian": {
+          "normalized_reference": 0,
+          "pcm": 0
+        },
+        "nurc": {
+          "normalized_reference": 0,
+          "pcm": 0
+        },
+        "partner": {
+          "normalized_reference": 0,
+          "pcm": 0
+        }
+      },
+      "s8": {
+        "brazilian": {
+          "normalized_reference": 0,
+          "pcm": 0
+        },
+        "nurc": {
+          "normalized_reference": 0,
+          "pcm": 0
+        },
+        "partner": {
+          "normalized_reference": 0,
+          "pcm": 0
+        }
+      }
+    }
+  }
+}

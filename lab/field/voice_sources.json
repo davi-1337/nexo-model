@@ -1,0 +1,30 @@
+{
+  "minds14-en-AU.parquet": {
+    "repo": "PolyAI/minds14",
+    "rev": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+    "path": "en-AU/train-00000-of-00001.parquet",
+    "size": 37348052,
+    "sha256": "74476455327528992aa23a321ca3f1de3037c863a7d76b56e2a05df19cba4bab"
+  },
+  "minds14-en-GB.parquet": {
+    "repo": "PolyAI/minds14",
+    "rev": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+    "path": "en-GB/train-00000-of-00001.parquet",
+    "size": 34551079,
+    "sha256": "52c988dc66991be64109bb7043fd3acb8c00a7cfc1006670ee0b3906868a9b00"
+  },
+  "minds14-en-US.parquet": {
+    "repo": "PolyAI/minds14",
+    "rev": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+    "path": "en-US/train-00000-of-00001.parquet",
+    "size": 34196221,
+    "sha256": "37004471dc896ce20771b3fdda0ee8fb33ec7a030fb4e2fd047c561ec0a1ee30"
+  },
+  "minds14-pt-PT.parquet": {
+    "repo": "PolyAI/minds14",
+    "rev": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+    "path": "pt-PT/train-00000-of-00001.parquet",
+    "size": 51738310,
+    "sha256": "b2a62e1cf0fefc1ce7f0045fb3991b1ccb0f0b5b394c490ce05e8878a15a0cb1"
+  }
+}

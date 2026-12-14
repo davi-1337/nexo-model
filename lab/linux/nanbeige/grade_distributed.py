@@ -53,10 +53,10 @@ def require(ok, message):
 
 
 def adapter_digest(name, expected_sha256=None):
-    if name == "c4":
+    if name in ("c4", "c5"):
         require(
             re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256 or ""),
-            "C4 requires --expected-sha256 with 64 hexadecimal digits",
+            "C4 or C5 requires --expected-sha256 with 64 hexadecimal digits",
         )
         return expected_sha256.lower()
     require(expected_sha256 is None, "--expected-sha256 is only valid for C4")
@@ -75,7 +75,7 @@ def adapter(root, name, expected_sha256=None):
             "Incomplete or unrelated run",
         )
         selected = report["validation"][-1] if name == "c3" else report["best"]
-        if name == "c4":
+        if name in ("c4", "c5"):
             require(
                 report["complete"] is True
                 and isinstance(selected, dict)
@@ -85,7 +85,7 @@ def adapter(root, name, expected_sha256=None):
                 and math.isfinite(selected["loss"])
                 and selected["loss"] >= 0
                 and selected.get("sha256") == digest,
-                "Invalid C4 best checkpoint or SHA-256 mismatch",
+                "Invalid field best checkpoint or SHA-256 mismatch",
             )
         else:
             require(
@@ -341,9 +341,10 @@ def execute(work, name, batches, rank, world, generate, expected_sha256=None):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--directory", type=Path, default=Path("/workspace"))
-    cli.add_argument("--candidate", choices=[*ADAPTERS, "c4"], required=True)
+    cli.add_argument("--candidate", choices=[*ADAPTERS, "c4", "c5"], required=True)
     cli.add_argument(
-        "--expected-sha256", help="Independent adapter SHA-256, required for C4 only"
+        "--expected-sha256",
+        help="Independent adapter SHA-256, required for C4 or C5 only",
     )
     cli.add_argument(
         "--check",

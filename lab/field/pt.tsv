@@ -1,0 +1,64 @@
+restart	ó eu tava vendo aqui se a gente se você consegue me mandar o arquivo aberto que no PDF eu não consigo mexer	Você consegue me mandar o arquivo aberto? Não consigo editar o PDF.
+double_repair	a entrega ficou pra quarta quer dizer quinta de manhã pera aqui no rastreio tá quinta depois do almoço	A entrega ficou pra quinta depois do almoço, segundo o rastreio.
+negation	eu não falei pra cancelar a consulta eu falei que eu não ia conseguir levar a vó	Eu não falei pra cancelar a consulta. Falei que não ia conseguir levar a vó.
+uncertainty	acho que era a sala de cima a que tem a janela grande mas deixa eu conferir antes de você subir	Acho que era a sala de cima, a que tem a janela grande, mas deixa eu conferir antes de você subir.
+condition	se a loja ainda estiver aberta traz pilha pequena se já tiver fechado deixa pra amanhã nem precisa parar no posto	Se a loja ainda estiver aberta, traz pilha pequena. Se já tiver fechado, deixa pra amanhã. Nem precisa parar no posto.
+mixed	não faz o merge ainda que eu rodei só os testes de login falta ver se o checkout voltou	Não faz o merge ainda. Só rodei os testes de login e falta ver se o checkout voltou.
+time	mãe o ônibus das oito e dez eu perdi vou no de oito e quarenta se ele passar no horário	Mãe, perdi o ônibus das oito e dez. Vou no das oito e quarenta se ele passar no horário.
+question	quem ficou de pegar o bolo eu lembro que alguém se ofereceu mas não sei se foi no grupo ou lá em casa	Quem ficou de pegar o bolo? Lembro que alguém se ofereceu, mas não sei se foi no grupo ou lá em casa.
+correction	você descontou os dois adiantamentos ali na verdade só teve um o outro era reembolso	Você descontou os dois pagamentos como adiantamentos? Só um era adiantamento. O outro era reembolso.
+restart	então sobre aquele negócio da eu queria ver com você como é que ficou a troca da fechadura do portão	Queria ver com você como ficou a troca da fechadura do portão.
+double_repair	anota aí são seis adultos e dois pequenos não sete adultos ah mas o tio já tava na conta então seis mesmo	Anota aí, são seis adultos e dois pequenos. O tio já estava na conta.
+mixed	o botão de voltar no Android tá fechando o app isso depois do update de ontem antes ele voltava uma tela	Depois do update de ontem, o botão de voltar no Android está fechando o app. Antes, voltava uma tela.
+negation	não precisa me esperar pra jantar não só separa um pouco do feijão pra mim	Não precisa me esperar pra jantar. Só separa um pouco do feijão pra mim.
+uncertainty	se eu entendi direito dá pra pagar metade agora e o resto na retirada é isso mesmo	Se entendi direito, dá pra pagar metade agora e o resto na retirada. É isso mesmo?
+condition	a gente publica hoje se o jurídico der o ok até as quatro depois disso eu prefiro deixar agendado pra segunda	Se o jurídico der o ok até as quatro, a gente publica hoje. Depois disso, prefiro deixar agendado pra segunda.
+repair_scope	risca o leite da lista não o leite em pó pode deixar é o de caixinha que eu já comprei	Tira o leite de caixinha da lista, que eu já comprei. Pode deixar o leite em pó.
+time	o dentista passou das onze pra meio dia e meia você ainda consegue me dar uma carona na volta	O dentista passou das onze para o meio-dia e meia. Você ainda consegue me dar uma carona na volta?
+question	a chave que tá pendurada atrás da porta é a da garagem ou a da bicicleta	A chave pendurada atrás da porta é a da garagem ou a da bicicleta?
+double_repair	manda o orçamento pro pessoal da obra aliás pra arquiteta primeiro e põe o pessoal da obra em cópia não melhor sem cópia por enquanto	Manda o orçamento primeiro pra arquiteta, sem cópia por enquanto.
+mixed	no pull request eu deixei uma dúvida sobre o cache não é pedido de mudança tá é só pra entender o motivo	Deixei uma dúvida sobre o cache no pull request. É só pra entender o motivo, não é um pedido de mudança.
+restart	é que ontem eu achei que eu tinha respondido aí fui olhar agora e a mensagem ficou nos rascunhos desculpa a demora	Achei que tinha respondido ontem, mas vi agora que a mensagem ficou nos rascunhos. Desculpa a demora.
+negation	eu consigo cobrir a abertura sábado o que eu não consigo é ficar até fechar porque tenho aula	Consigo cobrir a abertura no sábado. Não consigo ficar até fechar porque tenho aula.
+uncertainty	pelo barulho parece que é a correia mas eu não entendo disso você acha melhor chamar alguém	Pelo barulho, parece que é a correia, mas eu não entendo disso. Você acha melhor chamar alguém?
+correction	na nota põe cento e vinte de material e oitenta de mão de obra é o contrário oitenta de material e cento e vinte de mão de obra	Na nota, põe oitenta de material e cento e vinte de mão de obra.
+condition	se o pequeno acordar antes de eu chegar tem fruta cortada na geladeira só não dá a manga que é pra sobremesa	Se o pequeno acordar antes de eu chegar, tem fruta cortada na geladeira. Só não dá a manga, que é pra sobremesa.
+mixed	a call com o cliente vai ser em inglês mas pode mandar o resumo em português mesmo que eu traduzo depois	A call com o cliente vai ser em inglês, mas pode mandar o resumo em português que eu traduzo depois.
+time	hoje eu saio quinze pras seis quer dizer quinze pras sete então não chego a tempo da primeira sessão	Hoje saio quinze pras sete, então não chego a tempo da primeira sessão.
+repair_scope	quando eu falei pra tirar as fotos era pra tirar do anúncio não era pra apagar da pasta	Quando falei pra tirar as fotos, era pra tirar do anúncio, não pra apagar da pasta.
+question	dá pra dividir a conta em três e passar a minha parte no débito ou tem que ser tudo no mesmo cartão	Dá pra dividir a conta em três e passar a minha parte no débito ou tem que ser tudo no mesmo cartão?
+double_repair	eu tinha pedido o armário branco aí troquei pro cinza mas acabei de ligar lá e voltei pro branco só o puxador fica preto	Liguei lá e voltei pro armário branco. Só o puxador fica preto.
+uncertainty	não sei se foi impressão minha ou se o cheiro voltou depois da chuva você sentiu também	Não sei se foi impressão minha ou se o cheiro voltou depois da chuva. Você sentiu também?
+restart	pessoal só pra só pra avisar que quem já entregou o recibo em papel não precisa anexar de novo no sistema	Pessoal, quem já entregou o recibo em papel não precisa anexar de novo no sistema.
+mixed	aquele print que eu mandei é de staging em produção eu ainda não consegui reproduzir o erro	Aquele print que mandei é de staging. Em produção, ainda não consegui reproduzir o erro.
+negation	o porteiro não disse que a encomenda não chegou ele disse que ainda não deu tempo de conferir	O porteiro não disse que a encomenda não chegou. Disse que ainda não deu tempo de conferir.
+condition	só confirma a reserva depois que eu te mandar o comprovante porque o banco tá dando erro aqui	Só confirma a reserva depois que eu te mandar o comprovante. O banco está dando erro aqui.
+time	você pode passar aqui entre duas e três não precisa ser duas em ponto que eu vou estar em casa a tarde toda	Você pode passar aqui entre duas e três? Não precisa ser às duas em ponto. Vou estar em casa a tarde toda.
+correction	coloca distrato no assunto não desculpa é aditivo de contrato são documentos diferentes	Coloca “aditivo de contrato” no assunto. Desculpa, confundi os documentos.
+question	a escola pediu pra levar uma muda de roupa todo dia ou só quando tiver aula de piscina	A escola pediu pra levar uma muda de roupa todo dia ou só quando tiver aula de piscina?
+mixed	o deploy de sexta não mexeu na API foi só no front então dá uma olhada no histórico do navegador antes de fazer rollback	O deploy de sexta foi só no front e não mexeu na API. Dá uma olhada no histórico do navegador antes de fazer rollback.
+double_repair	o rapaz vem medir na terça de tarde não na quarta de tarde pera quarta é feriado ele confirmou pra quinta cedo	O rapaz confirmou que vem medir na quinta cedo. Quarta é feriado.
+restart	sobre o almoço de domingo a gente tava pensando bom se ninguém tiver comprado a carne ainda eu compro	Sobre o almoço de domingo, se ninguém tiver comprado a carne ainda, eu compro.
+uncertainty	acho que deixei meu casaco no banco de trás do seu carro se puder olha pra mim quando der	Acho que deixei meu casaco no banco de trás do seu carro. Se puder, olha pra mim quando der.
+negation	não é que eu não queira participar é que nesse horário eu tô buscando minha filha na escola	Não é que eu não queira participar. Nesse horário, estou buscando minha filha na escola.
+condition	se eu sumir da reunião é porque a internet caiu de novo continua sem mim que eu pego a ata depois	Se eu sumir da reunião, é porque a internet caiu de novo. Continua sem mim, que eu pego a ata depois.
+repair_scope	troca o nome da aba pra despesas fixas o nome da planilha pode deixar como tá	Troca o nome da aba para “Despesas fixas”. Pode deixar o nome da planilha como está.
+correction	falei que faltavam três parcelas mas a de março já saiu da conta então agora faltam duas	A parcela de março já saiu da conta, então agora faltam duas parcelas.
+mixed	na mensagem pro suporte escreve payment pending do jeito que aparece na tela não traduz senão eles não acham	Na mensagem pro suporte, escreve “payment pending” como aparece na tela. Não traduz, senão eles não acham.
+time	a apresentação é às dez no horário de Brasília pra gente aqui vai ser às nove confere isso pra mim	A apresentação é às dez no horário de Brasília. Pra gente aqui vai ser às nove. Confere isso pra mim.
+question	você lembra se na última vez a gente foi pela estrada velha eu queria evitar aquele pedaço de terra	Você lembra se da última vez a gente foi pela estrada velha? Queria evitar aquele trecho de terra.
+double_repair	salva como versão três ou quatro deixa eu ver a quatro já tá lá então salva como cinco e mantém as antigas	A versão quatro já está lá. Salva como versão cinco e mantém as antigas.
+restart	eu ia pedir pra você deixar a caixa na portaria mas pensando bem traz direto aqui pra cima que tem coisa de vidro	Traz a caixa direto aqui pra cima, que tem coisa de vidro.
+uncertainty	talvez eu consiga ir na sexta só não conta comigo pra abrir a sala porque posso ficar presa no trânsito	Talvez eu consiga ir na sexta. Só não conta comigo pra abrir a sala, porque posso ficar presa no trânsito.
+negation	não manda outro boleto não o primeiro chegou agora tava na pasta de spam	Não manda outro boleto. O primeiro chegou agora, estava na pasta de spam.
+condition	vamos de metrô a menos que chova muito aí a gente divide um carro até lá	Vamos de metrô, a menos que chova muito. Nesse caso, a gente divide um carro até lá.
+mixed	no README tá escrito npm install mas aqui a gente usa pnpm consegue atualizar só essa parte	No README está escrito “npm install”, mas aqui a gente usa pnpm. Consegue atualizar só essa parte?
+repair_scope	não mexe no preço que aparece na vitrine eu tô falando do valor que sai no carrinho quando aplica o cupom	Não mexe no preço da vitrine. Estou falando do valor que aparece no carrinho quando se aplica o cupom.
+question	a gente precisa levar toalha pro passeio ou a pousada empresta eu não achei essa parte no e-mail	A gente precisa levar toalha pro passeio ou a pousada empresta? Não achei essa parte no e-mail.
+double_repair	confirma pra mim duas diárias de sexta a domingo na verdade a gente chega quinta à noite e sai segunda cedo então são quatro	Confirma pra mim quatro diárias. A gente chega quinta à noite e sai segunda cedo.
+restart	oi tudo bem eu vi aqui que o meu o pedido que eu fiz ontem aparece como entregue mas a portaria não recebeu nada	Oi, tudo bem? O pedido que fiz ontem aparece como entregue, mas a portaria não recebeu nada.
+uncertainty	será que vale pedir outra via ou é melhor esperar até amanhã eu tenho medo de acabar pagando duas vezes	Será que vale pedir outra via ou é melhor esperar até amanhã? Tenho medo de acabar pagando duas vezes.
+negation	eu ainda não aprovei o texto só dei um ok pra usar a foto de capa	Ainda não aprovei o texto. Só dei o ok pra usar a foto de capa.
+condition	se tiver vaga de manhã eu quero se for só à noite pode passar pra próxima pessoa da fila	Se tiver vaga de manhã, eu quero. Se for só à noite, pode passar pra próxima pessoa da fila.
+mixed	desliga o microfone um segundo que tá dando eco aqui no Meet acho que você entrou pelo celular e pelo computador	Desliga o microfone um segundo, que está dando eco aqui no Meet. Acho que você entrou pelo celular e pelo computador.
+time	a feira termina ao meio dia e não às duas como eu tinha falado se quiser ir comigo passa aqui às dez	A feira termina ao meio-dia. Se quiser ir comigo, passa aqui às dez.

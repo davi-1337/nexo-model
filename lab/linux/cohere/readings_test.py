@@ -160,6 +160,13 @@ def audit(args):
     if not verified(path, spec):
         raise ValueError("Missing or changed test split. Run --fetch first.")
     manifest = args.training / "train.jsonl"
+    field = None
+    if (
+        sha(manifest)
+        == "4243b36cc81158debb8ed1f2da9254bc87ba593f046db9cd8c892afda256b442"
+    ):
+        field = manifest
+        manifest = args.training.parent / "s7output/train.jsonl"
     manifest_sha = sha(manifest)
     if manifest_sha != MANIFEST:
         raise ValueError("Expected the frozen S7 readings manifest")
@@ -184,6 +191,15 @@ def audit(args):
             samples += entry["samples"]
             readers.add((entry["language"], entry["speaker"]))
             texts.add(normalized(entry["normalized"]))
+    if field:
+        for line in field.read_text().splitlines():
+            row = json.loads(line)
+            if row["split"] != "train" or row["id"] in ids or row["sha256"] in hashes:
+                raise ValueError("Invalid or repeated S8 recording")
+            ids.add(row["id"])
+            hashes.add(row["sha256"])
+            texts.add(normalized(row["normalized"]))
+            samples += row["samples"]
     compact = {t.replace(" ", "") for t in texts}
     source = pq.ParquetFile(path)
     if source.metadata.num_rows != spec["rows"]:
@@ -215,6 +231,7 @@ def audit(args):
         "training_rows": len(ids),
         "training_hours": samples / 57600000,
         "manifest_sha256": manifest_sha,
+        "field_manifest_sha256": sha(field) if field else None,
         "training_id_overlap": 0,
         "training_pcm_overlap": 0,
         "training_text_overlap": sum(r["text_overlap"] for r in rows),
@@ -229,7 +246,7 @@ def audit(args):
     return rows, info
 
 
-def load_runner(args, f, s6):
+def load_runner(args, f, s6, expected_manifest=MANIFEST):
     t = f.t
     torch = t.torch
     if t.transformers.__version__ != "5.27.1":
@@ -249,7 +266,7 @@ def load_runner(args, f, s6):
     expected = {
         "sha256": s6.BASE,
         "split": "train",
-        "manifest_sha256": MANIFEST,
+        "manifest_sha256": expected_manifest,
         "script_sha256": sha(script),
         "train_sha256": f.s.TRAIN,
         "s5_sha256": s6.S5_SCRIPT,
@@ -359,7 +376,9 @@ def run(args, rows, info):
     interim = summary.with_suffix(".partial.json")
     if any(p.exists() for p in (dest, summary, partial, interim)):
         raise FileExistsError("Use a fresh output folder for each study and repetition")
-    runner, meta = load_runner(args, f, s6)
+    runner, meta = load_runner(
+        args, f, s6, expected_manifest=info.get("field_manifest_sha256") or MANIFEST
+    )
     arm = meta["study"].lower()
     torch = f.t.torch
     torch.cuda.reset_peak_memory_stats()

@@ -39,6 +39,32 @@ MODELS = {
             "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
         },
     ),
+    "context": (
+        "davia1337/Fonlume-3-Context-3B",
+        {
+            "adapters.safetensors": "930a1ffab117f2ed8d7e26109c1c6e2c440a5211dab87201363653996de39b0c",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
+    "fieldedit": (
+        "davia1337/Fonlume-3-Field-3B",
+        {
+            "adapters.safetensors": "6467d422d3a27e7e0fa8abe2a4c7c531387296edee0f5c065c537250bbae98d0",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
+    "robust": (
+        "davia1337/Fonlume-3-Robust-2B",
+        {
+            "adapter.safetensors": "f1b4780bc40c02cb7d07970b8df8eb5a044538014d4183b4d1d0dd762e451785",
+        },
+    ),
+    "fieldvoice": (
+        "davia1337/Fonlume-3-Field-2B",
+        {
+            "adapter.safetensors": "d0f7c01414295b5e67a9521dc25e5778865b70952bcc01dc6c1be359d67d58f8",
+        },
+    ),
     "voice": (
         "davia1337/Fonlume-3-ASR-2B",
         {
@@ -150,11 +176,13 @@ def main():
     get.add_argument("--revision")
     listen_cmd = sub.add_parser("asr")
     listen_cmd.add_argument("audio", type=Path)
-    listen_cmd.add_argument("--voice", choices=["s3", "s6"], default="s3")
+    listen_cmd.add_argument("--voice", choices=["s3", "s6", "s7", "s8"], default="s3")
     listen_cmd.add_argument("--language", choices=["auto", "pt", "en"], default="auto")
     text_cmd = sub.add_parser("edit")
     text_cmd.add_argument(
-        "--mode", choices=["compose", "refine", "scale", "n2"], default="n2"
+        "--mode",
+        choices=["compose", "refine", "scale", "context", "fieldedit", "n2"],
+        default="n2",
     )
     text_cmd.add_argument("--serial", action="store_true")
     text_cmd.add_argument(
@@ -170,8 +198,10 @@ def main():
     kind = args.kind if args.action == "fetch" else args.action
     if args.action == "edit" and args.mode != "n2":
         kind = args.mode
-    if args.action == "asr" and args.voice == "s6":
-        kind = "voice"
+    if args.action == "asr":
+        kind = {"s3": "asr", "s6": "voice", "s7": "robust", "s8": "fieldvoice"}[
+            args.voice
+        ]
     folder = args.adapter or ROOT / ".local/v2/released" / kind
     if args.action == "fetch":
         return fetch(kind, args.revision, folder)

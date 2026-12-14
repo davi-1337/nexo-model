@@ -15,6 +15,8 @@ dist = torch.distributed
 ROOT = Path("/workspace")
 CONFIG = "863fecfd8115e4c2cc283f3e8a94c3c295c731890723f42be08a4b0e920edb60"
 START = "9ad89364adf439e8c997fce4c0bf5957a0e76b191dd54bb2d7670f1bb8084578"
+FIELD_CONFIG = "d813d28801e485f531b4363ed7ac7e007d18c12087ce1ca405ad31c2a570e4e9"
+FIELD_START = "930a1ffab117f2ed8d7e26109c1c6e2c440a5211dab87201363653996de39b0c"
 SEED = 7444
 LR = 0.000035
 
@@ -97,9 +99,19 @@ def sync(weights, tokens):
 
 
 def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--field", action="store_true")
+    field = parser.parse_args().field
+    study = "C5" if field else "C4"
+    config = FIELD_CONFIG if field else CONFIG
+    checkpoint = FIELD_START if field else START
+    seed = 7455 if field else SEED
+    rate = 2.5e-5 if field else LR
     t.BASE = ROOT / "nanbeige"
-    t.verify(ROOT / "context/config.json", CONFIG)
-    t.verify(ROOT / "context/adapters.safetensors", START)
+    t.verify(ROOT / "context/config.json", config)
+    t.verify(ROOT / "context/adapters.safetensors", checkpoint)
     settings = json.loads((ROOT / "context/config.json").read_text())
     start = time.monotonic()
     world = int(os.environ["WORLD_SIZE"])
@@ -107,7 +119,7 @@ def main():
     assert world == 8 and rank == int(os.environ["RANK"])
     torch.cuda.set_device(rank)
     torch.set_num_threads(2)
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     dist.init_process_group("gloo")
     t.classes()
     tok = t.tokenizer()
@@ -116,12 +128,12 @@ def main():
     dev = groups(valid, world)
     assert sum(map(len, dev)) == len(valid)
     order = []
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
     for _ in range(2):
         epoch = groups(train, world)
         rng.shuffle(epoch)
         order += epoch
-    out = ROOT / "c4"
+    out = ROOT / study.lower()
     if rank == 0:
         out.mkdir(exist_ok=False)
         print(
@@ -154,20 +166,20 @@ def main():
         return args, kwargs
 
     m.model.layers[-4].register_forward_pre_hook(detach, with_kwargs=True)
-    opt = torch.optim.AdamW(params.values(), lr=LR, weight_decay=0.01, fused=True)
+    opt = torch.optim.AdamW(params.values(), lr=rate, weight_decay=0.01, fused=True)
     report = {
-        "study": "C4",
-        "seed": SEED,
+        "study": study,
+        "seed": seed,
         "base": t.REV,
-        "start": START,
+        "start": checkpoint,
         "script": t.sha(Path(__file__)),
         "trainer": t.sha(Path(t.__file__)),
-        "config": CONFIG,
+        "config": config,
         "args": settings,
         "gpus": world,
         "gpu": torch.cuda.get_device_name(),
         "torch": str(torch.__version__),
-        "lr": LR,
+        "lr": rate,
         "params": sum(p.numel() for p in params.values()),
         "steps": len(order),
         "max_length": max(len(r[0]) for r in train),
