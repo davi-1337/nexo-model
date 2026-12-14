@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "datasets": {
+    "pt": {
+      "repo": "facebook/multilingual_librispeech",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+      "license": "CC-BY-4.0"
+    },
+    "en": {
+      "repo": "openslr/librispeech_asr",
+      "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+      "license": "CC-BY-4.0"
+    }
+  },
+  "files": {
+    "pt-00.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00000-of-00006.parquet",
+      "size": 428625335,
+      "sha256": "5146d1bc7ac1cdf8e81c7bd4c85771685984f1f3ae255de863079f844c80bfdc"
+    },
+    "pt-01.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00001-of-00006.parquet",
+      "size": 418706869,
+      "sha256": "483c3d17b71c491a356a201190778eefb1748d8debc175c35735bc6cfadd1fde"
+    },
+    "pt-02.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00002-of-00006.parquet",
+      "size": 405690275,
+      "sha256": "8b8aeaadda7b8d9704299b8fb870fc54acce8e1ff18f8426d624f4364efa1af7"
+    },
+    "pt-03.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00003-of-00006.parquet",
+      "size": 408334789,
+      "sha256": "35a63cd2b0adf253e2ab48a05e3f286d06bb4d6f81ef2e5025f92c2ccb391cbc"
+    },
+    "pt-04.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00004-of-00006.parquet",
+      "size": 425690293,
+      "sha256": "39fccb9d2516577a44c3d6d6cec166fe1ce4c54b013494fb9e4994a3e24afda0"
+    },
+    "pt-05.parquet": {
+      "language": "pt",
+      "path": "portuguese/train-00005-of-00006.parquet",
+      "size": 420898982,
+      "sha256": "6cb480d5169e64a941097e9d2c223a725deae7d23dee25e139e9a5b00488ce0c"
+    },
+    "en-00.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0000.parquet",
+      "size": 469629285,
+      "sha256": "3098c6e44d1d49f8c62bd123775f1c492bda2cabd80f3ee70fe7800572371401"
+    },
+    "en-01.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0001.parquet",
+      "size": 481204796,
+      "sha256": "011cb76e296b2650bab3ea54044c57d10293dadb05e9e96605b37c88e4bc89bd"
+    },
+    "en-02.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0002.parquet",
+      "size": 462830007,
+      "sha256": "b836ad8f9b43b2d303d81bc91201d6b0b10806ee4407c4ab06af9ddfa963bb99"
+    },
+    "en-03.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0003.parquet",
+      "size": 464400585,
+      "sha256": "f13450f202d20681ee89aab48a6b59f2dc36d5f7e1e9c36c59ba3cfae15d0049"
+    },
+    "en-04.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0004.parquet",
+      "size": 486747029,
+      "sha256": "89d08c9934fd32dc97147f3177392c1e734bb5d13c60c967523d0ba05397c5f6"
+    },
+    "en-05.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0005.parquet",
+      "size": 453059318,
+      "sha256": "fbc85ec6ddd6a0caced0e9978586f6b174392e68d09adc64a10a89679ecb713a"
+    },
+    "en-06.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0006.parquet",
+      "size": 460852251,
+      "sha256": "61cffc43952f370a65d0855e3260de4d81815fd02eac8b33f3c118fad8eebda8"
+    },
+    "en-07.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0007.parquet",
+      "size": 451701540,
+      "sha256": "cfb26522a7e15cc425714df94e874d347f5dbb3f603e348611989522d9833ca7"
+    },
+    "en-08.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0008.parquet",
+      "size": 464545879,
+      "sha256": "e41ba4f3ca0b0de4b83e343f9d6cf90418f7bb9c80ebf1a8e663d8f46e5f1c1e"
+    },
+    "en-09.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0009.parquet",
+      "size": 445148714,
+      "sha256": "ed130ea9bdaaf8d188eab0521cdd4b8aa5d507b0c3f8e8df5d90db2d10b4f5f1"
+    },
+    "en-10.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0010.parquet",
+      "size": 454357890,
+      "sha256": "a6feec58aaa6a7e4247deb3bc3f10fedbc2e6aec2840dda663dd9ecc808575fc"
+    },
+    "en-11.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0011.parquet",
+      "size": 432464858,
+      "sha256": "3196ef576660eb62055df0b1737c1e4866f1789176acc7d85a928aeb16b07f03"
+    },
+    "en-12.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0012.parquet",
+      "size": 456996471,
+      "sha256": "33b99d9a1e9ddcf411cad97379fb74d5e53c0a8b5846d6c2fe06fb1d87166bcf"
+    },
+    "en-13.parquet": {
+      "language": "en",
+      "path": "clean/train.100/0013.parquet",
+      "size": 449987968,
+      "sha256": "5d25b68b6600db0dcf975c1cae12e3892a2ade5358731a275a2358637c2c0bd0"
+    },
+    "accents.csv": {
+      "url": "https://raw.githubusercontent.com/freds0/BRSpeech-Dataset/131ac8e0505a4d9487a77bb582ea2652976c81bd/resources/accent_por_locutor.csv",
+      "sha256": "e4858e45715bf6b286f7ac2b97fba4800c75290eff5bb233defddec8a3745058",
+      "size": 7573
+    }
+  },
+  "fleurs": {
+    "pt_br": {
+      "rows": 919,
+      "sha256": "4a7b8ae8ce07c355dcd2cf087a6486c7c3ab931d751b9a9218a9ee0cd798964b"
+    },
+    "en_us": {
+      "rows": 647,
+      "sha256": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca"
+    }
+  }
+}

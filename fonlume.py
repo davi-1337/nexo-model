@@ -25,6 +25,26 @@ MODELS = {
             "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
         },
     ),
+    "refine": (
+        "davia1337/Fonlume-3-Refine-3B",
+        {
+            "adapters.safetensors": "9ad89364adf439e8c997fce4c0bf5957a0e76b191dd54bb2d7670f1bb8084578",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
+    "scale": (
+        "davia1337/Fonlume-3-Scale-3B",
+        {
+            "adapters.safetensors": "41ede7e79e85d6734e07d7a3938c1b527ab3dd9e397b20d2ff6559a5566f4cee",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
+    "voice": (
+        "davia1337/Fonlume-3-ASR-2B",
+        {
+            "adapter.safetensors": "344f57f104cb7b64791c11437f79d266b580a1109ccb454b2cfeb2c2bb568e5b"
+        },
+    ),
     "asr": (
         "davia1337/Fonlume-2-ASR-2B",
         {
@@ -68,7 +88,7 @@ def fetch(kind, revision, folder):
     print("Verified", repo, revision)
 
 
-def listen(folder, path, language, base):
+def listen(folder, path, language, base, strength=0.25):
     import numpy as np
     import soundfile as sf
 
@@ -87,7 +107,7 @@ def listen(folder, path, language, base):
         raise ValueError("Invalid samples")
     verify()
     m = network(None if base else folder / "adapter.safetensors")
-    switch(m, 0.0 if base else 0.25)
+    switch(m, 0.0 if base else strength)
     print(transcribe(m, wave, language))
 
 
@@ -98,15 +118,16 @@ def edit(folder, serial, base, raw, mode="n2"):
 
     n.verify()
     n.PROFILES["tuned"] = (n.BASE, folder)
-    n.DIGEST = MODELS["edit" if mode == "n2" else "compose"][1]["adapters.safetensors"]
+    n.DIGEST = MODELS["edit" if mode == "n2" else mode][1]["adapters.safetensors"]
     m, t = n.open_model("base" if base else "tuned")
     decode = n.suggest if serial else preview
     for line in sys.stdin:
         source = line.rstrip("\n")
-        if mode == "compose":
+        if mode != "n2":
             from v2edit.compose import compose
 
             answer = compose(m, t, source, serial)
+            answer["model"] = MODELS[mode][0] if not base else "Nanbeige/Nanbeige4.3-3B"
             print(json.dumps(answer, ensure_ascii=False), flush=True)
             continue
         text = decode(m, t, source)
@@ -129,9 +150,12 @@ def main():
     get.add_argument("--revision")
     listen_cmd = sub.add_parser("asr")
     listen_cmd.add_argument("audio", type=Path)
+    listen_cmd.add_argument("--voice", choices=["s3", "s6"], default="s3")
     listen_cmd.add_argument("--language", choices=["auto", "pt", "en"], default="auto")
     text_cmd = sub.add_parser("edit")
-    text_cmd.add_argument("--mode", choices=["compose", "n2"], default="n2")
+    text_cmd.add_argument(
+        "--mode", choices=["compose", "refine", "scale", "n2"], default="n2"
+    )
     text_cmd.add_argument("--serial", action="store_true")
     text_cmd.add_argument(
         "--raw",
@@ -144,8 +168,10 @@ def main():
         cmd.add_argument("--adapter", type=Path)
     args = p.parse_args()
     kind = args.kind if args.action == "fetch" else args.action
-    if args.action == "edit" and args.mode == "compose":
-        kind = "compose"
+    if args.action == "edit" and args.mode != "n2":
+        kind = args.mode
+    if args.action == "asr" and args.voice == "s6":
+        kind = "voice"
     folder = args.adapter or ROOT / ".local/v2/released" / kind
     if args.action == "fetch":
         return fetch(kind, args.revision, folder)
@@ -154,8 +180,14 @@ def main():
     if Path.cwd().resolve() != ROOT:
         p.error("Run from the nexo-model root")
     os.environ["HF_HUB_OFFLINE"] = "1"
-    if kind == "asr":
-        return listen(folder, args.audio, args.language, args.base)
+    if args.action == "asr":
+        return listen(
+            folder,
+            args.audio,
+            args.language,
+            args.base,
+            0.25 if args.voice == "s3" else 1.0,
+        )
     edit(folder, args.serial, args.base, args.raw, args.mode)
 
 
