@@ -1,6 +1,25 @@
 # S7 bilingual speech inputs
 
-[prepare_s7.py](prepare_s7.py) builds an interleaved speech training set from natural volunteer readings. The output target is **16,384 Portuguese and 16,384 English recordings**. The program allows 12,288 per language if there are too few usable pairs. Either outcome must exceed 100 hours of decoded audio before training. Only the completed build's `summary.json` establishes its actual hours, reader counts and exclusions.
+[prepare_s7.py](prepare_s7.py) selected **32,768 volunteer readings spanning 128.1312 hours**. The completed S7 build reached the full target of 16,384 clips in each language. The fallback of 12,288 per language was unused. Either selection must exceed 100 hours of decoded speech.
+
+## Completed build
+
+| Language | Candidates | Selected | Samples at 16 kHz | Hours | Reader codes | Most clips from one reader |
+|---|---:|---:|---:|---:|---:|---:|
+| Portuguese | 37,533 | 16,384 | 4,032,087,970 | 70.0015 | 33 | 2,776 |
+| English | 28,539 | 16,384 | 3,348,268,975 | 58.1297 | 251 | 66 |
+
+The two languages have equal clip counts and different durations. One reader accounts for 16.94% of the Portuguese clips. This concentration limits coverage even after sampling readers in rounds. The totals measure the selected corpus. Model exposure depends on the training run.
+
+The [frozen selection script](https://github.com/davi-1337/nexo-model/blob/74aa5e819d51bc634e14ceef179fc89039903970/lab/linux/cohere/prepare_s7.py) and [source lock](https://github.com/davi-1337/nexo-model/blob/74aa5e819d51bc634e14ceef179fc89039903970/lab/linux/cohere/sources_s7.json) come from commit `74aa5e819d51bc634e14ceef179fc89039903970`. The subsequent cleanup changes formatting and two style details, the spelling of the futures import and iteration over dictionary items when counting unused clips. Both versions returned identical ordered IDs and exclusion counts when given the completed selection as input. The script's file digest changes with formatting. Use the frozen commit to match the original build report.
+
+| Artifact | SHA-256 |
+|---|---|
+| Frozen builder | `0d8f4e1690ecbc377b1a4d6839e0f503f4106b341531ceaae436a1c9fd6bbc18` |
+| Source lock | `00eaf0d522fff8951bfc69d95836dc04800680f3233a1b28b2bcd088b60fcfd2` |
+| Concatenated PCM, as recorded by the builder | `95f42c74ef95909710930f616017ee8ecd42aab992f9704c4ccbe44c5db9e2b8` |
+| Original transcript-free index | `474a2231a7ec062d5c02d35e651c9590a7bf82c7d44a2c8625818e38f5d69402` |
+| Public index without `accent` | `0460bc130f28698884d823282fa0735f827df1486c7d7fa645139a442ef99521` |
 
 ## Sources and permissions
 
@@ -29,5 +48,6 @@ Sample by seeded round robin across readers, using the Portuguese readers labele
 * `audio.pcm` is private, headerless, little-endian signed PCM16, mono at 16,000 Hz. Read `2 * samples` bytes at byte position `2 * offset`. The `sha256` and `pcm_sha256` fields both hash those exact bytes.
 * `train.jsonl` is the private training manifest. It includes normalized text. The `source` key names a file in the lock. The `row` field is the zero-based source Parquet row.
 * `index.jsonl` preserves the same clip identities, ordering, offsets and checksums without transcripts. `summary.json` contains aggregate counts and integrity digests. Keep the downloaded files, training manifest, evaluation tables and PCM out of the release.
+* The public [Fonlume 3 Readings 128h](https://huggingface.co/datasets/davia1337/Fonlume-3-Readings-128h) file `data/train.jsonl` comes from `index.jsonl` with only the individual `accent` prediction removed. Serialize each row with `json.dumps(row, sort_keys=True)` followed by a newline. The remaining reader codes can link back to the source collections.
 
-A local integration check used 100 rows from each corpus and verified the 200 segment offsets, PCM checksums and text-free index. This check alone does not establish the full build's duration.
+A local integration check used 100 rows from each corpus and verified the 200 segment offsets, PCM checksums and text-free index. A separate check compared all 32,768 rows of the completed training manifest and index, verified unique clip IDs, normalized text keys, PCM digests and source positions, and recomputed the durations from contiguous sample offsets. The full PCM digest comes from the original build report.

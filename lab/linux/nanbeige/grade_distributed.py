@@ -1,9 +1,11 @@
 """Shard the fixed grade_cuda.py batches across single-node torchrun workers.
 
 Place train.py and this script in /workspace. Prepare the official BF16 base
-with 'python train.py fetch --base /workspace/nanbeige'. Both candidates need
+with 'python train.py fetch --base /workspace/nanbeige'. All candidates need
 compose/config.json and grading/heldout-374.jsonl. C1 uses compose/start.safetensors.
 C3best needs c3/report.json and c3/64/adapters.safetensors. No training rows needed.
+C4 uses the best step in c4/report.json and c4/<step>/adapters.safetensors.
+Supply an independent --expected-sha256 for C4 during both checks and inference.
 
 Run 'python grade_distributed.py --candidate c1 --check' first. Then use
 CUDA_VISIBLE_DEVICES=0,1,2,3 torchrun --standalone --nproc_per_node=4 grade_distributed.py --candidate c1
@@ -20,7 +22,9 @@ import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
+import re
 import tempfile
 import time
 from pathlib import Path
@@ -48,8 +52,19 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def adapter(root, name):
-    digest = ADAPTERS[name]
+def adapter_digest(name, expected_sha256=None):
+    if name == "c4":
+        require(
+            re.fullmatch(r"[0-9a-fA-F]{64}", expected_sha256 or ""),
+            "C4 requires --expected-sha256 with 64 hexadecimal digits",
+        )
+        return expected_sha256.lower()
+    require(expected_sha256 is None, "--expected-sha256 is only valid for C4")
+    return ADAPTERS[name]
+
+
+def adapter(root, name, expected_sha256=None):
+    digest = adapter_digest(name, expected_sha256)
     if name == "c1":
         path = root / "compose/start.safetensors"
     else:
@@ -60,10 +75,23 @@ def adapter(root, name):
             "Incomplete or unrelated run",
         )
         selected = report["validation"][-1] if name == "c3" else report["best"]
-        require(
-            (selected["step"], selected["sha256"]) == (STEPS[name], digest),
-            "Checkpoint mismatch",
-        )
+        if name == "c4":
+            require(
+                report["complete"] is True
+                and isinstance(selected, dict)
+                and type(selected.get("step")) is int
+                and selected["step"] >= 0
+                and type(selected.get("loss")) in (int, float)
+                and math.isfinite(selected["loss"])
+                and selected["loss"] >= 0
+                and selected.get("sha256") == digest,
+                "Invalid C4 best checkpoint or SHA-256 mismatch",
+            )
+        else:
+            require(
+                (selected["step"], selected["sha256"]) == (STEPS[name], digest),
+                "Checkpoint mismatch",
+            )
         path = base / str(selected["step"]) / "adapters.safetensors"
     t.verify(path, digest)
     return load_file(str(path))
@@ -109,14 +137,14 @@ def preflight(state):
     attach(model, state, check_only=True)
 
 
-def prepare(root, name, check=False):
+def prepare(root, name, check=False, expected_sha256=None):
     t.verify(Path(t.__file__), TRAINER)
     inputs = root / "grading/heldout-374.jsonl"
     config = root / "compose/config.json"
     t.verify(inputs, EVAL)
     t.verify(config, CONFIG)
     t.BASE = root / "nanbeige"
-    state = adapter(root, name)
+    state = adapter(root, name, expected_sha256)
     if check:
         for filename, expected in t.SHARDS.items():
             t.verify(t.BASE / filename, expected)
@@ -244,8 +272,8 @@ def atomic(path, rows):
     Path(out.name).replace(path)
 
 
-def execute(work, name, batches, rank, world, generate):
-    digest = ADAPTERS[name]
+def execute(work, name, batches, rank, world, generate, expected_sha256=None):
+    digest = adapter_digest(name, expected_sha256)
     fingerprint = hashlib.sha256(
         (t.sha(Path(__file__)) + digest + EVAL + CONFIG + TRAINER).encode()
     ).hexdigest()[:20]
@@ -313,7 +341,10 @@ def execute(work, name, batches, rank, world, generate):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--directory", type=Path, default=Path("/workspace"))
-    cli.add_argument("--candidate", choices=ADAPTERS, required=True)
+    cli.add_argument("--candidate", choices=[*ADAPTERS, "c4"], required=True)
+    cli.add_argument(
+        "--expected-sha256", help="Independent adapter SHA-256, required for C4 only"
+    )
     cli.add_argument(
         "--check",
         action="store_true",
@@ -321,6 +352,10 @@ def main():
     )
     cli.add_argument("--local-rank", "--local_rank", type=int)
     args = cli.parse_args()
+    try:
+        digest = adapter_digest(args.candidate, args.expected_sha256)
+    except ValueError as exc:
+        cli.error(str(exc))
     rank = int(os.getenv("LOCAL_RANK", "0"))
     world = int(os.getenv("LOCAL_WORLD_SIZE", "1"))
     require(
@@ -331,12 +366,14 @@ def main():
     )
     require(args.local_rank in (None, rank), "Conflicting local rank")
     torch.set_num_threads(1)
-    state, tok, batches = prepare(args.directory, args.candidate, args.check)
+    state, tok, batches = prepare(
+        args.directory, args.candidate, args.check, args.expected_sha256
+    )
     if args.check:
         print(
             "CPU verified",
             args.candidate,
-            ADAPTERS[args.candidate],
+            digest,
             "rows/width/cap",
             [(len(b), *shape(b)) for b in batches],
             "four-worker plan",
@@ -356,9 +393,17 @@ def main():
         if model is None:
             model = t.load_base()
             attach(model, state)
-        return infer(model, tok, batch, ADAPTERS[args.candidate])
+        return infer(model, tok, batch, digest)
 
-    execute(args.directory / "grading", args.candidate, batches, rank, world, generate)
+    execute(
+        args.directory / "grading",
+        args.candidate,
+        batches,
+        rank,
+        world,
+        generate,
+        args.expected_sha256,
+    )
 
 
 if __name__ == "__main__":
