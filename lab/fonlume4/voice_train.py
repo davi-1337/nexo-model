@@ -14,6 +14,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+import acoustic
+
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "linux/cohere"))
 import fleurs_s7 as sound
@@ -137,10 +139,19 @@ def update(runner, params, opt, views, group, world, nccl, clean_only):
     model, switches, _fe, _tok = runner
     clean, mixed, y = views
     opt.zero_grad(set_to_none=True)
+    bridge = switches[-1] if isinstance(switches[-1], acoustic.Bridge) else None
+    if bridge is not None:
+        bridge.start()
     teacher = s.anchor(model, switches, clean)
     logp = model(**(clean if clean_only else mixed)).logits.float().log_softmax(-1)
     written = torch.tensor([r["source"] == "fleurs" for r in group], device=y.device)
     loss, stats = targets(logp, teacher, y, written, model.config.eos_token_id)
+    if bridge is not None:
+        extra = bridge.discrepancy(
+            clean["attention_mask"], model.config.encoder_config.subsampling_factor
+        )
+        loss = loss + acoustic.MATCH * extra
+        stats[0] = loss.detach()
     loss.backward()
     if world > 1:
         if nccl is None:
@@ -256,10 +267,13 @@ def run(args):
         tuple(p.shape) != (1024, 1024) for p in params.values()
     ):
         raise ValueError("Unexpected projection layout")
+    groups = [{"params": list(params.values()), "lr": args.lr}]
+    if args.bridge:
+        added = acoustic.augment(model, switches)
+        params.update(added)
+        groups.append({"params": list(added.values()), "lr": acoustic.RATE})
     runner = model, switches, fe, tok
-    opt = torch.optim.AdamW(
-        list(params.values()), lr=args.lr, weight_decay=0.01, fused=True
-    )
+    opt = torch.optim.AdamW(groups, lr=args.lr, weight_decay=0.01, fused=True)
     torch.manual_seed(SEED + rank + 1)
     blocks = a.layout(train, args.batch, world)
     order = []
@@ -269,6 +283,15 @@ def run(args):
         order.extend(shuffled)
     goals = {max(1, len(blocks) // 2), *range(len(blocks), len(order) + 1, len(blocks))}
     ident = {
+        "bridge": {
+            "width": acoustic.WIDTH,
+            "rate": acoustic.RATE,
+            "bound": acoustic.BOUND,
+            "weight": acoustic.MATCH,
+            "code": t.sha(Path(acoustic.__file__)),
+        }
+        if args.bridge
+        else None,
         "trainable": sum(p.numel() for p in params.values()),
         "base": a.s6.BASE,
         "base_name": "CohereLabs/cohere-transcribe-2.0",
@@ -322,6 +345,8 @@ def run(args):
             + 0.45 * math.cos(math.pi * max(0, step - warm) / max(1, len(order) - warm))
         )
         opt.param_groups[0]["lr"] = args.lr * factor
+        if args.bridge:
+            opt.param_groups[1]["lr"] = acoustic.RATE * factor
         group = [r for pair in block[rank::world] for r in pair]
         waves = a.samples(group, pcm)
         seen += sum(map(len, waves))
@@ -413,4 +438,5 @@ if __name__ == "__main__":
     cli.add_argument("--batch", type=int, default=4)
     cli.add_argument("--clean-only", action="store_true")
     cli.add_argument("--host-sync", action="store_true")
+    cli.add_argument("--bridge", action="store_true")
     run(cli.parse_args())

@@ -9,6 +9,7 @@ from pathlib import Path
 import torch
 from transformers import CohereAsrV2Config
 
+import acoustic
 import voice_train as fit
 
 HERE = Path(__file__).resolve().parents[2]
@@ -17,6 +18,32 @@ BASE = Path(os.getenv("COHERE_BASE", HERE / ".local/v2/large/base"))
 
 
 class SpeechTest(unittest.TestCase):
+    def test_bounded_update(self):
+        torch.manual_seed(23)
+        base = torch.nn.Linear(6, 5, bias=False).requires_grad_(False)
+        module = acoustic.Bridge(base, width=4)
+        x = torch.randn(2, 12, 6)
+        torch.testing.assert_close(module(x), base(x))
+        with torch.no_grad():
+            module.up.normal_()
+        module.start()
+        module.enabled = False
+        clean = module(x)
+        module.enabled = True
+        changed = module(x)
+        self.assertTrue(
+            (
+                (changed - clean).abs()
+                <= acoustic.BOUND * clean.square().mean(-1, keepdim=True).sqrt() + 1e-6
+            ).all()
+        )
+        mask = torch.ones((2, 96), dtype=torch.bool)
+        mask[0, 24:] = False
+        penalty = module.discrepancy(mask, 8)
+        penalty.backward()
+        self.assertTrue(penalty > 0 and module.gate.grad.norm() > 0)
+        self.assertEqual(module.trace, [])
+
     def test_disagreement(self):
         teacher = torch.tensor([[[0.3, 0.7], [0.2, 0.8], [0.1, 0.9], [0.4, 0.6]]])
         y = torch.tensor([[1, 0, 1, 0]])
@@ -76,6 +103,7 @@ class SpeechTest(unittest.TestCase):
         model = fit.t.CohereAsrV2ForConditionalGeneration(cfg).bfloat16().eval()
         frozen = [(p, p._version) for p in model.parameters()]
         switches, params = fit.attach(model)
+        params.update(acoustic.augment(model, switches))
         runner = (model, switches, fe, tok)
         batch = [
             min((r for r in rows if r["source"] == source), key=lambda r: r["samples"])

@@ -6,6 +6,7 @@ import os
 import time
 from pathlib import Path
 
+import acoustic
 from voice_train import a, attach, f, load_model, sound, t, torch
 
 S8 = "d0f7c01414295b5e67a9521dc25e5778865b70952bcc01dc6c1be359d67d58f8"
@@ -24,6 +25,8 @@ def configure(model, folder):
             entry["sha256"],
         )
         switches, params = attach(model)
+        if report["identity"].get("bridge"):
+            params.update(acoustic.augment(model, switches))
     else:
         path, digest = folder / "adapter.safetensors", S8
         switches, params = a.s.attach(model)
