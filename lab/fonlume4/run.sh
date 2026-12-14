@@ -22,7 +22,7 @@ case "$job" in
     unpack)
         "$speech" "$stage/voice_data/pack.py" unpack --out audio
         ;;
-    dense|lora)
+    dense|lora|late|tied|split|drop)
         parallel "$text" "$stage/editor_train.py" --method "$job" --out "$job" --data editor "$@"
         ;;
     voice|clean)
@@ -42,7 +42,7 @@ case "$job" in
         parallel "$speech" "$stage/voice_evaluate.py" --data audio --out results --weights "$@"
         ;;
     *)
-        echo 'Expected unpack, dense, lora, voice, clean, test-editor or test-voice' >&2
+        echo 'Expected unpack, dense, lora, late, tied, split, drop, voice, clean, test-editor or test-voice' >&2
         exit 2
         ;;
 esac

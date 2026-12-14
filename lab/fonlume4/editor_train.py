@@ -17,6 +17,7 @@ from torch import nn
 from torch.nn import functional as F
 
 import editor_core as spec
+import recurrence
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "linux/nanbeige"))
@@ -232,8 +233,8 @@ def sync(params, count, world, group):
     ).item()
 
 
-def export(dest, params, head, dense):
-    t.MLX = spec.DENSE_CONFIG if dense else spec.CONFIG
+def export(dest, params, head, dense, config=None):
+    t.MLX = config or (spec.DENSE_CONFIG if dense else spec.CONFIG)
     if dense:
         params = {k: p.detach().to(torch.bfloat16) for k, p in params.items()}
     digest = t.export(dest, params)
@@ -270,7 +271,13 @@ def train(args):
     nccl_group = (
         dist.new_group(backend="nccl") if world > 1 and not args.host_sync else None
     )
-    dense = args.method == "dense"
+    dense = args.method != "lora"
+    recurrent = args.method in recurrence.MODES
+    config = (
+        recurrence.config(args.method)
+        if recurrent
+        else (spec.DENSE_CONFIG if dense else spec.CONFIG)
+    )
     rate = args.lr or (DENSE_RATE if dense else RATE)
     t.BASE = args.base
     meta = json.loads((args.data / "manifest.json").read_text())
@@ -285,8 +292,14 @@ def train(args):
         epoch_ends.append(len(order))
     start = time.monotonic()
     model = t.load_base()
-    model.model.layers[-spec.LAYERS].register_forward_pre_hook(detach, with_kwargs=True)
-    params = attach(model, dense=dense)
+    if recurrent:
+        params = recurrence.attach(model, args.method)
+        torch.manual_seed(args.seed + 1 + rank)
+    else:
+        model.model.layers[-spec.LAYERS].register_forward_pre_hook(
+            detach, with_kwargs=True
+        )
+        params = attach(model, dense=dense)
     frozen = [(p, p._version) for p in model.parameters() if not p.requires_grad]
     head = nn.Linear(model.config.hidden_size, 3, device="cuda", dtype=torch.float32)
     nn.init.zeros_(head.weight)
@@ -303,7 +316,8 @@ def train(args):
     out = args.out
     ident = {
         "trainable": sum(p.numel() for p in trainable.values()),
-        "adapter": spec.DENSE_CONFIG if dense else spec.CONFIG,
+        "adapter": config,
+        "recurrence": t.sha(Path(recurrence.__file__)) if recurrent else None,
         "method": args.method,
         "router": sum(p.numel() for p in head.parameters()),
         "seed": args.seed,
@@ -420,7 +434,7 @@ def train(args):
         if len(set(digests)) != 1:
             raise ValueError("Replica mismatch")
         if rank == 0:
-            files = export(out / str(step), params, head, dense)
+            files = export(out / str(step), params, head, dense, config)
             report["history"].append(
                 {"step": step, "files": files, "replica": digests[0], **dev_score}
             )
@@ -456,7 +470,9 @@ if __name__ == "__main__":
     cli.add_argument("--base", type=Path, default=Path("/workspace/nanbeige"))
     cli.add_argument("--prepare", action="store_true")
     cli.add_argument("--resume", action="store_true")
-    cli.add_argument("--method", choices=["dense", "lora"], default="dense")
+    cli.add_argument(
+        "--method", choices=["dense", "lora", *recurrence.MODES], default="dense"
+    )
     cli.add_argument("--host-sync", action="store_true")
     cli.add_argument("--lr", type=float)
     cli.add_argument("--gain", type=float, default=GAIN)

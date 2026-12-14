@@ -11,6 +11,7 @@ from safetensors.torch import load_file
 from torch.nn import functional as F
 
 import editor_core as core
+import recurrence
 from editor_train import attach, t
 
 SIZES = {"dc": 374, "kanso": 1500, "transfer": 144}
@@ -54,9 +55,12 @@ def configure(model, folder, previous):
         router = None
     else:
         config = json.loads((folder / "adapter_config.json").read_text())
-        if config not in [core.CONFIG, core.DENSE_CONFIG]:
+        if config in (core.CONFIG, core.DENSE_CONFIG):
+            params = attach(model, dense=config == core.DENSE_CONFIG)
+        elif config in [recurrence.config(mode) for mode in recurrence.MODES]:
+            params = recurrence.attach(model, config["policy"], checkpointing=False)
+        else:
             raise ValueError("Bad adaptation settings")
-        params = attach(model, dense=config == core.DENSE_CONFIG)
         router = torch.nn.Linear(model.config.hidden_size, 3, device=model.device)
         router.load_state_dict(load_file(str(folder / "router.safetensors")))
         router.eval()
@@ -68,7 +72,7 @@ def configure(model, folder, previous):
                 raise ValueError(name)
             p.copy_(state[name])
             p.requires_grad_(False)
-            if name.endswith(".delta"):
+            if name.endswith((".delta", ".early")):
                 p.data = p.to(torch.bfloat16)
     model.eval()
     return router
