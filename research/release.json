@@ -2,5 +2,7 @@
   "dataset": "fe7f43699d86acf4798b35aba59ae646fc4feb6a",
   "edit": "4cea3543eb697bf902cd27224e3ecb73c896f46a",
   "asr": "4962b2609bbd1260c68537eefdd8e967230f5654",
-  "collection": "davia1337/fonlume-2-6b1f2370f5980c9eeda17cfa"
+  "collection": "davia1337/fonlume-2-6b1f2370f5980c9eeda17cfa",
+  "compose": "f269876860aff7e5e9a1882f7b06b2f5be611fb7",
+  "collection_v3": "davia1337/fonlume-3-6b1f40ce71bfb89b06122bc1"
 }

@@ -17,7 +17,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--directory", type=Path, default=Path("/workspace"))
     ap.add_argument("--batch", type=int, default=32)
-    ap.add_argument("--candidate", choices=["c1", "c2"], default="c2")
+    ap.add_argument("--candidate", choices=["c1", "c2", "c3", "c3best"], default="c2")
     args = ap.parse_args()
     wall = time.monotonic()
     root = args.directory
@@ -25,7 +25,15 @@ def main():
     inputs = work / "heldout-374.jsonl"
     t.verify(inputs, EVAL)
     t.BASE = root / "nanbeige"
-    if args.candidate == "c2":
+    if args.candidate.startswith("c3"):
+        report = json.loads((root / "c3/report.json").read_text())
+        assert report["complete"]
+        selected = (
+            report["best"] if args.candidate == "c3best" else report["validation"][-1]
+        )
+        source = root / "c3" / str(selected["step"]) / "adapters.safetensors"
+        digest = selected["sha256"]
+    elif args.candidate == "c2":
         report = json.loads((root / "c2/report.json").read_text())
         assert report["complete"] and report["best"]["loss"] < report["initial"]
         best = report["best"]

@@ -1,0 +1,70 @@
+# Original CC0 scenarios. Key | PT action | EN action | PT plural objects | EN plural objects | PT condition | EN condition
+ceramics|esmaltar|glaze|as tigelas,os vasos,as canecas,os pratos|bowls,vases,mugs,plates|se o forno estiver livre|if the kiln is free
+garden|transplantar|transplant|as roseiras,as mudas,os arbustos,as samambaias|rose bushes,seedlings,shrubs,ferns|se a terra estiver úmida|if the soil is damp
+gallery|pendurar|hang|as gravuras,as telas,os retratos,as aquarelas|prints,canvases,portraits,watercolors|depois que a tinta secar|once the paint dries
+bakery|assar|bake|os pães,os bolos,as tortas,os biscoitos|loaves,cakes,pies,cookies|se houver farinha|if we have flour
+band|afinar|tune|os violões,os baixos,as guitarras,os violinos|guitars,basses,electric guitars,violins|antes que o ensaio comece|before rehearsal starts
+ferry|inspecionar|inspect|os coletes,os remos,as boias,os motores|life jackets,oars,life rings,engines|antes que a balsa saia|before the ferry leaves
+trail|sinalizar|mark|as curvas,os desvios,as trilhas,as subidas|bends,detours,trails,climbs|se a neblina passar|if the fog clears
+hotel|reservar|reserve|as suítes,os quartos,os chalés,os apartamentos|suites,rooms,cabins,apartments|se os hóspedes confirmarem|if the guests confirm
+costume|ajustar|alter|as saias,os vestidos,os figurinos,as calças|skirts,dresses,costumes,pairs of pants|depois que chegarem as medidas|once the measurements arrive
+aquarium|limpar|clean|os filtros,os tanques,os aquários,as bombas|filters,tanks,aquariums,pumps|quando a loja fechar|when the store closes
+library|catalogar|catalog|os atlas,as revistas,os almanaques,as coleções|atlases,magazines,almanacs,collections|se o sistema voltar|if the system comes back online
+market|pesar|weigh|as melancias,as abóboras,os melões,as caixas de maçãs|watermelons,pumpkins,melons,crates of apples|assim que a balança chegar|as soon as the scales arrive
+honey|rotular|label|os potes,as garrafas,as amostras,os frascos|jars,bottles,samples,vials|se o lote for aprovado|if the batch passes inspection
+theater|ensaiar|rehearse|as cenas,os diálogos,os monólogos,as entradas|scenes,dialogues,monologues,entrances|quando o palco estiver livre|when the stage is free
+travel|remarcar|reschedule|os voos,as viagens,as excursões,os passeios|flights,trips,tours,outings|se houver vagas|if there are openings
+bikes|trocar|replace|os pneus,os pedais,as correntes,os selins|tires,pedals,chains,saddles|se a oficina autorizar|if the shop approves
+cinema|legendar|subtitle|os filmes,os curtas,as entrevistas,os episódios|films,shorts,interviews,episodes|se o áudio estiver claro|if the audio is clear
+school|corrigir|grade|as provas,as redações,os exercícios,os trabalhos|exams,essays,exercises,assignments|antes que as aulas terminem|before classes end
+pottery|embalar|wrap|as esculturas,as peças,as travessas,as jarras|sculptures,pieces,platters,pitchers|se houver papel suficiente|if we have enough paper
+music|gravar|record|as faixas,as vinhetas,os refrões,os solos|tracks,jingles,choruses,solos|se o estúdio abrir|if the studio opens
+camp|montar|set up|as barracas,as mesas,as redes,os toldos|tents,tables,hammocks,awnings|se o vento diminuir|if the wind dies down
+photos|revelar|develop|as fotos,os filmes,os negativos,os rolos|photos,films,negatives,rolls|quando o laboratório abrir|when the lab opens
+diner|lavar|wash|os talheres,as bandejas,as panelas,os copos|utensils,trays,pans,glasses|assim que a água voltar|as soon as the water comes back
+sewing|bordar|embroider|as toalhas,as capas,os guardanapos,as fronhas|towels,covers,napkins,pillowcases|se sobrar linha|if we have thread left
+warehouse|descarregar|unload|os caixotes,as caixas,os sacos,os paletes|crates,boxes,bags,pallets|quando o caminhão chegar|when the truck arrives
+carpentry|lixar|sand|as tábuas,os bancos,as portas,as prateleiras|boards,benches,doors,shelves|se a madeira estiver seca|if the wood is dry
+translation|traduzir|translate|os capítulos,as cartas,os contos,os poemas|chapters,letters,stories,poems|depois que o autor aprovar|once the author approves
+weather|calibrar|calibrate|os termômetros,os sensores,os medidores,as sondas|thermometers,sensors,meters,probes|se a estação estiver ativa|if the station is active
+dance|filmar|film|as coreografias,os passos,as apresentações,os duetos|routines,steps,performances,duets|se o grupo concordar|if the group agrees
+train|validar|validate|os bilhetes,os passes,as passagens,os cartões|tickets,passes,rail tickets,cards|antes que o trem saia|before the train leaves
+soccer|encher|inflate|as bolas,os balões,os colchonetes,os infláveis|balls,balloons,air mattresses,inflatables|se a bomba funcionar|if the pump works
+workshop|distribuir|hand out|os cadernos,os folhetos,as apostilas,os crachás|notebooks,leaflets,workbooks,badges|quando a turma chegar|when the class arrives
+orchard|podar|prune|as laranjeiras,as macieiras,os pessegueiros,as mangueiras|orange trees,apple trees,peach trees,mango trees|se parar de chover|if it stops raining
+moving|desmontar|take apart|as estantes,os armários,as camas,as escrivaninhas|bookcases,cabinets,beds,desks|se o elevador estiver ocupado|if the elevator is busy
+radio|editar|edit|os programas,as chamadas,os anúncios,as reportagens|shows,promos,ads,reports|se o produtor pedir|if the producer asks
+ceremony|imprimir|print|os convites,os cartões,as listas,os programas|invitations,cards,lists,programs|depois que a data for confirmada|once the date is confirmed
+maps|redesenhar|redraw|as rotas,os mapas,os trajetos,as plantas|routes,maps,itineraries,floor plans|caso o acesso mude|if access changes
+website|atualizar|update|as páginas,os menus,os links,os formulários|pages,menus,links,forms|se a revisão terminar|if the review ends
+database|migrar|migrate|as tabelas,os índices,os registros,as bases|tables,indexes,records,databases|só se a cópia estiver pronta|only if the backup is ready
+software|testar|test|os módulos,as versões,as integrações,os aplicativos|modules,versions,integrations,apps|quando o servidor voltar|when the server comes back online
+design|exportar|export|os ícones,as imagens,os logotipos,os gráficos|icons,images,logos,charts|se o cliente aceitar|if the client agrees
+audio|sincronizar|sync|as trilhas,os canais,as gravações,os áudios|soundtracks,channels,recordings,audio clips|depois que o corte ficar pronto|once the cut is ready
+mail|encaminhar|forward|os anexos,os arquivos,as mensagens,os resumos|attachments,files,messages,summaries|se o remetente autorizar|if the sender agrees
+calendar|adiar|postpone|os encontros,as reuniões,as visitas,as sessões|meetups,meetings,visits,sessions|se o horário mudar|if the schedule changes
+accreditation|confirmar|confirm|as inscrições,as reservas,as presenças,as matrículas|registrations,bookings,attendance requests,enrollments|se o prazo for estendido|if the deadline moves
+museum|restaurar|restore|os quadros,as molduras,as estátuas,os painéis|paintings,frames,statues,panels|se a verba sair|if funding comes through
+labelling|numerar|number|as páginas,as fichas,as pastas,as gavetas|pages,forms,folders,drawers|se a ordem estiver certa|if the order is correct
+pool|separar|set aside|as toucas,as pranchas,as toalhas,as raias|swim caps,kickboards,towels,lanes|se a piscina abrir|if the pool opens
+produce|colher|pick|as peras,as mangas,as maçãs,os tomates|pears,mangoes,apples,tomatoes|se a colheita começar|if the harvest starts
+salon|higienizar|sanitize|as escovas,os pentes,as cadeiras,os acessórios|brushes,combs,chairs,accessories|antes que o salão abra|before the salon opens
+kitchen|cortar|slice|os pepinos,as batatas,os limões,as cebolas|cucumbers,potatoes,lemons,onions|quando a sopa ferver|when the soup boils
+packing|dobrar|fold|as camisetas,as mantas,os lençóis,os mapas|shirts,blankets,sheets,maps|se houver espaço|if there is room
+flowers|entregar|deliver|os buquês,as flores,as cestas,os arranjos|bouquets,flowers,baskets,arrangements|se alguém estiver em casa|if someone is home
+books|encadernar|bind|os livros,os volumes,as teses,os manuais|books,volumes,theses,manuals|quando a cola chegar|when the glue arrives
+coffee|torrar|roast|os lotes,as amostras,os grãos,as sacas|batches,samples,beans,bags of coffee|se o equipamento aquecer|if the equipment warms up
+building|pintar|paint|as paredes,as janelas,os portões,as grades|walls,windows,gates,railings|se o tempo abrir|if the skies clear
+scouts|recolher|collect|as lanternas,as mochilas,as bússolas,as cordas|flashlights,backpacks,compasses,ropes|depois que o passeio acabar|once the outing ends
+journal|revisar|review|os artigos,as colunas,as manchetes,as legendas|articles,columns,headlines,captions|se a equipe tiver tempo|if the team has time
+transport|alugar|rent|as vans,os carros,os ônibus,as bicicletas|vans,cars,buses,bicycles|se o roteiro for aprovado|if the itinerary is approved
+shipping|rastrear|track|as encomendas,os pedidos,os pacotes,as remessas|parcels,orders,packages,shipments|se o código funcionar|if the code works
+support|reabrir|reopen|os chamados,os pedidos,os casos,as solicitações|tickets,requests,cases,inquiries|se o problema voltar|if the issue returns
+archive|digitalizar|scan|as certidões,os documentos,as atas,os recibos|certificates,documents,meeting records,receipts|se o leitor funcionar|if the scanner works
+furniture|consertar|repair|as cadeiras,as mesas,as poltronas,os sofás|chairs,tables,armchairs,sofas|se o tecido chegar|if the fabric arrives
+astronomy|observar|observe|as estrelas,os planetas,as constelações,os cometas|stars,planets,constellations,comets|se o céu estiver limpo|if the sky is clear
+# Development actions and speakers stay apart.
+dev-strings|substituir|swap|as cordas,as palhetas,os cabos,as correias|strings,picks,cables,straps|antes que a banda chegue|before the band arrives
+dev-cafe|preparar|prepare|as bebidas,os sucos,os cafés,os chás|drinks,juices,coffees,teas|se a máquina ligar|if the machine starts
+dev-puzzles|resolver|solve|os enigmas,os desafios,as charadas,os problemas|puzzles,challenges,riddles,problems|se houver uma pista|if there is a clue
+dev-shelf|organizar|organize|os discos,as fitas,os álbuns,as partituras|records,tapes,albums,scores|se o armário estiver aberto|if the cabinet is open
