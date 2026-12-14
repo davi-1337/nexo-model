@@ -1,0 +1,12 @@
+# bowls|message|correction
+pt|A entrega das tigelas vai pro quiosque lilás, digo, pro quiosque laranja, mas só depois que a Dina conferir o lote.|A entrega das tigelas vai pro quiosque laranja, mas só depois que a Dina conferir o lote.|tigelas/vasilhas;quiosque/barraca+laranja;dina+depois/apos/assim que/quando+conferir/verificar/checar|lilás|digo
+en|Drop the bowls at the purple kiosk, sorry, the orange one, but wait until Dina checks the batch.|Drop the bowls at the orange kiosk once Dina checks the batch.|bowls;kiosk/stand+orange;dina+until/once/after/when+checks/inspects/verifies|purple|sorry
+mixed|Leva as tigelas pro quiosque roxo, pera, pro laranja, mas wait for Dina to check the batch.|Leva as tigelas pro quiosque laranja, mas wait for Dina to check the batch.|tigelas/vasilhas;quiosque/barraca+laranja;dina+wait/once/after+check/checks/verify|roxo|pera
+# skies|prompt|clean
+pt|Escreva um haicai sobre a primeira geada. Não use a palavra inverno.|=|haicai/haiku;primeira/primeiro+geada;nao/sem/evite+inverno||
+en|Write a haiku about the first frost. Avoid the word winter.|=|haiku;first+frost;avoid/without/not/don t+ winter||
+mixed|Faz um haicai sobre a primeira geada. Avoid the word winter.|=|haicai/haiku;primeira/primeiro+geada;avoid/without/not/don t+winter||
+# keys|message|ambiguous
+pt|A chave do ateliê tá comigo e a do almoxarifado tá com o Joel. Deixa a chave no portão.|=|atelie+comigo;almoxarifado+joel;chave+portao||
+en|I have the studio key and Joel has the storeroom key. Leave the key at the gate.|=|i have/mine+studio;storeroom+joel;key+gate||
+mixed|A chave do estúdio tá comigo e a do depósito tá com o Joel. Leave the key at the gate.|=|estudio+comigo;deposito+joel;key+gate||

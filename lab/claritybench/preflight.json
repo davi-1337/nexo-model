@@ -1,0 +1,50 @@
+{
+  "benchmark": {
+    "PROTOCOL.md": "b6f2c2d4be01797923a984d068eb8d22be1559d2ea9519791b6adda4cf9f7505",
+    "dev.cards": "6e922b52c14d9cb237fe671cdae3e4d3b6ba4b155517b63b9b4d26d6b53adb08",
+    "test.cards": "96b82c0cbb351d8b75ca589fb724c950201e56963ccd3215b8c479758ca8a5d8",
+    "rules.py": "7fbf9208f93ab620ace1a3160d0a0be4a133d2ef5c448e7a446791c75dc72b21",
+    "benchmark.py": "b364ced1614c2735506f79e25f4f6db9fb3cafeaaba449505b0cecc3577041d3",
+    "audit.py": "0fbf6af9e208a68461325ef247898463684e80d69535507b0e78aa31775804a7"
+  },
+  "previous": {
+    "checksums": {
+      "manifest": "9daf9c99a8f285b117adba32bdd0df1951c3fe41e7dee9392c29ac13268699b8",
+      "barali-aux": "6c93f483b2e87841e23a4ce60f23563dcea2254006d554b6b293dc75962f318b",
+      "barali-dev": "620e1675140f8411c2c3aac3dc7437d6cdae1d7c58bcdfbbbaa868bfb6352fcd",
+      "dev": "ca3a6d0ea6b7adc224a7ef277a769c727ea38d670d57bd419f74fe67de521577",
+      "test": "a3b1eeeaaeeecd4ce9637bdd41a54d95072701cba71ec8c101039a92c970923f",
+      "train": "b5ac81daadc49d04f8c7f6a4e3130d33869dcff9c9ee4176d996ce80ddfe54b3"
+    },
+    "reserved": 66846,
+    "additional": 3929
+  },
+  "tokenizers": {
+    ".local/q3/tokenizer.json": {
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "min": 12,
+      "max": 193,
+      "over_96": 15
+    },
+    ".local/v2/nanbeige/base/tokenizer.json": {
+      "sha256": "a002676e923776f5a59d21320d667920e732000f7762fb72e6be6e911790e060",
+      "min": 12,
+      "max": 206,
+      "over_96": 15
+    }
+  },
+  "dev": 9,
+  "test": 63,
+  "families": 21,
+  "language": {
+    "mixed": 21,
+    "en": 21,
+    "pt": 21
+  },
+  "purpose": {
+    "message": 36,
+    "prompt": 27
+  },
+  "claims": 307,
+  "collisions": 0
+}

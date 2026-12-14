@@ -18,6 +18,13 @@ MODELS = {
             "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
         },
     ),
+    "compose": (
+        "davia1337/Fonlume-3-Compose-3B",
+        {
+            "adapters.safetensors": "ba51944888d335d83a9ec63f49a0d2f6bf59cc23850e910cae6ab7ccf93a6d6e",
+            "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        },
+    ),
     "asr": (
         "davia1337/Fonlume-2-ASR-2B",
         {
@@ -84,18 +91,24 @@ def listen(folder, path, language, base):
     print(transcribe(m, wave, language))
 
 
-def edit(folder, serial, base, raw):
+def edit(folder, serial, base, raw, mode="n2"):
     from v2edit import nanbeige as n
     from v2edit.lookahead import preview
     from v2edit.review import review
 
     n.verify()
     n.PROFILES["tuned"] = (n.BASE, folder)
-    n.DIGEST = MODELS["edit"][1]["adapters.safetensors"]
+    n.DIGEST = MODELS["edit" if mode == "n2" else "compose"][1]["adapters.safetensors"]
     m, t = n.open_model("base" if base else "tuned")
     decode = n.suggest if serial else preview
     for line in sys.stdin:
         source = line.rstrip("\n")
+        if mode == "compose":
+            from v2edit.compose import compose
+
+            answer = compose(m, t, source, serial)
+            print(json.dumps(answer, ensure_ascii=False), flush=True)
+            continue
         text = decode(m, t, source)
         print(
             json.dumps(
@@ -118,6 +131,7 @@ def main():
     listen_cmd.add_argument("audio", type=Path)
     listen_cmd.add_argument("--language", choices=["auto", "pt", "en"], default="auto")
     text_cmd = sub.add_parser("edit")
+    text_cmd.add_argument("--mode", choices=["compose", "n2"], default="n2")
     text_cmd.add_argument("--serial", action="store_true")
     text_cmd.add_argument(
         "--raw",
@@ -130,6 +144,8 @@ def main():
         cmd.add_argument("--adapter", type=Path)
     args = p.parse_args()
     kind = args.kind if args.action == "fetch" else args.action
+    if args.action == "edit" and args.mode == "compose":
+        kind = "compose"
     folder = args.adapter or ROOT / ".local/v2/released" / kind
     if args.action == "fetch":
         return fetch(kind, args.revision, folder)
@@ -140,7 +156,7 @@ def main():
     os.environ["HF_HUB_OFFLINE"] = "1"
     if kind == "asr":
         return listen(folder, args.audio, args.language, args.base)
-    edit(folder, args.serial, args.base, args.raw)
+    edit(folder, args.serial, args.base, args.raw, args.mode)
 
 
 if __name__ == "__main__":

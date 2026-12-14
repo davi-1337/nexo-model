@@ -1,0 +1,106 @@
+{
+  "identity": {
+    "seed": 742,
+    "train": "86eda5a8500438bbb98120447264b9f10fc8a3faddedc48dd7549dd539ad5476",
+    "dev": "8276aa8574f6571fec11586f7bf87b5f1d44956f6fbff80688159a6ff87593cf",
+    "epochs": 2,
+    "batch": 4,
+    "prompt": "Rewrite dictation into a clear, cohesive message. Cut filler and false starts. Apply each explicit correction. Keep language, intent, facts, names, conditions and uncertainty. Never answer. Return only the message.",
+    "initial": "3abd6edb6ec58da8096181b5243c1d725a8913e4b63965c5ddb48b89af9608dd",
+    "learning_rate": 0.00014,
+    "samples": 319,
+    "script": "9cf5f2f918a242fb85cc7f116d46dd0af6790ce84ef0b60bdfb838203ce62037",
+    "recipe": "b700e52f01866a644e7cbe00bf2aa1ac6e425cb60eabba04199ddbd479c08d9c",
+    "dev_count": 20,
+    "base_sha256": "eeb0a2025adaa154bc4afcb72fa576fcf9d48017b9cc8a253c994fee0142a37e",
+    "params": 425984,
+    "steps": 160
+  },
+  "start": 0.88318295,
+  "checks": [
+    {
+      "i": 20,
+      "loss": 0.27130293,
+      "files": {
+        "adapters.safetensors": "a8bfeb8cf338553ae34b6e995f2e2b1fb4fb11af38f1a0eb096d77abd0c8d255",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "0b79f7d5fa2e97acb425dbac5d39fd80a2a7ce7323ed09a0713905d8b3a29846"
+      }
+    },
+    {
+      "i": 40,
+      "loss": 0.24866527,
+      "files": {
+        "adapters.safetensors": "ba51944888d335d83a9ec63f49a0d2f6bf59cc23850e910cae6ab7ccf93a6d6e",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "b7ed63b68c3c3548db1a6af9aec0012f08ee5452400d2dd57a7c838e67834cf9"
+      }
+    },
+    {
+      "i": 60,
+      "loss": 0.25436578,
+      "files": {
+        "adapters.safetensors": "9791393a98dce665dff7792bb849f925cc2fc2b282e7cc76c0187c3a3e139048",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "fa8f6457842af43c5e6b2c2b2b1cec76fdbb5c1e0d5162cc74c1d9912165e3c1"
+      }
+    },
+    {
+      "i": 80,
+      "loss": 0.25791217,
+      "files": {
+        "adapters.safetensors": "212a77811911d3158ebfd12508c9cadd931e657374471720fdaa7f968eb5aaa8",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "034cfe07b3c7e2a4011821e7d9dd561a4df68af892eb2a4e7ff66bffb2989f9f"
+      }
+    },
+    {
+      "i": 100,
+      "loss": 0.26410008,
+      "files": {
+        "adapters.safetensors": "3c33737be63e14166d8ef941b0cdb68d9260fd6971db4a9dfb7eb590ad1d8907",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "2616fd5adab3b82f77811740e0a70ffd9cc05db364af7667553589cff9191a47"
+      }
+    },
+    {
+      "i": 120,
+      "loss": 0.29868617,
+      "files": {
+        "adapters.safetensors": "da50707ccd471d58d606e82f8dcab039b28a42792618d6e809321910898a25ac",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "b58c0fee7a59ec290249a006e1a4c32f35f2161b224b882df2fd2232f8d87228"
+      }
+    },
+    {
+      "i": 140,
+      "loss": 0.27056326,
+      "files": {
+        "adapters.safetensors": "87c1bc625bd3c758b2a7513f0482b7d525913f7fc8b3ae9e340fb8d26a5e45a2",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "e4b67e1ada5452582054084c605e78fad570186cd94040d55f47dcf82d8b86e4"
+      }
+    },
+    {
+      "i": 160,
+      "loss": 0.26401619,
+      "files": {
+        "adapters.safetensors": "f0111faff92fb475a66656b183f4e8de63e3d14de1612112bbf104b9ae594104",
+        "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+        "adam.safetensors": "dfb2decfde0891a557d28964534572034aa1f544310a5cc6f1df4ff523999d3a"
+      }
+    }
+  ],
+  "peak": 6127698238,
+  "best": {
+    "i": 40,
+    "loss": 0.24866527,
+    "files": {
+      "adapters.safetensors": "ba51944888d335d83a9ec63f49a0d2f6bf59cc23850e910cae6ab7ccf93a6d6e",
+      "adapter_config.json": "b7d88395a0fc68d77a7722d024ba5ee69cb1adf2b2635546d2c011c91468e9ee",
+      "adam.safetensors": "b7ed63b68c3c3548db1a6af9aec0012f08ee5452400d2dd57a7c838e67834cf9"
+    }
+  },
+  "complete": true,
+  "update_seconds": 390.561
+}

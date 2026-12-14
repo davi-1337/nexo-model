@@ -38,20 +38,24 @@ def accept(proposal, greedy):
     return greedy, 0
 
 
-def preview(model, tok, text, window=16):
+def preview(model, tok, text, window=16, *, instruction=None, budget=LIMIT):
     import mlx.core as mx
     from mlx_lm.models.cache import trim_prompt_cache
 
     try:
-        pending = prefix(tok, text)
+        pending = (
+            prefix(tok, text, instruction, budget, 1536)
+            if instruction
+            else prefix(tok, text)
+        )
     except ValueError:
         return text
     cache = model.make_cache()
     joined = tok.encode(tok.decode(pending) + text, add_special_tokens=False)
     source = joined[len(pending) :] if joined[: len(pending)] == pending else []
     output = []
-    while len(output) < LIMIT:
-        block = draft(source, output, min(window, LIMIT - len(output) - 1))
+    while len(output) < budget:
+        block = draft(source, output, min(window, budget - len(output) - 1))
         ids = mx.array([pending + block])
         states = model.model(ids, cache=cache)
         scores = model.lm_head(states[:, -(len(block) + 1) :])

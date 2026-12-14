@@ -77,7 +77,7 @@ def compact():
     print(info, flush=True)
 
 
-def prefix(tokenizer, text):
+def prefix(tokenizer, text, instruction=PROMPT, budget=LIMIT, context=512):
     if (
         not text.strip()
         or "<|" in text
@@ -85,11 +85,11 @@ def prefix(tokenizer, text):
     ):
         raise ValueError("Empty or reserved prompt")
     s = (
-        f"<|im_start|>system\n{PROMPT}<|im_end|>\n<|im_start|>user\n{text}"
+        f"<|im_start|>system\n{instruction}<|im_end|>\n<|im_start|>user\n{text}"
         "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
     )
     tokens = tokenizer.encode(s, add_special_tokens=False)
-    if len(tokens) + LIMIT > 512 or tokens.count(166101) != 2:
+    if len(tokens) + budget > context or tokens.count(166101) != 2:
         raise ValueError("Outside short dictation scope")
     return tokens
 
