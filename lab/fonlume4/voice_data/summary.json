@@ -1,0 +1,168 @@
+{
+  "during_selection": {
+    "duplicate_text": 373
+  },
+  "prior_counts": {
+    "edacc": 19137,
+    "fleurs/en_us/dev": 394,
+    "fleurs/en_us/test": 647,
+    "fleurs/pt_br/dev": 386,
+    "fleurs/pt_br/test": 919,
+    "librispeech_asr": 11126,
+    "multilingual_librispeech": 4049,
+    "speech/manifest.jsonl": 6629,
+    "tarsila": 62111,
+    "transfer/manifest.jsonl": 32,
+    "v3cluster/s7output": 32768,
+    "v3field/fleurs_s8": 1566,
+    "v3field/s7official": 3810,
+    "v3field/s8output": 1504,
+    "v3gpu/s6output": 512
+  },
+  "seed": "fonlume4-pt-en-voices-1",
+  "selected": {
+    "dev/en/fleurs": {
+      "clips": 64,
+      "max_per_speaker": null,
+      "max_seconds": 16.14,
+      "max_tokens": 64,
+      "seconds": 618.66,
+      "speakers": null
+    },
+    "dev/pt/fleurs": {
+      "clips": 64,
+      "max_per_speaker": null,
+      "max_seconds": 22.56,
+      "max_tokens": 104,
+      "seconds": 852.42,
+      "speakers": null
+    },
+    "train/en/ami": {
+      "clips": 1742,
+      "max_per_speaker": 98,
+      "max_seconds": 16.79,
+      "max_tokens": 64,
+      "seconds": 8173.54,
+      "speakers": 20
+    },
+    "train/en/fleurs": {
+      "clips": 306,
+      "max_per_speaker": null,
+      "max_seconds": 24.3,
+      "max_tokens": 86,
+      "seconds": 3257.58,
+      "speakers": null
+    },
+    "train/pt/fleurs": {
+      "clips": 273,
+      "max_per_speaker": null,
+      "max_seconds": 24.78,
+      "max_tokens": 97,
+      "seconds": 3515.94,
+      "speakers": null
+    },
+    "train/pt/mls": {
+      "clips": 1775,
+      "max_per_speaker": 441,
+      "max_seconds": 20.0,
+      "max_tokens": 107,
+      "seconds": 27698.204,
+      "speakers": 5
+    }
+  },
+  "sha256": {
+    "exclusions": "29c109373a5d6df8209dd0176d837562455412a5db3a9b25626ba51c6f5c9497",
+    "ledger": "a60fc830d5675babcceb1d9490e5b438804f48406c8c947d4d7456a16d02b251",
+    "sources": "1da112700c935f56802b13de1869cd272ffbc1211966c00bb8df9753673cda54",
+    "tokenizer": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+  },
+  "source_screening": {
+    "ami-15.parquet": {
+      "density": 42,
+      "duration": 1261,
+      "eligible": 945,
+      "quiet": 250,
+      "similar_text": 1,
+      "sparse": 1,
+      "text": 84
+    },
+    "ami-33.parquet": {
+      "density": 6,
+      "duration": 1672,
+      "eligible": 804,
+      "quiet": 6,
+      "text": 95
+    },
+    "ami-41.parquet": {
+      "density": 29,
+      "duration": 1657,
+      "eligible": 870,
+      "quiet": 2,
+      "similar_envelope": 1,
+      "text": 24
+    },
+    "ami-6.parquet": {
+      "density": 15,
+      "duration": 822,
+      "eligible": 488,
+      "non_scenario": 1125,
+      "quiet": 113,
+      "text": 21
+    },
+    "en_us.tar.gz": {
+      "clipping": 1,
+      "density": 2,
+      "duration": 5,
+      "eligible": 591,
+      "incomplete": 20,
+      "prior_id": 684,
+      "prior_prompt": 1271,
+      "quiet": 24,
+      "text": 2,
+      "tokens": 2
+    },
+    "pt-00.parquet": {
+      "density": 10,
+      "duplicate_text": 166,
+      "eligible": 1524,
+      "prior_id": 4552,
+      "similar_text": 1,
+      "text": 3
+    },
+    "pt-01.parquet": {
+      "accent": 73,
+      "duplicate_text": 130,
+      "eligible": 1374,
+      "pool_cap": 3341,
+      "prior_id": 1329,
+      "text": 9
+    },
+    "pt-04.parquet": {
+      "accent": 20,
+      "density": 6,
+      "duplicate_text": 87,
+      "eligible": 1396,
+      "pool_cap": 2578,
+      "prior_id": 2156,
+      "text": 12
+    },
+    "pt-05.parquet": {
+      "density": 6,
+      "duplicate_text": 125,
+      "eligible": 2181,
+      "pool_cap": 812,
+      "prior_id": 3126,
+      "text": 5
+    },
+    "pt_br.tar.gz": {
+      "duration": 20,
+      "eligible": 567,
+      "incomplete": 21,
+      "prior_id": 674,
+      "prior_prompt": 1412,
+      "quiet": 93,
+      "text": 2,
+      "tokens": 4
+    }
+  }
+}

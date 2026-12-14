@@ -1,0 +1,104 @@
+{
+  "against_training": {
+    "context/train.jsonl": {
+      "sha256": "90c15f24f188bfaac1fed7ce41f68f860ed09516ddffb53a31e0e5f168654ebd",
+      "train_rows": 3809,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {}
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    },
+    "context/dev.jsonl": {
+      "sha256": "a217d2865c1dde4b9817543d638ca871c8c0fc72d1565b873f778a4ce7e329cc",
+      "train_rows": 248,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {}
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    },
+    "text_data/train.jsonl": {
+      "sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+      "train_rows": 5136,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {
+            "either_nonlexical_collision": 1,
+            "either_raw": 1,
+            "input_nonlexical_collision": 1,
+            "input_raw": 1,
+            "reference_nonlexical_collision": 1,
+            "reference_raw": 1
+          }
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    },
+    "text_data/dev.jsonl": {
+      "sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+      "train_rows": 464,
+      "benchmarks": {
+        "dc": {
+          "test_rows": 374,
+          "matches_by_test_row": {
+            "either_nonlexical_collision": 1,
+            "either_raw": 1,
+            "input_nonlexical_collision": 1,
+            "input_raw": 1,
+            "reference_nonlexical_collision": 1,
+            "reference_raw": 1
+          }
+        },
+        "kanso": {
+          "test_rows": 1500,
+          "matches_by_test_row": {}
+        },
+        "transfer": {
+          "test_rows": 144,
+          "matches_by_test_row": {}
+        }
+      }
+    }
+  },
+  "between_benchmarks": {
+    "dc_against_kanso": {
+      "test_rows": 1500,
+      "matches_by_test_row": {}
+    },
+    "dc_against_transfer": {
+      "test_rows": 144,
+      "matches_by_test_row": {}
+    },
+    "kanso_against_transfer": {
+      "test_rows": 144,
+      "matches_by_test_row": {}
+    }
+  }
+}

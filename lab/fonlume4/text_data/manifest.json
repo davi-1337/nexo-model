@@ -1,0 +1,275 @@
+{
+  "candidate_rows": {
+    "contrast": 1080,
+    "dictation-cleanup": 3337,
+    "field": 194,
+    "messages": 319,
+    "nexocorpus": 753
+  },
+  "development_personas": [
+    "p09",
+    "p20",
+    "p35",
+    "p42"
+  ],
+  "exclusions": {
+    "dictation-cleanup/conflict": 4,
+    "dictation-cleanup/empty-identity": 1,
+    "dictation-cleanup/normalized": 3,
+    "dictation-cleanup/span": 3,
+    "messages/duplicate-replay": 72
+  },
+  "lexicons": {
+    "dialogs.psv": "f301ce46001153e6d1fdbbcd897f5fee6042a7d52f54b52ab355cadb83cbb9fb",
+    "repairs.psv": "11c38a218208cff0234b4f03e87e03604d7d6f2c5519654aeb1bc9356292209b"
+  },
+  "maximum_combined_tokens": 3325,
+  "pair_budget": 3936,
+  "public": {
+    "train": {
+      "category": {
+        "abandon": 1,
+        "alternative": 144,
+        "clarification": 4,
+        "clean": 144,
+        "commit": 2,
+        "contrast": 10,
+        "double_repair": 2,
+        "emphasis": 4,
+        "format": 6,
+        "history": 144,
+        "homophone": 4,
+        "identifier": 6,
+        "inline": 144,
+        "instruction": 3,
+        "literal": 20,
+        "loop": 1,
+        "question": 2,
+        "repair": 7,
+        "restart": 151,
+        "retraction": 4,
+        "retrospective": 144,
+        "spoken_symbol": 4,
+        "truncated": 3,
+        "uncertainty": 2
+      },
+      "groups": 71,
+      "intent": {
+        "edit": 476,
+        "keep": 480
+      },
+      "language": {
+        "en": 325,
+        "mixed": 303,
+        "pt": 328
+      },
+      "raw_equal": 480,
+      "rows": 956,
+      "sha256": "a31392db8c1403dbd88081253ed622aeeae9a6d7a82dd52ea01c4e9e9b20a692",
+      "source": {
+        "contrast": 956
+      }
+    },
+    "validation": {
+      "category": {
+        "alternative": 18,
+        "clean": 18,
+        "contrast": 1,
+        "emphasis": 2,
+        "format": 2,
+        "history": 18,
+        "identifier": 1,
+        "inline": 18,
+        "instruction": 1,
+        "literal": 3,
+        "question": 1,
+        "repair": 3,
+        "restart": 20,
+        "retrospective": 18
+      },
+      "groups": 10,
+      "intent": {
+        "edit": 62,
+        "keep": 62
+      },
+      "language": {
+        "en": 42,
+        "mixed": 40,
+        "pt": 42
+      },
+      "raw_equal": 62,
+      "rows": 124,
+      "sha256": "3830203ad90d165e85831812b647562a36373c677dbbedfd7dc0579449b4e643",
+      "source": {
+        "contrast": 124
+      }
+    }
+  },
+  "sources": {
+    "dictation-cleanup": {
+      "license": "CC-BY-4.0",
+      "sha256": "044de2f7804fe9e0fa229a54ca5e3e77ac56763320c3130d6fab12b7e4706aa5",
+      "url": "https://raw.githubusercontent.com/AbhishekBarali/dictation-cleanup-dataset/a587a62960bc40b24c717c2524d03062c9208ffa/train-3337.jsonl"
+    },
+    "field": {
+      "license": "Apache-2.0",
+      "sha256": "7fc269b8228e5ca5c8d611df17de3f42ebe2377661d97567cdfc105218b5c961",
+      "url": "https://huggingface.co/datasets/davia1337/Fonlume-3-Field-Messages/resolve/796925cf3bb5e32524a14e1caae28d22af0199ed/data/train.jsonl"
+    },
+    "messages": {
+      "license": "Apache-2.0",
+      "sha256": "b409f6578017992d9e83e4c71a6ed10fb603778ac100c576a3b7fc0bcf059689",
+      "url": "https://huggingface.co/datasets/davia1337/Fonlume-3-Messages/resolve/37d6454627150182a67e3d418b07f7fca2d2bc30/data/train.jsonl"
+    },
+    "nexocorpus": {
+      "license": "CC0-1.0",
+      "sha256": "b7df26a5bd0a99c8ef63f5bb76b878e737c7856a9f76c43048a20edf64c22cf9",
+      "url": "https://huggingface.co/datasets/davia1337/NexoCorpus/resolve/fe7f43699d86acf4798b35aba59ae646fc4feb6a/v3/train.jsonl"
+    }
+  },
+  "splits": {
+    "dev": {
+      "category": {
+        "alternative": 18,
+        "clarification": 5,
+        "clean": 18,
+        "contrast": 1,
+        "dictated_question": 19,
+        "disfluency_artifact": 8,
+        "emphasis": 2,
+        "empty_or_noise": 6,
+        "format": 2,
+        "format_intent": 26,
+        "hallucination_loop": 4,
+        "history": 18,
+        "identifier": 1,
+        "inline": 18,
+        "instruction": 1,
+        "instruction_as_text": 20,
+        "language_preserved": 10,
+        "literal": 3,
+        "no_op": 96,
+        "question": 1,
+        "repair": 3,
+        "restart": 20,
+        "retraction": 30,
+        "retrospective": 18,
+        "speaker_grammar": 16,
+        "spoken_command": 33,
+        "spoken_symbol": 29,
+        "truncated_input": 5,
+        "wrong_word_right_transcription": 33
+      },
+      "groups": 14,
+      "intent": {
+        "edit": 255,
+        "empty": 1,
+        "keep": 208
+      },
+      "language": {
+        "en": 42,
+        "mixed": 40,
+        "pt": 42,
+        "unlabeled": 340
+      },
+      "raw_equal": 208,
+      "rows": 464,
+      "sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+      "source": {
+        "contrast": 124,
+        "dictation-cleanup": 340
+      }
+    },
+    "train": {
+      "category": {
+        "abandon": 1,
+        "alternative": 144,
+        "ambiguous": 3,
+        "clarification": 116,
+        "clean": 150,
+        "commit": 2,
+        "condition": 11,
+        "contrast": 10,
+        "copy": 234,
+        "correction": 17,
+        "delay": 12,
+        "dictated_question": 167,
+        "disfluency_artifact": 134,
+        "double_repair": 8,
+        "email": 8,
+        "emphasis": 4,
+        "empty_or_noise": 63,
+        "errand": 10,
+        "format": 6,
+        "format_intent": 207,
+        "fragment": 3,
+        "grammar": 4,
+        "hallucination_loop": 44,
+        "hesitation": 159,
+        "history": 144,
+        "homophone": 4,
+        "identifier": 15,
+        "inline": 144,
+        "instruction": 3,
+        "instruction_as_text": 141,
+        "language_preserved": 40,
+        "list": 7,
+        "literal": 20,
+        "loop": 1,
+        "mixed": 9,
+        "multiple": 3,
+        "negation": 11,
+        "no_op": 973,
+        "nuance": 6,
+        "numeric": 12,
+        "preserve": 6,
+        "prompt": 10,
+        "punctuation": 6,
+        "question": 7,
+        "repair": 329,
+        "repair_scope": 4,
+        "request": 7,
+        "restart": 172,
+        "retraction": 290,
+        "retrospective": 144,
+        "rewrite": 247,
+        "speaker_grammar": 105,
+        "spoken_command": 273,
+        "spoken_symbol": 124,
+        "task": 8,
+        "time": 6,
+        "truncated": 3,
+        "truncated_input": 47,
+        "uncertainty": 14,
+        "work": 10,
+        "wrong_word_right_transcription": 274
+      },
+      "groups": 536,
+      "intent": {
+        "edit": 2973,
+        "empty": 20,
+        "keep": 2143
+      },
+      "language": {
+        "en": 722,
+        "mixed": 666,
+        "pt": 762,
+        "unlabeled": 2986
+      },
+      "raw_equal": 2143,
+      "rows": 5136,
+      "sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+      "source": {
+        "contrast": 956,
+        "dictation-cleanup": 2986,
+        "field": 194,
+        "messages": 247,
+        "nexocorpus": 753
+      }
+    }
+  },
+  "tokenizer": {
+    "sha256": "a002676e923776f5a59d21320d667920e732000f7762fb72e6be6e911790e060",
+    "url": "https://huggingface.co/Xylolabs/Nanbeige4.3-3B-MLX-4bit/resolve/ba34e6093c3b7342174bc1d9d10bb2f40cfec095/tokenizer.json"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "ami-15.parquet": {
+    "license": "CC-BY-4.0",
+    "path": "ihm/train-00015-of-00042.parquet",
+    "repo": "edinburghcstr/ami",
+    "revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+    "sha256": "20119e18ac47948b5076d564dac873005ef0525e392c5001fe5dc5281bf4722d",
+    "size": 280712833
+  },
+  "ami-33.parquet": {
+    "license": "CC-BY-4.0",
+    "path": "ihm/train-00033-of-00042.parquet",
+    "repo": "edinburghcstr/ami",
+    "revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+    "sha256": "ec267d785fb2c727cd51539afae53fb294cbdd4f6209d947bcfa7cf87699d797",
+    "size": 217291335
+  },
+  "ami-41.parquet": {
+    "license": "CC-BY-4.0",
+    "path": "ihm/train-00041-of-00042.parquet",
+    "repo": "edinburghcstr/ami",
+    "revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+    "sha256": "406f26ea66393028b9f97f3af5c0e25ef59beda5ea4a4aaa6afbe70a7530b4ff",
+    "size": 205282655
+  },
+  "ami-6.parquet": {
+    "license": "CC-BY-4.0",
+    "path": "ihm/train-00006-of-00042.parquet",
+    "repo": "edinburghcstr/ami",
+    "revision": "46f28f2503e2ec48f8867a84eef356c70476beab",
+    "sha256": "fdbcc52c7a7b061f751c966458325c146287e8d57330dc02481f55552ac4dd4a",
+    "size": 254837180
+  },
+  "en_us-train.tsv": {
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "path": "data/en_us/train.tsv",
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "sha256": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+    "size": 1414907
+  },
+  "en_us.tar.gz": {
+    "language": "en",
+    "license": "CC-BY-4.0",
+    "path": "data/en_us/audio/train.tar.gz",
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "sha256": "5f4491948c2bd29ac00f4b8afae2378f0a1dcdde4041b5cd284a80dff01fa9f5",
+    "size": 1380572241
+  },
+  "pt-00.parquet": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "portuguese/train-00000-of-00006.parquet",
+    "repo": "facebook/multilingual_librispeech",
+    "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+    "sha256": "5146d1bc7ac1cdf8e81c7bd4c85771685984f1f3ae255de863079f844c80bfdc",
+    "size": 428625335
+  },
+  "pt-01.parquet": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "portuguese/train-00001-of-00006.parquet",
+    "repo": "facebook/multilingual_librispeech",
+    "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+    "sha256": "483c3d17b71c491a356a201190778eefb1748d8debc175c35735bc6cfadd1fde",
+    "size": 418706869
+  },
+  "pt-04.parquet": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "portuguese/train-00004-of-00006.parquet",
+    "repo": "facebook/multilingual_librispeech",
+    "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+    "sha256": "39fccb9d2516577a44c3d6d6cec166fe1ce4c54b013494fb9e4994a3e24afda0",
+    "size": 425690293
+  },
+  "pt-05.parquet": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "portuguese/train-00005-of-00006.parquet",
+    "repo": "facebook/multilingual_librispeech",
+    "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+    "sha256": "6cb480d5169e64a941097e9d2c223a725deae7d23dee25e139e9a5b00488ce0c",
+    "size": 420898982
+  },
+  "pt_br-train.tsv": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "data/pt_br/train.tsv",
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "sha256": "8d266b0545b9efb535cd1c37a176b4772c987b53cc88b25b39d5f5eacc409f8b",
+    "size": 1638562
+  },
+  "pt_br.tar.gz": {
+    "language": "pt",
+    "license": "CC-BY-4.0",
+    "path": "data/pt_br/audio/train.tar.gz",
+    "repo": "google/fleurs",
+    "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+    "sha256": "49c6a02a57576f99bd0e6e51aacebfdea9a0bd2cee146e5d20cdceac56e9be9e",
+    "size": 1805414677
+  }
+}

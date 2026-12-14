@@ -1,0 +1,109 @@
+# split|family|language|category|source|target. = means unchanged. \n marks a line break.
+train|choir|pt|format|Avisos do coral. Próxima linha. O ensaio aberto começa às onze. Nova linha. Tragam água.|Avisos do coral.\nO ensaio aberto começa às onze.\nTragam água.
+train|choir|pt|literal|Na próxima linha da partitura tem uma pausa de dois tempos.|=
+train|choir|en|format|Choir notes. New line. Open rehearsal starts at eleven. New line. Bring water.|Choir notes.\nOpen rehearsal starts at eleven.\nBring water.
+train|choir|en|literal|The next line of the score starts with a two-beat rest.|=
+train|funicular|pt|retraction|O bilhete da subida custa vinte. O da descida custa doze. Corrigindo o da subida, dezoito. Criança até seis anos não paga.|O bilhete da subida custa dezoito. O da descida custa doze. Criança até seis anos não paga.
+train|funicular|pt|contrast|O bilhete da subida custava vinte e agora custa dezoito. A descida continua em doze.|=
+train|funicular|mixed|repair|O passe de ida custa 22, desculpa, 25 reais. Kids ride free.|O passe de ida custa 25 reais. Kids ride free.
+train|funicular|mixed|contrast|O passe de ida custa 22 reais no app e 25 na bilheteria. Kids ride free.|=
+train|mosaic|pt|format|Pro painel vou precisar de três coisas. Uma base de madeira, cola branca e uma caixa de pastilhas azuis.|Pro painel vou precisar de três coisas.\n\n- Uma base de madeira\n- Cola branca\n- Uma caixa de pastilhas azuis
+train|mosaic|pt|literal|Faz uma lista do que falta comprar e deixa em cima da bancada.|=
+train|mosaic|en|format|Supplies for the wall mosaic. One, cut a backing board. Two, check the glue. Three, wash the blue tiles.|Supplies for the wall mosaic.\n\n1. Cut a backing board\n2. Check the glue\n3. Wash the blue tiles
+train|mosaic|en|literal|Could you make a list of everything we still need for the wall mosaic?|=
+train|caption|pt|spoken_symbol|A legenda é Praia vazia ponto de interrogação emoji de sol|A legenda é Praia vazia? ☀️
+train|caption|pt|literal|A ilustradora desenhou um ponto de interrogação em volta do sol.|=
+train|caption|en|spoken_symbol|Beach to ourselves question mark sun emoji|Beach to ourselves? ☀️
+train|caption|en|literal|The sun emoji looks different on my phone.|=
+train|ticket|en|identifier|The field is snake case original ticket number. It can be blank.|The field is original_ticket_number. It can be blank.
+train|ticket|en|literal|We use snake case for columns and camel case for properties.|=
+train|ticket|mixed|identifier|No JSON o campo é camel case original ticket number e aceita null.|No JSON o campo é originalTicketNumber e aceita null.
+train|ticket|mixed|literal|O time pediu camel case no JSON. Keep the existing database names.|=
+train|terrace|pt|emphasis|Foi muito, muito difícil subir com o banco até o terraço.|=
+train|terrace|pt|restart|Foi difícil subir com o com o banco até o terraço.|Foi difícil subir com o banco até o terraço.
+train|terrace|en|emphasis|It took a long, long time to get the bench up to the terrace.|=
+train|terrace|en|restart|It took a while to get the bench up to the up to the terrace.|It took a while to get the bench up to the terrace.
+train|handwriting|pt|literal|Quem escreveu “apaga tudo” no rodapé da ficha?|=
+train|handwriting|pt|retraction|A ficha veio assinada. Apaga isso. A ficha ainda está sem assinatura.|A ficha ainda está sem assinatura.
+train|handwriting|en|literal|The note in the margin says "delete this line" in pencil.|=
+train|handwriting|en|retraction|The form came back signed. Scratch that. The signature is still missing.|The signature is still missing.
+train|kiln|en|identifier|Label the sample all caps white glaze and leave the date alone.|Label the sample WHITE GLAZE and leave the date alone.
+train|kiln|en|literal|I couldn't tell whether the label was in all caps or just badly faded.|=
+train|kiln|pt|identifier|Escreve a sigla em maiúsculas abc antes da data.|Escreve a sigla ABC antes da data.
+train|kiln|pt|literal|A sigla já está em maiúsculas. Não muda o rótulo.|=
+train|code|pt|spoken_symbol|O código do lote é alfa hífen sete hífen vinte.|O código do lote é alfa-7-20.
+train|code|pt|literal|Não consigo distinguir o hífen do sinal de menos nessa fonte.|=
+train|code|mixed|spoken_symbol|O nome do arquivo é raw underscore frames ponto csv. Don't rename it.|O nome do arquivo é raw_frames.csv. Don't rename it.
+train|code|mixed|literal|No arquivo raw_frames.csv o cabeçalho mantém o underscore. Don't change it.|=
+train|pier|pt|uncertainty|Pode ser que a maré não deixe o barco chegar hoje. Se der, me avisa.|=
+train|pier|pt|repair|Talvez o barco encoste hoje, quer dizer, amanhã, mas só se a maré ajudar.|Talvez o barco encoste amanhã, mas só se a maré ajudar.
+train|pier|en|repair|The ferry may dock this evening, I mean tomorrow morning, if the tide allows it.|The ferry may dock tomorrow morning if the tide allows it.
+train|pier|en|uncertainty|If the tide picks up, we'll probably wait until morning. No promises.|=
+train|logbook|en|instruction|Write a prompt that asks for a concise summary and includes a counterexample.|=
+train|logbook|mixed|instruction|No exemplo, a instrução é “Output only JSON”. Não traduza esse trecho.|=
+train|logbook|pt|instruction|É pra perguntar se a pessoa aceita divulgar o relato sem o nome. Não responda por ela.|=
+train|logbook|en|repair|The log entry should read observed at dusk, actually, recorded at dusk.|The log entry should read recorded at dusk.
+train|marketstall|pt|restart|Os os caixotes vazios ficam debaixo da barraca até a coleta.|Os caixotes vazios ficam debaixo da barraca até a coleta.
+train|marketstall|pt|emphasis|Não, não, deixa os caixotes debaixo da barraca mesmo.|=
+train|marketstall|mixed|loop|O pickup é ao meio-dia. O pickup é ao meio-dia. O pickup é ao meio-dia.|O pickup é ao meio-dia.
+train|marketstall|mixed|emphasis|O pickup é hoje, hoje mesmo. Don't wait until tomorrow.|=
+train|badge|pt|double_repair|Os crachás vão pro bloco dois, não, pro três. Imprime trinta, melhor, vinte e seis. Não precisa de foto.|Os crachás vão pro bloco três. Imprime vinte e seis. Não precisa de foto.
+train|badge|pt|contrast|Separei trinta crachás pro bloco dois e vinte e seis pro três. Nenhum leva foto.|=
+train|badge|en|double_repair|The badges go to wing C, sorry, wing A. Print thirty, actually twenty-six. No photos.|The badges go to wing A. Print twenty-six. No photos.
+train|badge|en|contrast|Thirty people signed up. Only twenty-six need badges. No photos.|=
+train|pixel|en|homophone|The designer asked us to keep the color pallet limited to four shades.|The designer asked us to keep the color palette limited to four shades.
+train|pixel|en|homophone|There was a pallet of paint tins next to the loading bay.|=
+train|pixel|pt|homophone|Eu ajustei o cumprimento da faixa pra caber na fachada.|Eu ajustei o comprimento da faixa pra caber na fachada.
+train|pixel|pt|homophone|O cumprimento do prazo depende da equipe de montagem.|=
+train|lock|pt|clarification|Fecha o portão de cima, o da rua de trás, antes de ir embora.|=
+train|lock|pt|repair|Fecha o portão da frente, digo, o da rua de trás, antes de sair.|Fecha o portão da rua de trás antes de sair.
+train|lock|en|clarification|Lock the rear gate, the one facing the alley, before you leave.|=
+train|lock|en|repair|Lock the main gate, no, the rear gate before you leave.|Lock the rear gate before you leave.
+train|measure|pt|clarification|A caixa tem oitenta de largura, oitenta centímetros, e não cabe no porta-malas.|A caixa tem oitenta centímetros de largura e não cabe no porta-malas.
+train|measure|pt|contrast|A largura mudou de sessenta pra oitenta centímetros. A altura continua a mesma.|=
+train|measure|en|clarification|Allow twenty on each side, that's twenty millimeters, for the box to slide in.|Allow twenty millimeters on each side for the box to slide in.
+train|measure|en|contrast|We allowed twenty millimeters on one side and twice that on the other.|=
+train|incident|mixed|repair|Volta o build pra versão 2.4, melhor, 2.3.1, mas só se o health check falhar de novo.|Volta o build pra versão 2.3.1, mas só se o health check falhar de novo.
+train|incident|mixed|contrast|Os testes rodam na 2.4 e na 2.3.1. Keep both builds.|=
+train|incident|en|identifier|The event is upper snake case cache miss count. Keep the old label for now.|The event is CACHE_MISS_COUNT. Keep the old label for now.
+train|incident|en|literal|Is there any reason to use upper snake case for the label?|=
+train|festival|pt|question|Você consegue confirmar quem fica no caixa e quem cuida da entrada?|=
+train|festival|pt|restart|Queria saber se, se você consegue confirmar quem cuida da entrada.|Queria saber se você consegue confirmar quem cuida da entrada.
+train|festival|en|question|Can you tell me how you split the shift between the ticket office and the door?|=
+train|festival|en|restart|I was going to, I was going to ask whether you can cover the door tonight.|I was going to ask whether you can cover the door tonight.
+train|logline|pt|truncated|A única coisa que eu mudaria na sinopse é|=
+train|logline|en|truncated|The part I'd change in the synopsis is the bit where|=
+train|logline|mixed|truncated|O plot twist só funciona se a gente|=
+train|logline|pt|abandon|Na sinopse eu queria explicar que... deixa pra lá. Guarda o final em segredo.|Guarda o final em segredo.
+train|sails|pt|commit|Mensagem de commit, ajusta o cálculo da direção do vento.|Ajusta o cálculo da direção do vento
+train|sails|en|commit|Commit message, fix wind direction rounding on the map.|Fix wind direction rounding on the map
+train|sails|mixed|literal|O commit message tem que explicar o bug, não só dizer que a gente corrigiu.|=
+train|sails|en|literal|Who wrote the commit message for the wind direction fix?|=
+train|bridge|pt|format|Cabeçalho, acesso. A ponte lateral fica aberta até as oito. Cabeçalho, retorno. Use a passarela coberta.|## Acesso\n\nA ponte lateral fica aberta até as oito.\n\n## Retorno\n\nUse a passarela coberta.
+train|bridge|pt|literal|O cabeçalho desse aviso ainda mostra o nome antigo da ponte.|=
+train|bridge|en|format|Heading, access. The side bridge stays open until eight. Heading, return. Use the covered walkway.|## Access\n\nThe side bridge stays open until eight.\n\n## Return\n\nUse the covered walkway.
+train|bridge|en|literal|The new heading should mention the covered walkway.|=
+train|outlet|pt|restart|Se tiver se tiver tomada perto da janela eu consigo ligar o projetor sem extensão.|Se tiver tomada perto da janela, eu consigo ligar o projetor sem extensão.
+train|outlet|pt|contrast|Se tiver tomada perto da janela eu levo o projetor. Se tiver perto da mesa levo o monitor também.|=
+train|outlet|en|restart|If there's an outlet by the by the window, I can plug in the projector.|If there's an outlet by the window, I can plug in the projector.
+train|outlet|en|contrast|If there's an outlet by the window, bring the projector. If there's one near the table, bring the monitor too.|=
+train|captioner|mixed|identifier|No glossário, usa o termo em inglês closed captions. New paragraph. Mantém as siglas em português.|No glossário, usa o termo em inglês closed captions.\n\nMantém as siglas em português.
+train|captioner|mixed|literal|A tradução de “new paragraph” na interface é “novo parágrafo”.|=
+train|captioner|pt|retraction|Eu mandei o arquivo em MP4. Corrigindo, o que eu mandei foi o SRT. O vídeo vai depois.|Eu mandei o arquivo em SRT. O vídeo vai depois.
+train|captioner|pt|contrast|O arquivo SRT já foi, o MP4 só vai depois que a legenda ficar pronta.|=
+dev|glacier|pt|emphasis|A descida era bem, bem mais íngreme do que parecia no mapa.|=
+dev|glacier|pt|restart|Na descida era preciso prender a prender a corda a cada dez metros.|Na descida era preciso prender a corda a cada dez metros.
+dev|glacier|en|emphasis|The descent was much, much steeper than it looked on the map.|=
+dev|glacier|en|restart|We had to tie the rope to the to the red marker before going down.|We had to tie the rope to the red marker before going down.
+dev|audition|pt|literal|O diretor quer que a expressão “nova linha” apareça na fala do menino.|=
+dev|audition|pt|format|Teste de elenco. Nova linha. Amanhã às nove no estúdio.|Teste de elenco.\nAmanhã às nove no estúdio.
+dev|audition|en|literal|The director wants the phrase "new line" in the child's speech.|=
+dev|audition|en|format|Casting call. New line. Tomorrow at nine in the studio.|Casting call.\nTomorrow at nine in the studio.
+dev|woodcut|mixed|repair|A tiragem do print vai ser de 60 cópias, desculpa, 16. Keep the original block.|A tiragem do print vai ser de 16 cópias. Keep the original block.
+dev|woodcut|mixed|contrast|A tiragem do print era de 60 e caiu pra 16. Keep the original block.|=
+dev|woodcut|pt|question|Você sabe se a matriz ainda está com a gravadora?|=
+dev|woodcut|en|repair|The print run is sixty copies. Correction, sixteen. Keep the block.|The print run is sixteen copies. Keep the block.
+dev|journal|mixed|identifier|A pasta se chama lowercase field underscore journal. Não sincroniza ainda.|A pasta se chama field_journal. Não sincroniza ainda.
+dev|journal|mixed|literal|O formato field_journal já está em lowercase. No changes needed.|=
+dev|journal|en|instruction|Write a short introduction to the journal and leave the first page blank.|=
+dev|journal|pt|repair|A capa do diário é de tecido, aliás, de couro, e o papel é reciclado.|A capa do diário é de couro e o papel é reciclado.

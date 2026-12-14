@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "dev/en": 64,
+    "dev/pt": 64,
+    "train/en": 2048,
+    "train/pt": 2048
+  },
+  "distribution": {
+    "bpe_tokens": {
+      "p0": 4.0,
+      "p100": 107.0,
+      "p5": 8.0,
+      "p50": 35.0,
+      "p95": 78.85
+    },
+    "chars_per_second": {
+      "p0": 4.1667,
+      "p100": 24.9554,
+      "p5": 8.3652,
+      "p50": 12.8874,
+      "p95": 20.0421
+    },
+    "clip_seconds": {
+      "p0": 2.0,
+      "p100": 24.78,
+      "p5": 2.3515,
+      "p50": 10.62,
+      "p95": 20.0
+    },
+    "rms_dbfs": {
+      "p0": -49.9594,
+      "p100": -16.8003,
+      "p5": -47.3584,
+      "p50": -30.7691,
+      "p95": -23.4525
+    }
+  },
+  "exclusion_set": {
+    "fleurs_prompts": 1601,
+    "pcm_digests": 45129,
+    "source_ids": 45301,
+    "text_keys": 124188
+  },
+  "files": {
+    "audio.pcm": "4b0c56a99d298106f8f5b2be6eab697223e502bef44f83a9f492db73ef9d676e",
+    "dev.jsonl": "89f0c47f763f3922fa4b634f548d086602aac5b39f4b5656bad65bed3f181e85",
+    "train.jsonl": "55fc6546938aac76d67f62b7482b7db82b067ca50d1130df011169ebbd4c6910"
+  },
+  "fleurs_prompts": {
+    "dev": 64,
+    "train": 326
+  },
+  "hits": {
+    "known_prior_fleurs_prompts": 0,
+    "known_prior_id_hits": 0,
+    "known_prior_pcm_hits": 0,
+    "known_prior_text_hits": 0,
+    "non_scenario_ami": 0,
+    "repeated_fleurs_prompts_across_splits": 0,
+    "within_pack_pcm_hits": 0,
+    "within_pack_text_hits": 0
+  },
+  "target_tokens": {
+    "dev/en": 2047,
+    "dev/pt": 2711,
+    "train/en": 38987,
+    "train/pt": 116831
+  }
+}

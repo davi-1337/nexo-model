@@ -17,3 +17,9 @@ On Apple Silicon, evaluate expanded conversation material locally without upload
 ## Decision
 
 Publish experimental adapters and their limitations with immutable revisions as authorized. A package can be useful for comparison even when it fails the improvement criteria. Leave the current application intact. Report cold setup separately from warm inference. No claim of worldwide leadership without a matched independent comparison. All data for the rented job must be cleared for processing there. Keep private evaluation and credentials off the instance.
+
+## Implementation lock
+
+This section fixes development choices after inspecting the training data and before any FonLume 4 optimization. Run full matrix updates for K and V in the last twelve physical blocks and compare with rank-eight updates on the same blocks. Both start at zero added weight and have a shared three-class head. Select the minimum development training objective at one half, one, two or three passes. Use the same objective to compare ranks. Each example has equal weight before the clean-copy discount. The router is trained on the last prompt state. Test both the routed and direct decoders. The direct decoder uses the same jointly learned weights, so it tests the inference decision only. A generation reaching the cap returns the input.
+
+For voice, fit full matrix Q and V updates in all eight cross-attention blocks. Use aligned clean and corrupted views and contrast them with training on clean audio only. Average per recording before averaging over each balanced minibatch. Select the minimum equally weighted development WER across PT, EN, clean and noisy conditions at the same four checkpoints as above. Break ties in favor of the earlier snapshot. Use the noisy student for the primary robustness comparison. Report the clean control even if it wins. Record any deviations and later exploratory analyses separately.
