@@ -9,5 +9,11 @@
   "refine": "7e880b161527d93b79bfed78cef958772ff98537",
   "scale": "3156abfb92104bf49f6a32037fb9e13d8c04d382",
   "messages": "37d6454627150182a67e3d418b07f7fca2d2bc30",
-  "bilingual": "cf0895d20430037c4099c89228210fcba478d5cc"
+  "bilingual": "cf0895d20430037c4099c89228210fcba478d5cc",
+  "readings": "8bcb0a6e2e1df467e14bfed692acb97209a30786",
+  "fielddata": "796925cf3bb5e32524a14e1caae28d22af0199ed",
+  "context": "4ec48e7288c3852e629af0d9c5980e01c72780c4",
+  "fieldedit": "3ba9f89257512562a1b588e5f71290dc7ec49aad",
+  "fieldvoice": "733b830b6487d42c8caf91b6ed7e8c8265364842",
+  "robust": "3931527236a92ab5b30e1db3a544e6833aae5e1d"
 }
