@@ -1,0 +1,110 @@
+{
+  "dev_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+  "kind": "editor",
+  "replication": {
+    "identical_best_files": false,
+    "same_identity": true,
+    "same_step": true
+  },
+  "runs": [
+    {
+      "files": {
+        "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+        "adapters.safetensors": "5af57d858b896fe3028f2e733db96c044f9d37641925a751dc3467b601770203",
+        "router.safetensors": "882e750571a3fb0a2760bc5354ac5f10ccc03e0a9945253d0bd02345446fdf08"
+      },
+      "method": "dense",
+      "objective": 0.23468083572565931,
+      "report_sha256": "fcf06bebf47c8da285dd14b82721376703efb5b90c047d4eb5bd7f17cd00e4de",
+      "step": 320,
+      "trainable": 75506691
+    },
+    {
+      "files": {
+        "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+        "adapters.safetensors": "e3c3dc406ef473b53e5f75e934499d229daf3c3ce4a798ee1ff7a95325d7b25b",
+        "router.safetensors": "dded25f35feee49473f4c6d86b5fa095a0d99145cab8aea15a2205b0e7f5d6c3"
+      },
+      "method": "lora",
+      "objective": 0.28397089597399766,
+      "report_sha256": "1feb3663676ebe24f4b33371f02afbfa1bcabfdf5bf1bdc7aa82d83b8c957ca2",
+      "step": 480,
+      "trainable": 795651
+    },
+    {
+      "files": {
+        "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+        "adapters.safetensors": "1eeb843b28fe31606274a7deb53ad4a3b88231c6ab704c82ff43f71810676508",
+        "router.safetensors": "26bb57fb6f7475f4a438bf7945dcc8ead90e9b9e352d2462ca4a45ac48278057"
+      },
+      "method": "late",
+      "objective": 0.2546325049083078,
+      "report_sha256": "8a16a28493343dfd46ddfcdaad75ba2247e84e27c55fdebb85e8e628493ac31d",
+      "step": 320,
+      "trainable": 75506691
+    },
+    {
+      "files": {
+        "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+        "adapters.safetensors": "e97698b2985d1d55a672c73c061f96444da83be6e4c7ec96b08d53013fe0e31c",
+        "router.safetensors": "01a14ac2b58df32ea95b18657ffe5f837397b0036be3c5a9df68c89e02ecf799"
+      },
+      "method": "tied",
+      "objective": 0.21476445116121765,
+      "report_sha256": "2945a20f07aa3ab2dfbad41ea187b4620c7782224fe88ce9933ecdd5f3530c0e",
+      "step": 320,
+      "trainable": 75506691
+    },
+    {
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "7aed3751e25a4ceae519d86e88d2c202d31ee9bfc2eb0cf97be7681eecd4b1f0",
+        "router.safetensors": "f5a5d751971e46535b2826e6e15074ed2cc3db6eb58ccd9fa60489684726cd9d"
+      },
+      "method": "drop",
+      "objective": 0.19856609103326578,
+      "report_sha256": "23deb325f44d0b19bbba3669252a96edaae4c4305d30001f5e30aa7d56085091",
+      "step": 480,
+      "trainable": 75506691
+    },
+    {
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "17563af77443676912100df6887664571ba6edb48bb5cf7cc1365498d3cc1901",
+        "router.safetensors": "4f39a05a305bfb4862e6efdb1175e023d4dccba008d41ca82eaf534dabc431ba"
+      },
+      "method": "extended",
+      "objective": 0.1961444486403017,
+      "report_sha256": "246bc38958f282c917191f19ce39ec60f45f4db74b1c760647cbd8f2c11ce197",
+      "step": 420,
+      "trainable": 75506691
+    }
+  ],
+  "selected": "extended",
+  "unavailable_snapshots": [
+    {
+      "best_step": 320,
+      "files": {
+        "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+        "adapters.safetensors": "6e27a9649223900b3a62aae2e00e091e0d397e12d685617ae638f59fe32d1182",
+        "router.safetensors": "8d9b5966b246a9fc5451d41589cc532f647bcf2edc8ceeaefeb23ea0f4591768"
+      },
+      "method": "split",
+      "objective": 0.19861863262284996,
+      "reason": "Incomplete copy before shutdown",
+      "report_sha256": "1d9c93e5c020c1cd8ae5e2b286cbb9f33af7cfe5517772038c0f406587b948e4"
+    },
+    {
+      "best_step": 420,
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "72c915eb27e6232a3f8167fabdfdea5a8616360045ec11dcecb673da440e0012",
+        "router.safetensors": "926d4c4aee873d3ba54ffc5e236ffe998e92f36e9f043c76396057e0a64cba97"
+      },
+      "method": "extended-first",
+      "objective": 0.1958186318257378,
+      "reason": "Incomplete copy before shutdown",
+      "report_sha256": "2c1ba25cce55be62945138ea63cac2b116c1885f36bd0ad355b2b016f0e89362"
+    }
+  ]
+}

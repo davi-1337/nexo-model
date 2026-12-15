@@ -15,5 +15,33 @@
   "context": "4ec48e7288c3852e629af0d9c5980e01c72780c4",
   "fieldedit": "3ba9f89257512562a1b588e5f71290dc7ec49aad",
   "fieldvoice": "733b830b6487d42c8caf91b6ed7e8c8265364842",
-  "robust": "3931527236a92ab5b30e1db3a544e6833aae5e1d"
+  "robust": "3931527236a92ab5b30e1db3a544e6833aae5e1d",
+  "collection_v4": "davia1337/fonlume-4-6b2096cc96a09ce3b5ced3a5",
+  "fonlume4": {
+    "contrast": {
+      "repo": "davia1337/FonLume-4-Contrast",
+      "kind": "dataset",
+      "revision": "ff8a0f0007e93a3ce41592b71e55cb65bd640593"
+    },
+    "voices": {
+      "repo": "davia1337/FonLume-4-Voice-Index",
+      "kind": "dataset",
+      "revision": "579a2855df12c2638c62799a92414b6bd0a36d52"
+    },
+    "cadence": {
+      "repo": "davia1337/FonLume-4-Cadence",
+      "kind": "dataset",
+      "revision": "7dc69d7fd2e3d8735b050cbaef2c33396525198c"
+    },
+    "edit": {
+      "repo": "davia1337/FonLume-4-Edit-3B",
+      "kind": "model",
+      "revision": "1e52befe835ca98b210c8d5809c940cf8db97ccc"
+    },
+    "voice": {
+      "repo": "davia1337/FonLume-4-ASR-2B",
+      "kind": "model",
+      "revision": "c65e2c983db64573ac3e0ee17113220c28a7d56b"
+    }
+  }
 }

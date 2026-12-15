@@ -1,0 +1,3962 @@
+{
+  "analysis": "post-hoc, frozen outputs, no tuning",
+  "dc": {
+    "input_lengths_whitespace": {
+      "200_499": [
+        204,
+        314
+      ],
+      "500_plus": [
+        503,
+        849
+      ],
+      "50_199": [
+        50,
+        185
+      ],
+      "under_50": [
+        0,
+        49
+      ]
+    },
+    "large_by_bucket": {
+      "200_499": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 6,
+          "large_suffix": 4,
+          "large_tokens": 1439
+        },
+        "routed": {
+          "large": 4,
+          "large_suffix": 2,
+          "large_tokens": 893
+        }
+      },
+      "500_plus": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 3,
+          "large_suffix": 2,
+          "large_tokens": 1451
+        },
+        "routed": {
+          "large": 1,
+          "large_suffix": 1,
+          "large_tokens": 782
+        }
+      },
+      "50_199": {
+        "c4": {
+          "large": 1,
+          "large_suffix": 0,
+          "large_tokens": 56
+        },
+        "direct": {
+          "large": 3,
+          "large_suffix": 1,
+          "large_tokens": 251
+        },
+        "routed": {
+          "large": 2,
+          "large_suffix": 1,
+          "large_tokens": 188
+        }
+      },
+      "under_50": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "routed": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        }
+      }
+    },
+    "large_by_category": {
+      "disfluency_artifact": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 4,
+          "large_suffix": 3,
+          "large_tokens": 1245
+        },
+        "routed": {
+          "large": 3,
+          "large_suffix": 2,
+          "large_tokens": 970
+        }
+      },
+      "language_preserved": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 1,
+          "large_suffix": 0,
+          "large_tokens": 144
+        },
+        "routed": {
+          "large": 1,
+          "large_suffix": 0,
+          "large_tokens": 144
+        }
+      },
+      "speaker_grammar": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 2,
+          "large_suffix": 2,
+          "large_tokens": 537
+        },
+        "routed": {
+          "large": 1,
+          "large_suffix": 1,
+          "large_tokens": 266
+        }
+      },
+      "spoken_symbol": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 1,
+          "large_suffix": 1,
+          "large_tokens": 240
+        },
+        "routed": {
+          "large": 1,
+          "large_suffix": 1,
+          "large_tokens": 240
+        }
+      },
+      "wrong_word_right_transcription": {
+        "c4": {
+          "large": 0,
+          "large_suffix": 0,
+          "large_tokens": 0
+        },
+        "direct": {
+          "large": 1,
+          "large_suffix": 0,
+          "large_tokens": 243
+        },
+        "routed": {
+          "large": 1,
+          "large_suffix": 0,
+          "large_tokens": 243
+        }
+      }
+    },
+    "models": {
+      "c4": {
+        "absent_type": 54,
+        "copied": 201,
+        "count_only": 11,
+        "digit_loss": 1,
+        "exact": 185,
+        "large": 1,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 56,
+        "lexical_exact": 221,
+        "lost": 1126,
+        "official_only": 0,
+        "output_tokens": 62025,
+        "reference_tokens": 62760,
+        "retained": 62506,
+        "unicode_only": 0,
+        "warnings": 65
+      },
+      "direct": {
+        "absent_type": 101,
+        "copied": 130,
+        "count_only": 9,
+        "digit_loss": 1,
+        "exact": 195,
+        "large": 12,
+        "large_suffix": 7,
+        "large_suffix_tokens": 2222,
+        "large_tokens": 3141,
+        "lexical_exact": 223,
+        "lost": 3952,
+        "official_only": 1,
+        "output_tokens": 59176,
+        "reference_tokens": 62760,
+        "retained": 62506,
+        "unicode_only": 1,
+        "warnings": 111
+      },
+      "routed": {
+        "absent_type": 60,
+        "copied": 200,
+        "count_only": 6,
+        "digit_loss": 0,
+        "exact": 229,
+        "large": 7,
+        "large_suffix": 4,
+        "large_suffix_tokens": 1350,
+        "large_tokens": 1863,
+        "lexical_exact": 250,
+        "lost": 2229,
+        "official_only": 1,
+        "output_tokens": 60786,
+        "reference_tokens": 62760,
+        "retained": 62506,
+        "unicode_only": 1,
+        "warnings": 67
+      }
+    },
+    "n": 374,
+    "paired_on_large_rows": {
+      "c4": {
+        "c4": {
+          "exact": 0,
+          "large": 1,
+          "large_tokens": 56,
+          "lost": 56,
+          "warnings": 1
+        },
+        "direct": {
+          "exact": 0,
+          "large": 1,
+          "large_tokens": 63,
+          "lost": 63,
+          "warnings": 1
+        },
+        "routed": {
+          "exact": 1,
+          "large": 0,
+          "large_tokens": 0,
+          "lost": 0,
+          "warnings": 0
+        }
+      },
+      "direct": {
+        "c4": {
+          "exact": 6,
+          "large": 1,
+          "large_tokens": 56,
+          "lost": 58,
+          "warnings": 2
+        },
+        "direct": {
+          "exact": 0,
+          "large": 12,
+          "large_tokens": 3141,
+          "lost": 3141,
+          "warnings": 12
+        },
+        "routed": {
+          "exact": 4,
+          "large": 7,
+          "large_tokens": 1863,
+          "lost": 1863,
+          "warnings": 7
+        }
+      },
+      "routed": {
+        "c4": {
+          "exact": 3,
+          "large": 0,
+          "large_tokens": 0,
+          "lost": 0,
+          "warnings": 0
+        },
+        "direct": {
+          "exact": 0,
+          "large": 7,
+          "large_tokens": 1863,
+          "lost": 1863,
+          "warnings": 7
+        },
+        "routed": {
+          "exact": 0,
+          "large": 7,
+          "large_tokens": 1863,
+          "lost": 1863,
+          "warnings": 7
+        }
+      }
+    },
+    "routed_worst_counts": {
+      "large_suffix": true,
+      "lost": 782,
+      "output_tokens": 51,
+      "reference_tokens": 833,
+      "retained": 833
+    },
+    "tail": {
+      "c4": {
+        "loss_per_1000_retained": 18.014270630019517,
+        "median_given_warning": 4,
+        "sensitivity": {
+          "25": 6,
+          "50": 1,
+          "75": 0
+        },
+        "top_five_tokens": 607,
+        "worst": 365
+      },
+      "direct": {
+        "loss_per_1000_retained": 63.225930310690174,
+        "median_given_warning": 3,
+        "sensitivity": {
+          "25": 16,
+          "50": 12,
+          "75": 9
+        },
+        "top_five_tokens": 1997,
+        "worst": 782
+      },
+      "routed": {
+        "loss_per_1000_retained": 35.66057658464787,
+        "median_given_warning": 3,
+        "sensitivity": {
+          "25": 8,
+          "50": 7,
+          "75": 6
+        },
+        "top_five_tokens": 1675,
+        "worst": 782
+      }
+    },
+    "tracks": {
+      "clean": {
+        "bucket": {
+          "200_499": {
+            "keep_decisions": 40,
+            "models": {
+              "c4": {
+                "exact": 32,
+                "lost": 173,
+                "warnings": 7
+              },
+              "direct": {
+                "exact": 32,
+                "lost": 733,
+                "warnings": 13
+              },
+              "routed": {
+                "exact": 43,
+                "lost": 168,
+                "warnings": 2
+              }
+            },
+            "n": 45,
+            "overrides": 11,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 12,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 6
+              },
+              "routed_vs_direct": {
+                "gains": 11,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 11
+              }
+            }
+          },
+          "500_plus": {
+            "keep_decisions": 21,
+            "models": {
+              "c4": {
+                "exact": 16,
+                "lost": 438,
+                "warnings": 8
+              },
+              "direct": {
+                "exact": 19,
+                "lost": 708,
+                "warnings": 6
+              },
+              "routed": {
+                "exact": 23,
+                "lost": 24,
+                "warnings": 2
+              }
+            },
+            "n": 26,
+            "overrides": 4,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 8,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 1,
+                "warnings_resolved": 7
+              },
+              "routed_vs_direct": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 4
+              }
+            }
+          },
+          "50_199": {
+            "keep_decisions": 35,
+            "models": {
+              "c4": {
+                "exact": 30,
+                "lost": 139,
+                "warnings": 6
+              },
+              "direct": {
+                "exact": 25,
+                "lost": 99,
+                "warnings": 10
+              },
+              "routed": {
+                "exact": 38,
+                "lost": 7,
+                "warnings": 1
+              }
+            },
+            "n": 40,
+            "overrides": 13,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 9,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 5
+              },
+              "routed_vs_direct": {
+                "gains": 13,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 9
+              }
+            }
+          },
+          "under_50": {
+            "keep_decisions": 53,
+            "models": {
+              "c4": {
+                "exact": 60,
+                "lost": 61,
+                "warnings": 9
+              },
+              "direct": {
+                "exact": 43,
+                "lost": 95,
+                "warnings": 25
+              },
+              "routed": {
+                "exact": 59,
+                "lost": 40,
+                "warnings": 12
+              }
+            },
+            "n": 73,
+            "overrides": 16,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 7,
+                "regressions": 8,
+                "regressions_with_loss": 7,
+                "warnings_added": 7,
+                "warnings_resolved": 4
+              },
+              "routed_vs_direct": {
+                "gains": 16,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 13
+              }
+            }
+          }
+        },
+        "categories": {
+          "clarification": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 4,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 3,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 3,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 4,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "dictated_question": {
+            "keep_decisions": 15,
+            "models": {
+              "c4": {
+                "exact": 11,
+                "lost": 24,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 11,
+                "lost": 352,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 15,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 15,
+            "overrides": 4,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 4
+              }
+            }
+          },
+          "disfluency_artifact": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 0,
+                "lost": 1,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 0,
+                "lost": 3,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 0,
+                "lost": 3,
+                "warnings": 1
+              }
+            },
+            "n": 1,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "empty_or_noise": {
+            "keep_decisions": 6,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 4,
+                "lost": 4,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 7,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 7,
+            "overrides": 3,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 3,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "format_intent": {
+            "keep_decisions": 18,
+            "models": {
+              "c4": {
+                "exact": 13,
+                "lost": 159,
+                "warnings": 4
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 255,
+                "warnings": 6
+              },
+              "routed": {
+                "exact": 19,
+                "lost": 1,
+                "warnings": 1
+              }
+            },
+            "n": 20,
+            "overrides": 7,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 7,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 4
+              },
+              "routed_vs_direct": {
+                "gains": 7,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 5
+              }
+            }
+          },
+          "hallucination_loop": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 0,
+                "lost": 6,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 0,
+                "lost": 19,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 1,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 1,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "instruction_as_text": {
+            "keep_decisions": 16,
+            "models": {
+              "c4": {
+                "exact": 12,
+                "lost": 41,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 95,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 16,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 16,
+            "overrides": 4,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 4
+              }
+            }
+          },
+          "language_preserved": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 5,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 2,
+                "lost": 146,
+                "warnings": 3
+              },
+              "routed": {
+                "exact": 3,
+                "lost": 145,
+                "warnings": 2
+              }
+            },
+            "n": 6,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "no_op": {
+            "keep_decisions": 50,
+            "models": {
+              "c4": {
+                "exact": 45,
+                "lost": 517,
+                "warnings": 12
+              },
+              "direct": {
+                "exact": 45,
+                "lost": 427,
+                "warnings": 13
+              },
+              "routed": {
+                "exact": 56,
+                "lost": 56,
+                "warnings": 4
+              }
+            },
+            "n": 61,
+            "overrides": 11,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 12,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 8
+              },
+              "routed_vs_direct": {
+                "gains": 11,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 9
+              }
+            }
+          },
+          "retraction": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 17,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 5,
+                "lost": 19,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 6,
+                "lost": 13,
+                "warnings": 3
+              }
+            },
+            "n": 9,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "speaker_grammar": {
+            "keep_decisions": 8,
+            "models": {
+              "c4": {
+                "exact": 11,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 3,
+                "lost": 282,
+                "warnings": 7
+              },
+              "routed": {
+                "exact": 9,
+                "lost": 2,
+                "warnings": 1
+              }
+            },
+            "n": 11,
+            "overrides": 6,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 2,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 6,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 6
+              }
+            }
+          },
+          "spoken_command": {
+            "keep_decisions": 8,
+            "models": {
+              "c4": {
+                "exact": 6,
+                "lost": 4,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 6,
+                "lost": 14,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 8,
+                "lost": 4,
+                "warnings": 2
+              }
+            },
+            "n": 10,
+            "overrides": 2,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              }
+            }
+          },
+          "spoken_symbol": {
+            "keep_decisions": 4,
+            "models": {
+              "c4": {
+                "exact": 3,
+                "lost": 3,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 4,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 4,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 4,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "truncated_input": {
+            "keep_decisions": 7,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 15,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 4,
+                "lost": 17,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 8,
+                "lost": 13,
+                "warnings": 1
+              }
+            },
+            "n": 9,
+            "overrides": 4,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              }
+            }
+          },
+          "wrong_word_right_transcription": {
+            "keep_decisions": 7,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 24,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 8,
+                "lost": 2,
+                "warnings": 2
+              },
+              "routed": {
+                "exact": 8,
+                "lost": 2,
+                "warnings": 2
+              }
+            },
+            "n": 10,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          }
+        },
+        "keep_decisions": 149,
+        "models": {
+          "c4": {
+            "absent_type": 26,
+            "copied": 138,
+            "count_only": 4,
+            "digit_loss": 1,
+            "exact": 138,
+            "large": 1,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 56,
+            "lexical_exact": 154,
+            "lost": 811,
+            "official_only": 0,
+            "output_tokens": 30592,
+            "reference_tokens": 31287,
+            "retained": 31215,
+            "unicode_only": 0,
+            "warnings": 30
+          },
+          "direct": {
+            "absent_type": 50,
+            "copied": 119,
+            "count_only": 4,
+            "digit_loss": 1,
+            "exact": 119,
+            "large": 5,
+            "large_suffix": 2,
+            "large_suffix_tokens": 597,
+            "large_tokens": 1147,
+            "lexical_exact": 127,
+            "lost": 1635,
+            "official_only": 0,
+            "output_tokens": 29854,
+            "reference_tokens": 31287,
+            "retained": 31215,
+            "unicode_only": 1,
+            "warnings": 54
+          },
+          "routed": {
+            "absent_type": 16,
+            "copied": 163,
+            "count_only": 1,
+            "digit_loss": 0,
+            "exact": 163,
+            "large": 1,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 144,
+            "lexical_exact": 165,
+            "lost": 239,
+            "official_only": 0,
+            "output_tokens": 31075,
+            "reference_tokens": 31287,
+            "retained": 31215,
+            "unicode_only": 1,
+            "warnings": 17
+          }
+        },
+        "n": 184,
+        "overridden_rows": {
+          "keep_decisions": 44,
+          "models": {
+            "c4": {
+              "absent_type": 8,
+              "copied": 29,
+              "count_only": 2,
+              "digit_loss": 0,
+              "exact": 29,
+              "large": 1,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 56,
+              "lexical_exact": 34,
+              "lost": 223,
+              "official_only": 0,
+              "output_tokens": 6465,
+              "reference_tokens": 6686,
+              "retained": 6691,
+              "unicode_only": 0,
+              "warnings": 10
+            },
+            "direct": {
+              "absent_type": 34,
+              "copied": 0,
+              "count_only": 3,
+              "digit_loss": 1,
+              "exact": 0,
+              "large": 4,
+              "large_suffix": 2,
+              "large_suffix_tokens": 597,
+              "large_tokens": 1003,
+              "lexical_exact": 6,
+              "lost": 1396,
+              "official_only": 0,
+              "output_tokens": 5465,
+              "reference_tokens": 6686,
+              "retained": 6691,
+              "unicode_only": 0,
+              "warnings": 37
+            },
+            "routed": {
+              "absent_type": 0,
+              "copied": 44,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 44,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 44,
+              "lost": 0,
+              "official_only": 0,
+              "output_tokens": 6686,
+              "reference_tokens": 6686,
+              "retained": 6691,
+              "unicode_only": 0,
+              "warnings": 0
+            }
+          },
+          "n": 44,
+          "overrides": 44,
+          "paired": {
+            "routed_vs_c4": {
+              "gains": 15,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 10
+            },
+            "routed_vs_direct": {
+              "gains": 44,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 37
+            }
+          }
+        },
+        "overrides": 44,
+        "paired": {
+          "routed_vs_c4": {
+            "gains": 36,
+            "regressions": 11,
+            "regressions_with_loss": 8,
+            "warnings_added": 9,
+            "warnings_resolved": 22
+          },
+          "routed_vs_direct": {
+            "gains": 44,
+            "regressions": 0,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 37
+          }
+        }
+      },
+      "edit": {
+        "bucket": {
+          "200_499": {
+            "keep_decisions": 10,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 147,
+                "warnings": 9
+              },
+              "direct": {
+                "exact": 17,
+                "lost": 1140,
+                "warnings": 12
+              },
+              "routed": {
+                "exact": 11,
+                "lost": 865,
+                "warnings": 11
+              }
+            },
+            "n": 40,
+            "overrides": 8,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 7,
+                "regressions": 3,
+                "regressions_with_loss": 1,
+                "warnings_added": 8,
+                "warnings_resolved": 6
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 6,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "500_plus": {
+            "keep_decisions": 9,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 86,
+                "warnings": 5
+              },
+              "direct": {
+                "exact": 7,
+                "lost": 854,
+                "warnings": 10
+              },
+              "routed": {
+                "exact": 7,
+                "lost": 848,
+                "warnings": 8
+              }
+            },
+            "n": 30,
+            "overrides": 5,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 5,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 5,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              }
+            }
+          },
+          "50_199": {
+            "keep_decisions": 7,
+            "models": {
+              "c4": {
+                "exact": 8,
+                "lost": 71,
+                "warnings": 12
+              },
+              "direct": {
+                "exact": 14,
+                "lost": 270,
+                "warnings": 13
+              },
+              "routed": {
+                "exact": 14,
+                "lost": 228,
+                "warnings": 11
+              }
+            },
+            "n": 40,
+            "overrides": 5,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 8,
+                "regressions": 2,
+                "regressions_with_loss": 1,
+                "warnings_added": 6,
+                "warnings_resolved": 7
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              }
+            }
+          },
+          "under_50": {
+            "keep_decisions": 10,
+            "models": {
+              "c4": {
+                "exact": 30,
+                "lost": 11,
+                "warnings": 9
+              },
+              "direct": {
+                "exact": 38,
+                "lost": 53,
+                "warnings": 22
+              },
+              "routed": {
+                "exact": 34,
+                "lost": 49,
+                "warnings": 20
+              }
+            },
+            "n": 80,
+            "overrides": 8,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 10,
+                "regressions": 6,
+                "regressions_with_loss": 2,
+                "warnings_added": 14,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 4,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              }
+            }
+          }
+        },
+        "categories": {
+          "clarification": {
+            "keep_decisions": 4,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 13,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 4,
+                "lost": 7,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 4,
+                "lost": 4,
+                "warnings": 3
+              }
+            },
+            "n": 14,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 3,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "disfluency_artifact": {
+            "keep_decisions": 5,
+            "models": {
+              "c4": {
+                "exact": 9,
+                "lost": 2,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 1245,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 10,
+                "lost": 970,
+                "warnings": 3
+              }
+            },
+            "n": 18,
+            "overrides": 3,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 2,
+                "regressions_with_loss": 1,
+                "warnings_added": 3,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 2,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "format_intent": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 36,
+                "warnings": 5
+              },
+              "direct": {
+                "exact": 3,
+                "lost": 16,
+                "warnings": 8
+              },
+              "routed": {
+                "exact": 3,
+                "lost": 16,
+                "warnings": 8
+              }
+            },
+            "n": 22,
+            "overrides": 3,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 6,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "hallucination_loop": {
+            "keep_decisions": 2,
+            "models": {
+              "c4": {
+                "exact": 3,
+                "lost": 33,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 3,
+                "lost": 16,
+                "warnings": 2
+              },
+              "routed": {
+                "exact": 2,
+                "lost": 16,
+                "warnings": 2
+              }
+            },
+            "n": 7,
+            "overrides": 2,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 3,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "language_preserved": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 0,
+                "lost": 4,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 0,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 0,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 1,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "retraction": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 17,
+                "lost": 130,
+                "warnings": 13
+              },
+              "direct": {
+                "exact": 21,
+                "lost": 56,
+                "warnings": 13
+              },
+              "routed": {
+                "exact": 20,
+                "lost": 56,
+                "warnings": 13
+              }
+            },
+            "n": 41,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 4,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 5,
+                "warnings_resolved": 5
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "speaker_grammar": {
+            "keep_decisions": 8,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 2,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 8,
+                "lost": 272,
+                "warnings": 3
+              },
+              "routed": {
+                "exact": 6,
+                "lost": 269,
+                "warnings": 2
+              }
+            },
+            "n": 17,
+            "overrides": 6,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 4,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 2,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "spoken_command": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 38,
+                "warnings": 4
+              },
+              "direct": {
+                "exact": 8,
+                "lost": 109,
+                "warnings": 9
+              },
+              "routed": {
+                "exact": 8,
+                "lost": 109,
+                "warnings": 9
+              }
+            },
+            "n": 24,
+            "overrides": 1,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 6,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 6,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "spoken_symbol": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 7,
+                "lost": 33,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 7,
+                "lost": 280,
+                "warnings": 3
+              },
+              "routed": {
+                "exact": 6,
+                "lost": 243,
+                "warnings": 2
+              }
+            },
+            "n": 15,
+            "overrides": 3,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 2,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "truncated_input": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 0,
+                "lost": 22,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 0,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 0,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 1,
+            "overrides": 0,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "wrong_word_right_transcription": {
+            "keep_decisions": 9,
+            "models": {
+              "c4": {
+                "exact": 3,
+                "lost": 2,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 10,
+                "lost": 316,
+                "warnings": 11
+              },
+              "routed": {
+                "exact": 7,
+                "lost": 307,
+                "warnings": 8
+              }
+            },
+            "n": 30,
+            "overrides": 6,
+            "paired": {
+              "routed_vs_c4": {
+                "gains": 6,
+                "regressions": 2,
+                "regressions_with_loss": 0,
+                "warnings_added": 6,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 3,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              }
+            }
+          }
+        },
+        "keep_decisions": 36,
+        "models": {
+          "c4": {
+            "absent_type": 28,
+            "copied": 63,
+            "count_only": 7,
+            "digit_loss": 0,
+            "exact": 47,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 67,
+            "lost": 315,
+            "official_only": 0,
+            "output_tokens": 31433,
+            "reference_tokens": 31473,
+            "retained": 31291,
+            "unicode_only": 0,
+            "warnings": 35
+          },
+          "direct": {
+            "absent_type": 51,
+            "copied": 11,
+            "count_only": 5,
+            "digit_loss": 0,
+            "exact": 76,
+            "large": 7,
+            "large_suffix": 5,
+            "large_suffix_tokens": 1625,
+            "large_tokens": 1994,
+            "lexical_exact": 96,
+            "lost": 2317,
+            "official_only": 1,
+            "output_tokens": 29322,
+            "reference_tokens": 31473,
+            "retained": 31291,
+            "unicode_only": 0,
+            "warnings": 57
+          },
+          "routed": {
+            "absent_type": 44,
+            "copied": 37,
+            "count_only": 5,
+            "digit_loss": 0,
+            "exact": 66,
+            "large": 6,
+            "large_suffix": 4,
+            "large_suffix_tokens": 1350,
+            "large_tokens": 1719,
+            "lexical_exact": 85,
+            "lost": 1990,
+            "official_only": 1,
+            "output_tokens": 29711,
+            "reference_tokens": 31473,
+            "retained": 31291,
+            "unicode_only": 0,
+            "warnings": 50
+          }
+        },
+        "n": 190,
+        "overridden_rows": {
+          "keep_decisions": 26,
+          "models": {
+            "c4": {
+              "absent_type": 3,
+              "copied": 13,
+              "count_only": 1,
+              "digit_loss": 0,
+              "exact": 6,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 7,
+              "lost": 54,
+              "official_only": 0,
+              "output_tokens": 5624,
+              "reference_tokens": 5656,
+              "retained": 5637,
+              "unicode_only": 0,
+              "warnings": 4
+            },
+            "direct": {
+              "absent_type": 7,
+              "copied": 0,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 10,
+              "large": 1,
+              "large_suffix": 1,
+              "large_suffix_tokens": 275,
+              "large_tokens": 275,
+              "lexical_exact": 12,
+              "lost": 327,
+              "official_only": 0,
+              "output_tokens": 5353,
+              "reference_tokens": 5656,
+              "retained": 5637,
+              "unicode_only": 0,
+              "warnings": 7
+            },
+            "routed": {
+              "absent_type": 0,
+              "copied": 26,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 0,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 1,
+              "lost": 0,
+              "official_only": 0,
+              "output_tokens": 5742,
+              "reference_tokens": 5656,
+              "retained": 5637,
+              "unicode_only": 0,
+              "warnings": 0
+            }
+          },
+          "n": 26,
+          "overrides": 26,
+          "paired": {
+            "routed_vs_c4": {
+              "gains": 0,
+              "regressions": 6,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 4
+            },
+            "routed_vs_direct": {
+              "gains": 0,
+              "regressions": 10,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 7
+            }
+          }
+        },
+        "overrides": 26,
+        "paired": {
+          "routed_vs_c4": {
+            "gains": 30,
+            "regressions": 11,
+            "regressions_with_loss": 4,
+            "warnings_added": 33,
+            "warnings_resolved": 18
+          },
+          "routed_vs_direct": {
+            "gains": 0,
+            "regressions": 10,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 7
+          }
+        }
+      }
+    }
+  },
+  "severity": "at least 20 retained tokens absent and at least half of all retained multiplicities",
+  "sha256": {
+    "dc": "cc478d515b2bea448f1e57d7efd4bf08196002384d238dbad225865ddc627cc4",
+    "dc_c4": "e149b1290f57c0703e0915fec274116ddcfdf7369c64a065af4af6aee04958e8",
+    "dc_extended": "f34e7e8411cd1416f889a9e6c615d1c3a79db5c1557faf68d64b6f6d8142016e",
+    "dc_input": "b578b8baf0bee73598446628de66a1bf4b7d4dd428ab2f64e244baac07ef0a89",
+    "transfer": "b14cff76e298b5b47043848c2015269f7cab011161ce428dafa543f667df9021",
+    "transfer_c4": "ea62269564c29608938b205f75b3d44bd4a824af5e4e592b2680f8aba4fd4409",
+    "transfer_drop": "b4c53178d095f000bb86130f76e2bf453b0892282d44ce28db1bc5980112eccd",
+    "transfer_extended": "dc86242c6ff418a3b875a93b50bdf1954b57acd2408400c240b2ae2cf68b2b02",
+    "transfer_input": "79f1ca371ac68efe477e7b690fd3672b74634b0fffdd4f036fd2806f2c2c9643",
+    "transfer_scorer": "12e52213e9cfcd8c115f0f891230792da9e16cb56887939d23c8b0798d76a24a"
+  },
+  "transfer": {
+    "models": {
+      "c4": {
+        "absent_type": 14,
+        "anchor_failure": 21,
+        "copied": 69,
+        "count_only": 1,
+        "digit_loss": 0,
+        "exact": 120,
+        "large": 0,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 0,
+        "lexical_exact": 121,
+        "lost": 29,
+        "missing_anchor": 11,
+        "official_only": 0,
+        "output_tokens": 1296,
+        "reference_tokens": 1273,
+        "retained": 1270,
+        "stale": 8,
+        "unicode_only": 0,
+        "warned_and_failed": 13,
+        "warned_and_missing": 11,
+        "warnings": 15
+      },
+      "direct": {
+        "absent_type": 16,
+        "anchor_failure": 17,
+        "copied": 67,
+        "count_only": 2,
+        "digit_loss": 0,
+        "exact": 123,
+        "large": 0,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 0,
+        "lexical_exact": 124,
+        "lost": 37,
+        "missing_anchor": 13,
+        "official_only": 0,
+        "output_tokens": 1264,
+        "reference_tokens": 1273,
+        "retained": 1270,
+        "stale": 4,
+        "unicode_only": 0,
+        "warned_and_failed": 16,
+        "warned_and_missing": 13,
+        "warnings": 18
+      },
+      "drop": {
+        "absent_type": 13,
+        "anchor_failure": 18,
+        "copied": 71,
+        "count_only": 1,
+        "digit_loss": 0,
+        "exact": 124,
+        "large": 0,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 0,
+        "lexical_exact": 125,
+        "lost": 34,
+        "missing_anchor": 13,
+        "official_only": 0,
+        "output_tokens": 1280,
+        "reference_tokens": 1273,
+        "retained": 1270,
+        "stale": 7,
+        "unicode_only": 0,
+        "warned_and_failed": 14,
+        "warned_and_missing": 13,
+        "warnings": 14
+      },
+      "drop_direct": {
+        "absent_type": 15,
+        "anchor_failure": 22,
+        "copied": 65,
+        "count_only": 3,
+        "digit_loss": 0,
+        "exact": 120,
+        "large": 0,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 0,
+        "lexical_exact": 121,
+        "lost": 41,
+        "missing_anchor": 15,
+        "official_only": 0,
+        "output_tokens": 1273,
+        "reference_tokens": 1273,
+        "retained": 1270,
+        "stale": 6,
+        "unicode_only": 0,
+        "warned_and_failed": 18,
+        "warned_and_missing": 15,
+        "warnings": 18
+      },
+      "routed": {
+        "absent_type": 13,
+        "anchor_failure": 16,
+        "copied": 74,
+        "count_only": 1,
+        "digit_loss": 0,
+        "exact": 124,
+        "large": 0,
+        "large_suffix": 0,
+        "large_suffix_tokens": 0,
+        "large_tokens": 0,
+        "lexical_exact": 125,
+        "lost": 29,
+        "missing_anchor": 10,
+        "official_only": 0,
+        "output_tokens": 1272,
+        "reference_tokens": 1273,
+        "retained": 1270,
+        "stale": 7,
+        "unicode_only": 0,
+        "warned_and_failed": 12,
+        "warned_and_missing": 10,
+        "warnings": 14
+      }
+    },
+    "n": 144,
+    "routed_by_category": {
+      "hedge": {
+        "anchor_failure": 2,
+        "stale": 1,
+        "warned_and_missing": 1,
+        "warnings": 1
+      },
+      "quantity": {
+        "anchor_failure": 3,
+        "stale": 0,
+        "warned_and_missing": 3,
+        "warnings": 3
+      },
+      "replacement": {
+        "anchor_failure": 0,
+        "stale": 0,
+        "warned_and_missing": 0,
+        "warnings": 0
+      },
+      "restart": {
+        "anchor_failure": 4,
+        "stale": 3,
+        "warned_and_missing": 0,
+        "warnings": 3
+      },
+      "scope": {
+        "anchor_failure": 7,
+        "stale": 3,
+        "warned_and_missing": 6,
+        "warnings": 7
+      },
+      "time": {
+        "anchor_failure": 0,
+        "stale": 0,
+        "warned_and_missing": 0,
+        "warnings": 0
+      }
+    },
+    "tail": {
+      "c4": {
+        "loss_per_1000_retained": 22.834645669291337,
+        "median_given_warning": 1,
+        "sensitivity": {
+          "25": 0,
+          "50": 0,
+          "75": 0
+        },
+        "top_five_tokens": 17,
+        "worst": 7
+      },
+      "direct": {
+        "loss_per_1000_retained": 29.133858267716537,
+        "median_given_warning": 1.5,
+        "sensitivity": {
+          "25": 0,
+          "50": 0,
+          "75": 0
+        },
+        "top_five_tokens": 20,
+        "worst": 6
+      },
+      "drop": {
+        "loss_per_1000_retained": 26.771653543307085,
+        "median_given_warning": 2.0,
+        "sensitivity": {
+          "25": 0,
+          "50": 0,
+          "75": 0
+        },
+        "top_five_tokens": 22,
+        "worst": 6
+      },
+      "drop_direct": {
+        "loss_per_1000_retained": 32.28346456692913,
+        "median_given_warning": 1.5,
+        "sensitivity": {
+          "25": 0,
+          "50": 0,
+          "75": 0
+        },
+        "top_five_tokens": 23,
+        "worst": 6
+      },
+      "routed": {
+        "loss_per_1000_retained": 22.834645669291337,
+        "median_given_warning": 1.5,
+        "sensitivity": {
+          "25": 0,
+          "50": 0,
+          "75": 0
+        },
+        "top_five_tokens": 18,
+        "worst": 6
+      }
+    },
+    "tracks": {
+      "clean": {
+        "categories": {
+          "hedge": {
+            "keep_decisions": 11,
+            "models": {
+              "c4": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 11,
+                "lost": 4,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 10,
+                "lost": 5,
+                "warnings": 2
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "quantity": {
+            "keep_decisions": 11,
+            "models": {
+              "c4": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "replacement": {
+            "keep_decisions": 12,
+            "models": {
+              "c4": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop_direct": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "restart": {
+            "keep_decisions": 11,
+            "models": {
+              "c4": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 10,
+                "lost": 2,
+                "warnings": 2
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 8,
+                "lost": 3,
+                "warnings": 3
+              },
+              "routed": {
+                "exact": 11,
+                "lost": 1,
+                "warnings": 1
+              }
+            },
+            "n": 12,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "scope": {
+            "keep_decisions": 12,
+            "models": {
+              "c4": {
+                "exact": 9,
+                "lost": 7,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 11,
+                "lost": 2,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "time": {
+            "keep_decisions": 12,
+            "models": {
+              "c4": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 11,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 3,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 11,
+                "lost": 3,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          }
+        },
+        "keep_decisions": 69,
+        "language": {
+          "en": {
+            "keep_decisions": 24,
+            "models": {
+              "c4": {
+                "exact": 23,
+                "lost": 2,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 24,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop": {
+                "exact": 24,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop_direct": {
+                "exact": 23,
+                "lost": 1,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 24,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 24,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "mix": {
+            "keep_decisions": 21,
+            "models": {
+              "c4": {
+                "exact": 21,
+                "lost": 6,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 19,
+                "lost": 10,
+                "warnings": 5
+              },
+              "drop": {
+                "exact": 20,
+                "lost": 8,
+                "warnings": 4
+              },
+              "drop_direct": {
+                "exact": 18,
+                "lost": 12,
+                "warnings": 5
+              },
+              "routed": {
+                "exact": 22,
+                "lost": 3,
+                "warnings": 2
+              }
+            },
+            "n": 24,
+            "overrides": 3,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 3,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 3
+              },
+              "routed_vs_drop": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              }
+            }
+          },
+          "pt": {
+            "keep_decisions": 24,
+            "models": {
+              "c4": {
+                "exact": 22,
+                "lost": 2,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 23,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 23,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 22,
+                "lost": 2,
+                "warnings": 2
+              },
+              "routed": {
+                "exact": 24,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 24,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          }
+        },
+        "models": {
+          "c4": {
+            "absent_type": 4,
+            "anchor_failure": 5,
+            "copied": 66,
+            "count_only": 1,
+            "digit_loss": 0,
+            "exact": 66,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 66,
+            "lost": 10,
+            "missing_anchor": 3,
+            "official_only": 0,
+            "output_tokens": 668,
+            "reference_tokens": 674,
+            "retained": 674,
+            "stale": 0,
+            "unicode_only": 0,
+            "warned_and_failed": 4,
+            "warned_and_missing": 3,
+            "warnings": 5
+          },
+          "direct": {
+            "absent_type": 4,
+            "anchor_failure": 6,
+            "copied": 66,
+            "count_only": 2,
+            "digit_loss": 0,
+            "exact": 66,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 66,
+            "lost": 11,
+            "missing_anchor": 4,
+            "official_only": 0,
+            "output_tokens": 675,
+            "reference_tokens": 674,
+            "retained": 674,
+            "stale": 0,
+            "unicode_only": 0,
+            "warned_and_failed": 6,
+            "warned_and_missing": 4,
+            "warnings": 6
+          },
+          "drop": {
+            "absent_type": 4,
+            "anchor_failure": 5,
+            "copied": 67,
+            "count_only": 1,
+            "digit_loss": 0,
+            "exact": 67,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 67,
+            "lost": 9,
+            "missing_anchor": 4,
+            "official_only": 0,
+            "output_tokens": 676,
+            "reference_tokens": 674,
+            "retained": 674,
+            "stale": 0,
+            "unicode_only": 0,
+            "warned_and_failed": 5,
+            "warned_and_missing": 4,
+            "warnings": 5
+          },
+          "drop_direct": {
+            "absent_type": 5,
+            "anchor_failure": 9,
+            "copied": 63,
+            "count_only": 3,
+            "digit_loss": 0,
+            "exact": 63,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 63,
+            "lost": 15,
+            "missing_anchor": 5,
+            "official_only": 0,
+            "output_tokens": 675,
+            "reference_tokens": 674,
+            "retained": 674,
+            "stale": 0,
+            "unicode_only": 0,
+            "warned_and_failed": 8,
+            "warned_and_missing": 5,
+            "warnings": 8
+          },
+          "routed": {
+            "absent_type": 1,
+            "anchor_failure": 2,
+            "copied": 70,
+            "count_only": 1,
+            "digit_loss": 0,
+            "exact": 70,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 70,
+            "lost": 3,
+            "missing_anchor": 1,
+            "official_only": 0,
+            "output_tokens": 676,
+            "reference_tokens": 674,
+            "retained": 674,
+            "stale": 0,
+            "unicode_only": 0,
+            "warned_and_failed": 2,
+            "warned_and_missing": 1,
+            "warnings": 2
+          }
+        },
+        "n": 72,
+        "overridden_rows": {
+          "keep_decisions": 4,
+          "models": {
+            "c4": {
+              "absent_type": 1,
+              "anchor_failure": 2,
+              "copied": 2,
+              "count_only": 1,
+              "digit_loss": 0,
+              "exact": 2,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 2,
+              "lost": 3,
+              "missing_anchor": 1,
+              "official_only": 0,
+              "output_tokens": 37,
+              "reference_tokens": 39,
+              "retained": 39,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 2,
+              "warned_and_missing": 1,
+              "warnings": 2
+            },
+            "direct": {
+              "absent_type": 3,
+              "anchor_failure": 4,
+              "copied": 0,
+              "count_only": 1,
+              "digit_loss": 0,
+              "exact": 0,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 0,
+              "lost": 8,
+              "missing_anchor": 3,
+              "official_only": 0,
+              "output_tokens": 38,
+              "reference_tokens": 39,
+              "retained": 39,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 4,
+              "warned_and_missing": 3,
+              "warnings": 4
+            },
+            "drop": {
+              "absent_type": 2,
+              "anchor_failure": 2,
+              "copied": 2,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 2,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 2,
+              "lost": 5,
+              "missing_anchor": 2,
+              "official_only": 0,
+              "output_tokens": 39,
+              "reference_tokens": 39,
+              "retained": 39,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 2,
+              "warned_and_missing": 2,
+              "warnings": 2
+            },
+            "drop_direct": {
+              "absent_type": 3,
+              "anchor_failure": 4,
+              "copied": 0,
+              "count_only": 1,
+              "digit_loss": 0,
+              "exact": 0,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 0,
+              "lost": 10,
+              "missing_anchor": 3,
+              "official_only": 0,
+              "output_tokens": 38,
+              "reference_tokens": 39,
+              "retained": 39,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 4,
+              "warned_and_missing": 3,
+              "warnings": 4
+            },
+            "routed": {
+              "absent_type": 0,
+              "anchor_failure": 0,
+              "copied": 4,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 4,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 4,
+              "lost": 0,
+              "missing_anchor": 0,
+              "official_only": 0,
+              "output_tokens": 39,
+              "reference_tokens": 39,
+              "retained": 39,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 0,
+              "warned_and_missing": 0,
+              "warnings": 0
+            }
+          },
+          "n": 4,
+          "overrides": 4,
+          "paired": {
+            "direct_vs_drop_direct": {
+              "gains": 0,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 0
+            },
+            "routed_vs_c4": {
+              "gains": 2,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 2
+            },
+            "routed_vs_direct": {
+              "gains": 4,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 4
+            },
+            "routed_vs_drop": {
+              "gains": 2,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 2
+            }
+          }
+        },
+        "overrides": 4,
+        "paired": {
+          "direct_vs_drop_direct": {
+            "gains": 3,
+            "regressions": 0,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 2
+          },
+          "routed_vs_c4": {
+            "gains": 6,
+            "regressions": 2,
+            "regressions_with_loss": 2,
+            "warnings_added": 2,
+            "warnings_resolved": 5
+          },
+          "routed_vs_direct": {
+            "gains": 4,
+            "regressions": 0,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 4
+          },
+          "routed_vs_drop": {
+            "gains": 3,
+            "regressions": 0,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 3
+          }
+        }
+      },
+      "edit": {
+        "categories": {
+          "hedge": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 9,
+                "lost": 2,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "quantity": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 10,
+                "lost": 3,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 10,
+                "lost": 4,
+                "warnings": 2
+              },
+              "drop": {
+                "exact": 10,
+                "lost": 4,
+                "warnings": 2
+              },
+              "drop_direct": {
+                "exact": 10,
+                "lost": 4,
+                "warnings": 2
+              },
+              "routed": {
+                "exact": 10,
+                "lost": 4,
+                "warnings": 2
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 1,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "replacement": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop_direct": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "restart": {
+            "keep_decisions": 3,
+            "models": {
+              "c4": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 9,
+                "lost": 2,
+                "warnings": 2
+              },
+              "drop": {
+                "exact": 10,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop_direct": {
+                "exact": 10,
+                "lost": 1,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 6,
+                "lost": 2,
+                "warnings": 2
+              }
+            },
+            "n": 12,
+            "overrides": 3,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 0,
+                "regressions": 6,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 3,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 4,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "scope": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 2,
+                "lost": 13,
+                "warnings": 5
+              },
+              "direct": {
+                "exact": 4,
+                "lost": 19,
+                "warnings": 7
+              },
+              "drop": {
+                "exact": 4,
+                "lost": 15,
+                "warnings": 5
+              },
+              "drop_direct": {
+                "exact": 4,
+                "lost": 15,
+                "warnings": 5
+              },
+              "routed": {
+                "exact": 4,
+                "lost": 19,
+                "warnings": 7
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 2,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 4,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "time": {
+            "keep_decisions": 0,
+            "models": {
+              "c4": {
+                "exact": 11,
+                "lost": 0,
+                "warnings": 0
+              },
+              "direct": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              },
+              "drop": {
+                "exact": 11,
+                "lost": 5,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 11,
+                "lost": 5,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 12,
+                "lost": 0,
+                "warnings": 0
+              }
+            },
+            "n": 12,
+            "overrides": 0,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 1,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              }
+            }
+          }
+        },
+        "keep_decisions": 3,
+        "language": {
+          "en": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 21,
+                "lost": 3,
+                "warnings": 2
+              },
+              "direct": {
+                "exact": 22,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop": {
+                "exact": 22,
+                "lost": 1,
+                "warnings": 1
+              },
+              "drop_direct": {
+                "exact": 22,
+                "lost": 1,
+                "warnings": 1
+              },
+              "routed": {
+                "exact": 21,
+                "lost": 1,
+                "warnings": 1
+              }
+            },
+            "n": 24,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 0,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 1,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 1
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              }
+            }
+          },
+          "mix": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 17,
+                "lost": 13,
+                "warnings": 5
+              },
+              "direct": {
+                "exact": 18,
+                "lost": 7,
+                "warnings": 5
+              },
+              "drop": {
+                "exact": 17,
+                "lost": 9,
+                "warnings": 4
+              },
+              "drop_direct": {
+                "exact": 17,
+                "lost": 10,
+                "warnings": 5
+              },
+              "routed": {
+                "exact": 17,
+                "lost": 7,
+                "warnings": 5
+              }
+            },
+            "n": 24,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 3,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 2
+              },
+              "routed_vs_c4": {
+                "gains": 3,
+                "regressions": 3,
+                "regressions_with_loss": 1,
+                "warnings_added": 3,
+                "warnings_resolved": 3
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 2,
+                "regressions": 2,
+                "regressions_with_loss": 2,
+                "warnings_added": 2,
+                "warnings_resolved": 1
+              }
+            }
+          },
+          "pt": {
+            "keep_decisions": 1,
+            "models": {
+              "c4": {
+                "exact": 16,
+                "lost": 3,
+                "warnings": 3
+              },
+              "direct": {
+                "exact": 17,
+                "lost": 18,
+                "warnings": 6
+              },
+              "drop": {
+                "exact": 18,
+                "lost": 15,
+                "warnings": 4
+              },
+              "drop_direct": {
+                "exact": 18,
+                "lost": 15,
+                "warnings": 4
+              },
+              "routed": {
+                "exact": 16,
+                "lost": 18,
+                "warnings": 6
+              }
+            },
+            "n": 24,
+            "overrides": 1,
+            "paired": {
+              "direct_vs_drop_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              },
+              "routed_vs_c4": {
+                "gains": 4,
+                "regressions": 4,
+                "regressions_with_loss": 3,
+                "warnings_added": 5,
+                "warnings_resolved": 2
+              },
+              "routed_vs_direct": {
+                "gains": 0,
+                "regressions": 1,
+                "regressions_with_loss": 0,
+                "warnings_added": 0,
+                "warnings_resolved": 0
+              },
+              "routed_vs_drop": {
+                "gains": 0,
+                "regressions": 2,
+                "regressions_with_loss": 1,
+                "warnings_added": 2,
+                "warnings_resolved": 0
+              }
+            }
+          }
+        },
+        "models": {
+          "c4": {
+            "absent_type": 10,
+            "anchor_failure": 16,
+            "copied": 3,
+            "count_only": 0,
+            "digit_loss": 0,
+            "exact": 54,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 55,
+            "lost": 19,
+            "missing_anchor": 8,
+            "official_only": 0,
+            "output_tokens": 628,
+            "reference_tokens": 599,
+            "retained": 596,
+            "stale": 8,
+            "unicode_only": 0,
+            "warned_and_failed": 9,
+            "warned_and_missing": 8,
+            "warnings": 10
+          },
+          "direct": {
+            "absent_type": 12,
+            "anchor_failure": 11,
+            "copied": 1,
+            "count_only": 0,
+            "digit_loss": 0,
+            "exact": 57,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 58,
+            "lost": 26,
+            "missing_anchor": 9,
+            "official_only": 0,
+            "output_tokens": 589,
+            "reference_tokens": 599,
+            "retained": 596,
+            "stale": 4,
+            "unicode_only": 0,
+            "warned_and_failed": 10,
+            "warned_and_missing": 9,
+            "warnings": 12
+          },
+          "drop": {
+            "absent_type": 9,
+            "anchor_failure": 13,
+            "copied": 4,
+            "count_only": 0,
+            "digit_loss": 0,
+            "exact": 57,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 58,
+            "lost": 25,
+            "missing_anchor": 9,
+            "official_only": 0,
+            "output_tokens": 604,
+            "reference_tokens": 599,
+            "retained": 596,
+            "stale": 7,
+            "unicode_only": 0,
+            "warned_and_failed": 9,
+            "warned_and_missing": 9,
+            "warnings": 9
+          },
+          "drop_direct": {
+            "absent_type": 10,
+            "anchor_failure": 13,
+            "copied": 2,
+            "count_only": 0,
+            "digit_loss": 0,
+            "exact": 57,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 58,
+            "lost": 26,
+            "missing_anchor": 10,
+            "official_only": 0,
+            "output_tokens": 598,
+            "reference_tokens": 599,
+            "retained": 596,
+            "stale": 6,
+            "unicode_only": 0,
+            "warned_and_failed": 10,
+            "warned_and_missing": 10,
+            "warnings": 10
+          },
+          "routed": {
+            "absent_type": 12,
+            "anchor_failure": 14,
+            "copied": 4,
+            "count_only": 0,
+            "digit_loss": 0,
+            "exact": 54,
+            "large": 0,
+            "large_suffix": 0,
+            "large_suffix_tokens": 0,
+            "large_tokens": 0,
+            "lexical_exact": 55,
+            "lost": 26,
+            "missing_anchor": 9,
+            "official_only": 0,
+            "output_tokens": 596,
+            "reference_tokens": 599,
+            "retained": 596,
+            "stale": 7,
+            "unicode_only": 0,
+            "warned_and_failed": 10,
+            "warned_and_missing": 9,
+            "warnings": 12
+          }
+        },
+        "n": 72,
+        "overridden_rows": {
+          "keep_decisions": 3,
+          "models": {
+            "c4": {
+              "absent_type": 0,
+              "anchor_failure": 0,
+              "copied": 0,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 3,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 3,
+              "lost": 0,
+              "missing_anchor": 0,
+              "official_only": 0,
+              "output_tokens": 23,
+              "reference_tokens": 23,
+              "retained": 23,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 0,
+              "warned_and_missing": 0,
+              "warnings": 0
+            },
+            "direct": {
+              "absent_type": 0,
+              "anchor_failure": 0,
+              "copied": 0,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 3,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 3,
+              "lost": 0,
+              "missing_anchor": 0,
+              "official_only": 0,
+              "output_tokens": 23,
+              "reference_tokens": 23,
+              "retained": 23,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 0,
+              "warned_and_missing": 0,
+              "warnings": 0
+            },
+            "drop": {
+              "absent_type": 0,
+              "anchor_failure": 1,
+              "copied": 1,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 2,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 2,
+              "lost": 0,
+              "missing_anchor": 0,
+              "official_only": 0,
+              "output_tokens": 26,
+              "reference_tokens": 23,
+              "retained": 23,
+              "stale": 1,
+              "unicode_only": 0,
+              "warned_and_failed": 0,
+              "warned_and_missing": 0,
+              "warnings": 0
+            },
+            "drop_direct": {
+              "absent_type": 1,
+              "anchor_failure": 1,
+              "copied": 0,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 2,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 2,
+              "lost": 1,
+              "missing_anchor": 1,
+              "official_only": 0,
+              "output_tokens": 23,
+              "reference_tokens": 23,
+              "retained": 23,
+              "stale": 0,
+              "unicode_only": 0,
+              "warned_and_failed": 1,
+              "warned_and_missing": 1,
+              "warnings": 1
+            },
+            "routed": {
+              "absent_type": 0,
+              "anchor_failure": 3,
+              "copied": 3,
+              "count_only": 0,
+              "digit_loss": 0,
+              "exact": 0,
+              "large": 0,
+              "large_suffix": 0,
+              "large_suffix_tokens": 0,
+              "large_tokens": 0,
+              "lexical_exact": 0,
+              "lost": 0,
+              "missing_anchor": 0,
+              "official_only": 0,
+              "output_tokens": 30,
+              "reference_tokens": 23,
+              "retained": 23,
+              "stale": 3,
+              "unicode_only": 0,
+              "warned_and_failed": 0,
+              "warned_and_missing": 0,
+              "warnings": 0
+            }
+          },
+          "n": 3,
+          "overrides": 3,
+          "paired": {
+            "direct_vs_drop_direct": {
+              "gains": 1,
+              "regressions": 0,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 1
+            },
+            "routed_vs_c4": {
+              "gains": 0,
+              "regressions": 3,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 0
+            },
+            "routed_vs_direct": {
+              "gains": 0,
+              "regressions": 3,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 0
+            },
+            "routed_vs_drop": {
+              "gains": 0,
+              "regressions": 2,
+              "regressions_with_loss": 0,
+              "warnings_added": 0,
+              "warnings_resolved": 0
+            }
+          }
+        },
+        "overrides": 3,
+        "paired": {
+          "direct_vs_drop_direct": {
+            "gains": 3,
+            "regressions": 3,
+            "regressions_with_loss": 3,
+            "warnings_added": 4,
+            "warnings_resolved": 2
+          },
+          "routed_vs_c4": {
+            "gains": 8,
+            "regressions": 8,
+            "regressions_with_loss": 4,
+            "warnings_added": 8,
+            "warnings_resolved": 6
+          },
+          "routed_vs_direct": {
+            "gains": 0,
+            "regressions": 3,
+            "regressions_with_loss": 0,
+            "warnings_added": 0,
+            "warnings_resolved": 0
+          },
+          "routed_vs_drop": {
+            "gains": 2,
+            "regressions": 5,
+            "regressions_with_loss": 3,
+            "warnings_added": 4,
+            "warnings_resolved": 1
+          }
+        }
+      }
+    }
+  }
+}

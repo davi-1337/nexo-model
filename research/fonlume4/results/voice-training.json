@@ -1,0 +1,471 @@
+{
+  "clean": {
+    "best": {
+      "counts": {
+        "en_clean": {
+          "adapted": 25,
+          "base": 25,
+          "capped": 0,
+          "rows": 64,
+          "words": 1374
+        },
+        "en_noise": {
+          "adapted": 32,
+          "base": 32,
+          "capped": 0,
+          "rows": 64,
+          "words": 1374
+        },
+        "pt_clean": {
+          "adapted": 25,
+          "base": 25,
+          "capped": 0,
+          "rows": 64,
+          "words": 1435
+        },
+        "pt_noise": {
+          "adapted": 26,
+          "base": 27,
+          "capped": 0,
+          "rows": 64,
+          "words": 1435
+        }
+      },
+      "objective": 0.019256196460904096,
+      "replica": "cc2d42bbad54826544b684867895bcbe82ecc0642aee24c92905e3f402fa58a2",
+      "samples": 1364648444,
+      "sha256": "9ac89dac1cfebcf371c0707a04ee4709fd50ecf125fd71e76eccbe26901a0f34",
+      "step": 256
+    },
+    "hash": "6cd59cc83a9273efde5b74e8bc0f26c2da4b5fc9cb08c7d4b5a88ad7a9aac701",
+    "history": [
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 33,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 29,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 26,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.02013501108186378,
+        "replica": "d13ccaacc8fe9cf2c2cf330a77e8bd085857484fab9ac926a03142b050047309",
+        "samples": 353581524,
+        "sha256": "fc70f32f248ec7f84a70fdb913dd56d48b99f002ca815f73affc970b11724b9d",
+        "step": 64
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 33,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 26,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.019438146970365524,
+        "replica": "a170665f87155eff3f61ba5a122f4c0010018ba0ea794c5186a8b448aa763d94",
+        "samples": 682324222,
+        "sha256": "19c0812a34e77412c21e0a050d7d47943e71cab6ec2ab9682103db71797406ae",
+        "step": 128
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 32,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 26,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.019256196460904096,
+        "replica": "cc2d42bbad54826544b684867895bcbe82ecc0642aee24c92905e3f402fa58a2",
+        "samples": 1364648444,
+        "sha256": "9ac89dac1cfebcf371c0707a04ee4709fd50ecf125fd71e76eccbe26901a0f34",
+        "step": 256
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 32,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 26,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 26,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.019430412488778664,
+        "replica": "2d9fa0db1a9fff32dc2c76ad138acb8341ac5b22766c306b644348cd56596929",
+        "samples": 2046972666,
+        "sha256": "f4d5135f053c4a666c582e383da30e6336af221bf3e0e62596d03caf0de12b8b",
+        "step": 384
+      }
+    ],
+    "identity": {
+      "base": {
+        "config.json": "ef82fbeab78cb16d616784ca68a0b718c1fefde75bb22de1703fb7a9fa006a68",
+        "model.safetensors": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30",
+        "processor_config.json": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773",
+        "tokenizer.json": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+      },
+      "base_name": "CohereLabs/cohere-transcribe-2.0",
+      "batch": 4,
+      "cuda": "12.8",
+      "data": {
+        "dev.jsonl": "89f0c47f763f3922fa4b634f548d086602aac5b39f4b5656bad65bed3f181e85",
+        "train.jsonl": "55fc6546938aac76d67f62b7482b7db82b067ca50d1130df011169ebbd4c6910"
+      },
+      "dev_rows": 128,
+      "epochs": 3,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 1.5e-05,
+      "scripts": {
+        "fleurs.py": "73d842e6407c856b450c71c077cf0b3a42f092b532f94b074972301cbae2f81a",
+        "fleurs_s7.py": "3d02f027548959fb3eb0f007b5ef96e3de0f631c1401be9b065caa1fda2ce4e3",
+        "train.py": "74a96a06d8cb6a8cda8c7c78c2ab1c807f1a2af8d01949065c5ed19f70bccf7d",
+        "train_s5.py": "7af67512a3e8767e4bc7f11b37a29128bd0fed03ffd2e3383a49737b03813dc0",
+        "train_s6.py": "0a558b0ac7e49b9c74afb614c9477e6e0e84b47712e9ec17cf771d98cfe30a8e",
+        "train_s7.py": "55c57dfb6d73162574adfa27082c6f1630696b8fa53134ce0d9d7f292d538ece",
+        "voice_train.py": "ceaf8825e9e70c6d398e64d9c59b36b2f7c770d13ef0866fe5262a3be3d2ca59"
+      },
+      "seed": 4013,
+      "steps": 384,
+      "torch": "2.8.0+cu128",
+      "train_rows": 4096,
+      "train_samples": 682324222,
+      "trainable": 16777216,
+      "transformers": "5.27.1",
+      "views": [
+        "clean"
+      ]
+    },
+    "peak": 5227059712,
+    "seconds": 152.76664648018777,
+    "selected_files_verified": true,
+    "train_eval_seconds": 141.72901176661253
+  },
+  "voice": {
+    "best": {
+      "counts": {
+        "en_clean": {
+          "adapted": 25,
+          "base": 25,
+          "capped": 0,
+          "rows": 64,
+          "words": 1374
+        },
+        "en_noise": {
+          "adapted": 31,
+          "base": 32,
+          "capped": 0,
+          "rows": 64,
+          "words": 1374
+        },
+        "pt_clean": {
+          "adapted": 26,
+          "base": 25,
+          "capped": 0,
+          "rows": 64,
+          "words": 1435
+        },
+        "pt_noise": {
+          "adapted": 28,
+          "base": 27,
+          "capped": 0,
+          "rows": 64,
+          "words": 1435
+        }
+      },
+      "objective": 0.019596894035066367,
+      "replica": "d90b574274e2b95db7cc537dbd77068606129d889823f1f7af927c76d67a90ad",
+      "samples": 1364648444,
+      "sha256": "8f51e74b0abcf88cf5ad8870006fd79afd3a6825a4a7d96bd546c91b7f53d5fd",
+      "step": 256
+    },
+    "hash": "63f1f0a6122564f17a7c97e1bee19f57276223aa165988a12607270517210efd",
+    "history": [
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 32,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 28,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 28,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.020127276600276918,
+        "replica": "c79ec9ffe49ae56a1a1af00a9d5d05a14d34fe24c3e648cfe48f9c9418f696f9",
+        "samples": 353581524,
+        "sha256": "87957d615bfe670ffc35d3d621726c3b442f4f7bcf26dca6db8c333600787848",
+        "step": 64
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 32,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 28,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 28,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.020127276600276918,
+        "replica": "4fc093b07a79dd164566fa4c25426e543f9cd5aa9ed4a4c93027b8a0bcd4dd32",
+        "samples": 682324222,
+        "sha256": "f762e1bd84f9edab429582da0f91abd5e19c0d4ef9b95257c74a800c0c74fa8a",
+        "step": 128
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 31,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 26,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 28,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.019596894035066367,
+        "replica": "d90b574274e2b95db7cc537dbd77068606129d889823f1f7af927c76d67a90ad",
+        "samples": 1364648444,
+        "sha256": "8f51e74b0abcf88cf5ad8870006fd79afd3a6825a4a7d96bd546c91b7f53d5fd",
+        "step": 256
+      },
+      {
+        "counts": {
+          "en_clean": {
+            "adapted": 25,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "en_noise": {
+            "adapted": 32,
+            "base": 32,
+            "capped": 0,
+            "rows": 64,
+            "words": 1374
+          },
+          "pt_clean": {
+            "adapted": 28,
+            "base": 25,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          },
+          "pt_noise": {
+            "adapted": 28,
+            "base": 27,
+            "capped": 0,
+            "rows": 64,
+            "words": 1435
+          }
+        },
+        "objective": 0.020127276600276918,
+        "replica": "4c7c3badfd844172f744d83e6388e102b135bb80b9bc27f109cdf95b69e94557",
+        "samples": 2046972666,
+        "sha256": "cc2a0eb1869bcb0521e880bc191d811fe2bd0626703c78fe493e2ed8c9651fe0",
+        "step": 384
+      }
+    ],
+    "identity": {
+      "base": {
+        "config.json": "ef82fbeab78cb16d616784ca68a0b718c1fefde75bb22de1703fb7a9fa006a68",
+        "model.safetensors": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30",
+        "processor_config.json": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773",
+        "tokenizer.json": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+      },
+      "base_name": "CohereLabs/cohere-transcribe-2.0",
+      "batch": 4,
+      "cuda": "12.8",
+      "data": {
+        "dev.jsonl": "89f0c47f763f3922fa4b634f548d086602aac5b39f4b5656bad65bed3f181e85",
+        "train.jsonl": "55fc6546938aac76d67f62b7482b7db82b067ca50d1130df011169ebbd4c6910"
+      },
+      "dev_rows": 128,
+      "epochs": 3,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 1.5e-05,
+      "scripts": {
+        "fleurs.py": "73d842e6407c856b450c71c077cf0b3a42f092b532f94b074972301cbae2f81a",
+        "fleurs_s7.py": "3d02f027548959fb3eb0f007b5ef96e3de0f631c1401be9b065caa1fda2ce4e3",
+        "train.py": "74a96a06d8cb6a8cda8c7c78c2ab1c807f1a2af8d01949065c5ed19f70bccf7d",
+        "train_s5.py": "7af67512a3e8767e4bc7f11b37a29128bd0fed03ffd2e3383a49737b03813dc0",
+        "train_s6.py": "0a558b0ac7e49b9c74afb614c9477e6e0e84b47712e9ec17cf771d98cfe30a8e",
+        "train_s7.py": "55c57dfb6d73162574adfa27082c6f1630696b8fa53134ce0d9d7f292d538ece",
+        "voice_train.py": "ceaf8825e9e70c6d398e64d9c59b36b2f7c770d13ef0866fe5262a3be3d2ca59"
+      },
+      "seed": 4013,
+      "steps": 384,
+      "torch": "2.8.0+cu128",
+      "train_rows": 4096,
+      "train_samples": 682324222,
+      "trainable": 16777216,
+      "transformers": "5.27.1",
+      "views": [
+        "clean",
+        "white_10",
+        "smooth_16",
+        "white_22"
+      ]
+    },
+    "peak": 5227059712,
+    "seconds": 155.45902902632952,
+    "selected_files_verified": true,
+    "train_eval_seconds": 143.9406990390271
+  }
+}

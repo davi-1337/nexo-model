@@ -22,7 +22,7 @@ FILES = {
     "speech": {"model.safetensors", "config.json", "tokenizer.json", "processor_config.json"},
     "editor": {"model.safetensors", "config.json", "tokenizer.model"},
     "s8": {"adapter.safetensors"},
-    "c4": {"adapters.safetensors", "adapter_config.json", "router.safetensors"},
+    "c4": {"adapters.safetensors", "adapter_config.json", "router.safetensors", "omissions.json"},
 }
 
 
@@ -79,7 +79,7 @@ def runtime(demo, paths, allowed):
         "weights_sha256": fingerprint(paths, allowed),
         "runtime_sha256": {
             name: corpus.sha(demo / name)
-            for name in ("inference.py", "rewrite_engine.py", "model_layers.py")
+            for name in ("inference.py", "rewrite_engine.py", "model_layers.py", "omissions.py")
         },
         "diagnostics_sha256": {
             name: corpus.sha(HERE / name) for name in ("corpus.py", "metrics.py", "run.py")

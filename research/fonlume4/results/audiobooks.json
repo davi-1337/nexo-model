@@ -1,0 +1,279 @@
+{
+  "audit": {
+    "en": {
+      "distinct_pcm": 2939,
+      "distinct_references": 2938,
+      "recordings": 2939,
+      "repeated_pcm_rows": 0,
+      "repeated_reference_rows": 1,
+      "samples": 307673122,
+      "seconds": 19229.570125,
+      "speakers": 33,
+      "train_dev_compact_text_overlap": 0,
+      "train_dev_normalized_text_overlap": 0,
+      "train_dev_pcm_overlap": 0
+    },
+    "pt": {
+      "distinct_pcm": 871,
+      "distinct_references": 871,
+      "recordings": 871,
+      "repeated_pcm_rows": 0,
+      "repeated_reference_rows": 0,
+      "samples": 215319180,
+      "seconds": 13457.44875,
+      "speakers": 10,
+      "train_dev_compact_text_overlap": 0,
+      "train_dev_normalized_text_overlap": 0,
+      "train_dev_pcm_overlap": 0
+    }
+  },
+  "base": {
+    "config.json": "ef82fbeab78cb16d616784ca68a0b718c1fefde75bb22de1703fb7a9fa006a68",
+    "model.safetensors": "fa297096a0ca09110b7d21c89a8987ed5e8bfbd377809221dd45f0da11319e30",
+    "processor_config.json": "c6b8badb39b4621af0348edf9c2fca088ff178d8b6e664933c5023ced493b773",
+    "tokenizer.json": "e1d0e811976d86979b8d4320d26b52c626b45588b1d9bb39846613bdb054fee5"
+  },
+  "batch": 48,
+  "bootstrap": {
+    "draws": 10000,
+    "interval": "paired 95% percentile",
+    "seed": 505,
+    "sign": "adapted minus base in percentage points",
+    "unit": "speaker within each corpus"
+  },
+  "cap": 192,
+  "cuda": "12.8",
+  "device": "NVIDIA A100-SXM4-40GB",
+  "plan_sha256": "c58db23fee005399d51314d10b47023e5e2dd7c213526a83fec3d0c6206335be",
+  "protocol": "All official rows retained. Known language, greedy decode, project normalization. Not leaderboard scores.",
+  "scripts": {
+    "acoustic.py": "0581850d48aaccf962a69ce4b81b2b20564025385f429fa1ea7e40dead96319b",
+    "fleurs.py": "73d842e6407c856b450c71c077cf0b3a42f092b532f94b074972301cbae2f81a",
+    "readings4.py": "1bf612e3a8999c700cebf7c976211cdd2c5227250ee797b716bed940b4243d79",
+    "readings_test.py": "aff736c6eccae0817cf45017e31589aa9f93aa01352e54d816441dd681e90d31",
+    "voice_evaluate.py": "a00df60ff6ea0a2dbe7b343235fdc88bfee90bf4e9f61d2f2f8a5574b6dc21e0",
+    "voice_metrics.py": "de16af11c07e395b4366b994b365baa6dd9b3c2adaf4d4c86b54147b679ce110",
+    "voice_train.py": "dd049a436537f63506da417b391712be319068c4effdc52d16776de9baa88607"
+  },
+  "seconds_including_preparation": 53.99510624445975,
+  "shard_sha256": [
+    "9c63bb7ef744e4912ce4d9a08f140a51d21b7661adb17e2246d4ac131b137c99",
+    "6d1c7039fc824000d480776ba2dc3572422df795dd17fc7e30263ac456c3b322",
+    "17f02fc1aba789edc346893a07aed9f3d9c75d18aa207988fa6d10fc8a3208f1",
+    "3cb8be659414e89c3071f3dc2d5be02ba891711c2f7dd4177f76faf6b1654f43",
+    "996bbfe2f31d8af82c467db018368271c4b864ad83dac855e5fd2dcff7148872",
+    "f095bef2eef174d405f23e9af79473859332341c70d701ec01610658dd8aa5f7",
+    "81f4fc8b37e9cbc44d1e8d5049f0324a911461d2a7674ac5ddcda16425fcb183",
+    "7ca4566f3f50e58b7e12370cc054f2abfc5d36bc3f8bf3da35e2cd9f1a7de128"
+  ],
+  "sources": {
+    "en": {
+      "dataset": "openslr/librispeech_asr",
+      "path": "other/test/0000.parquet",
+      "revision": "71cacbfb7e2354c4226d01e70d77d5fca3d04ba1",
+      "rows": 2939,
+      "sha256": "38e0c86a8104585c577badd707ca4331e20fa2c645f46180af0b7bcdecff9249",
+      "size": 332873172
+    },
+    "pt": {
+      "dataset": "facebook/multilingual_librispeech",
+      "path": "portuguese/test-00000-of-00001.parquet",
+      "revision": "2e83e61823b4c47dcbcb1980bb88601274127609",
+      "rows": 871,
+      "sha256": "73317666498b6889851a72bea52b116c4744691dda4c8e66b8bd98af0496ba90",
+      "size": 58871912
+    }
+  },
+  "step": 256,
+  "tests": {
+    "en": {
+      "arms": {
+        "adapted": {
+          "95pct_ci": {
+            "cer_pct": [
+              0.8340286050180887,
+              1.2245429652796296
+            ],
+            "wer_pct": [
+              2.4663501728316355,
+              3.4040067881912393
+            ]
+          },
+          "capped": 0,
+          "cer_pct": 1.0192222381093794,
+          "char_edits": 2780,
+          "chars": 272757,
+          "chunks": 2939,
+          "delete": 171,
+          "edits": 1545,
+          "empty": 0,
+          "empty_references": 0,
+          "exact": 2022,
+          "exact_pct": 68.79891119428378,
+          "ins": 130,
+          "insertions_on_empty_references": 0,
+          "sub": 1244,
+          "wer_pct": 2.913939759717848,
+          "words": 53021
+        },
+        "base": {
+          "95pct_ci": {
+            "cer_pct": [
+              0.8465874328277418,
+              1.2362633162530212
+            ],
+            "wer_pct": [
+              2.4934645520275094,
+              3.4323666824788464
+            ]
+          },
+          "capped": 0,
+          "cer_pct": 1.0316875460574797,
+          "char_edits": 2814,
+          "chars": 272757,
+          "chunks": 2939,
+          "delete": 173,
+          "edits": 1561,
+          "empty": 0,
+          "empty_references": 0,
+          "exact": 2014,
+          "exact_pct": 68.52670976522627,
+          "ins": 132,
+          "insertions_on_empty_references": 0,
+          "sub": 1256,
+          "wer_pct": 2.9441164821485826,
+          "words": 53021
+        }
+      },
+      "changed": 122,
+      "comparisons": {
+        "adapted_minus_base": {
+          "candidate": "adapted",
+          "cer_pp": -0.012465307948100302,
+          "paired": {
+            "better": 20,
+            "edits_added": 14,
+            "edits_saved": 30,
+            "net_edits": -16,
+            "same_word_edits": 2906,
+            "worse": 13
+          },
+          "paired_95pct_ci": {
+            "cer_pp": [
+              -0.029367530032609605,
+              0.002213011178042058
+            ],
+            "wer_pp": [
+              -0.0656230287829918,
+              0.001983947073130153
+            ]
+          },
+          "reference": "base",
+          "valid_draws": 10000,
+          "wer_pp": -0.03017672243073477
+        }
+      },
+      "groups": 33,
+      "recordings": 2939
+    },
+    "pt": {
+      "arms": {
+        "adapted": {
+          "95pct_ci": {
+            "cer_pct": [
+              0.9533526000700452,
+              1.4984207844826962
+            ],
+            "wer_pct": [
+              2.8999371020687112,
+              3.903801396431342
+            ]
+          },
+          "capped": 0,
+          "cer_pct": 1.209380704957169,
+          "char_edits": 2153,
+          "chars": 178025,
+          "chunks": 871,
+          "delete": 215,
+          "edits": 1074,
+          "empty": 0,
+          "empty_references": 0,
+          "exact": 370,
+          "exact_pct": 42.47990815154994,
+          "ins": 121,
+          "insertions_on_empty_references": 0,
+          "sub": 738,
+          "wer_pct": 3.3777833689772296,
+          "words": 31796
+        },
+        "base": {
+          "95pct_ci": {
+            "cer_pct": [
+              0.9527053513542088,
+              1.4996883783297688
+            ],
+            "wer_pct": [
+              2.9066651726186756,
+              3.8924012983856398
+            ]
+          },
+          "capped": 0,
+          "cer_pct": 1.211065861536301,
+          "char_edits": 2156,
+          "chars": 178025,
+          "chunks": 871,
+          "delete": 215,
+          "edits": 1073,
+          "empty": 0,
+          "empty_references": 0,
+          "exact": 368,
+          "exact_pct": 42.25028702640643,
+          "ins": 123,
+          "insertions_on_empty_references": 0,
+          "sub": 735,
+          "wer_pct": 3.3746383192854448,
+          "words": 31796
+        }
+      },
+      "changed": 157,
+      "comparisons": {
+        "adapted_minus_base": {
+          "candidate": "adapted",
+          "cer_pp": -0.001685156579132041,
+          "paired": {
+            "better": 19,
+            "edits_added": 25,
+            "edits_saved": 24,
+            "net_edits": 1,
+            "same_word_edits": 832,
+            "worse": 20
+          },
+          "paired_95pct_ci": {
+            "cer_pp": [
+              -0.01640253502237226,
+              0.014540230241218595
+            ],
+            "wer_pp": [
+              -0.03989620877608245,
+              0.062003322129722836
+            ]
+          },
+          "reference": "base",
+          "valid_draws": 10000,
+          "wer_pp": 0.0031450496917848625
+        }
+      },
+      "groups": 10,
+      "recordings": 871
+    }
+  },
+  "torch": "2.8.0+cu128",
+  "training": {
+    "dev.jsonl": "89f0c47f763f3922fa4b634f548d086602aac5b39f4b5656bad65bed3f181e85",
+    "train.jsonl": "55fc6546938aac76d67f62b7482b7db82b067ca50d1130df011169ebbd4c6910"
+  },
+  "training_report_sha256": "6cd59cc83a9273efde5b74e8bc0f26c2da4b5fc9cb08c7d4b5a88ad7a9aac701",
+  "transformers": "5.27.1",
+  "weights": "9ac89dac1cfebcf371c0707a04ee4709fd50ecf125fd71e76eccbe26901a0f34",
+  "world": 8
+}

@@ -1,0 +1,41 @@
+{
+  "corruption_seed": 4088,
+  "development": {
+    "cutoff": 0.8974638974035509,
+    "damaged": {
+      "beginning": 399,
+      "end": 399,
+      "middle": 399,
+      "overwrite": 399
+    },
+    "flagged": {
+      "beginning": 183,
+      "end": 204,
+      "middle": 121,
+      "overwrite": 281
+    },
+    "nonempty_edits": 255,
+    "rank": 254,
+    "rejected_genuine_edits": 1
+  },
+  "format": 1,
+  "ridge": 0.001,
+  "sha256": {
+    "features": "b4bc798246c2c4ef38dfd826cbff845cc76fc97c1e72d1f97d36108d9621b61a",
+    "fit": "0116745192820c3fa314431f9ea58ee0d07862abaf2afbcebe96c3ab18739f9b",
+    "parameters": "85fe9d6fac37ff4b7584f88da0d8a663a17b24449c1d4769b85f34c19cb5eca2"
+  },
+  "source_sha256": {
+    "dev": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+    "train": "6be4b5b693d8c14058dffc3b15c6d95fb40b4c6983357fb59f06ea6146b7acad"
+  },
+  "train": {
+    "damaged": {
+      "beginning": 6724,
+      "end": 6724,
+      "middle": 6724,
+      "overwrite": 6724
+    },
+    "nonempty_valid": 7530
+  }
+}

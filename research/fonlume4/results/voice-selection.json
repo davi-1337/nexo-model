@@ -1,0 +1,27 @@
+{
+  "dev_sha256": "89f0c47f763f3922fa4b634f548d086602aac5b39f4b5656bad65bed3f181e85",
+  "kind": "speech",
+  "runs": [
+    {
+      "files": {
+        "adapter.safetensors": "8f51e74b0abcf88cf5ad8870006fd79afd3a6825a4a7d96bd546c91b7f53d5fd"
+      },
+      "method": "voice",
+      "objective": 0.019596894035066367,
+      "report_sha256": "63f1f0a6122564f17a7c97e1bee19f57276223aa165988a12607270517210efd",
+      "step": 256,
+      "trainable": 16777216
+    },
+    {
+      "files": {
+        "adapter.safetensors": "9ac89dac1cfebcf371c0707a04ee4709fd50ecf125fd71e76eccbe26901a0f34"
+      },
+      "method": "clean",
+      "objective": 0.019256196460904096,
+      "report_sha256": "6cd59cc83a9273efde5b74e8bc0f26c2da4b5fc9cb08c7d4b5a88ad7a9aac701",
+      "step": 256,
+      "trainable": 16777216
+    }
+  ],
+  "selected": "clean"
+}

@@ -1,0 +1,1158 @@
+{
+  "dense": {
+    "best": {
+      "accuracy": 0.8362068965517241,
+      "files": {
+        "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+        "adapters.safetensors": "5af57d858b896fe3028f2e733db96c044f9d37641925a751dc3467b601770203",
+        "router.safetensors": "882e750571a3fb0a2760bc5354ac5f10ccc03e0a9945253d0bd02345446fdf08"
+      },
+      "objective": 0.23468083572565931,
+      "replica": "02d939a612d39562ad7d901b819b89c9d2a9eb7d6c41d98e280d4969168a83fd",
+      "router": 0.3936333779841742,
+      "step": 320,
+      "token": 0.17672138343738786
+    },
+    "hash": "fcf06bebf47c8da285dd14b82721376703efb5b90c047d4eb5bd7f17cd00e4de",
+    "history": [
+      {
+        "accuracy": 0.6099137931034483,
+        "files": {
+          "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+          "adapters.safetensors": "d1482843981fd8d5eac920e2736b4e5c823923025c2d90ab43d772820d38d107",
+          "router.safetensors": "c17fc350b4ca0baa655508d8b5597de0b4c5209dda19e597630b42be313b9836"
+        },
+        "objective": 0.3617460471497656,
+        "replica": "aeb5dc31d06acf4ca6d10f289c46d50643c77dd4afe8f7837da5b96e8d07fdb8",
+        "router": 0.6759684264081819,
+        "step": 80,
+        "token": 0.2544951306598046
+      },
+      {
+        "accuracy": 0.7543103448275862,
+        "files": {
+          "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+          "adapters.safetensors": "0c6fa14bc242d381034e073c2eda6df11a82a1300ea8636766bf4ab72518eae3",
+          "router.safetensors": "2f9d5a35876365466aa142383e1234a774a9e24c1b6e94890478425eb3a5d7c2"
+        },
+        "objective": 0.28340122934655637,
+        "replica": "c4f341c7551aee3dcdaa14439fb8a11c5c740529e962cd4a06999646ae28d513",
+        "router": 0.5623508395992445,
+        "step": 160,
+        "token": 0.2063848967266275
+      },
+      {
+        "accuracy": 0.8362068965517241,
+        "files": {
+          "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+          "adapters.safetensors": "5af57d858b896fe3028f2e733db96c044f9d37641925a751dc3467b601770203",
+          "router.safetensors": "882e750571a3fb0a2760bc5354ac5f10ccc03e0a9945253d0bd02345446fdf08"
+        },
+        "objective": 0.23468083572565931,
+        "replica": "02d939a612d39562ad7d901b819b89c9d2a9eb7d6c41d98e280d4969168a83fd",
+        "router": 0.3936333779841742,
+        "step": 320,
+        "token": 0.17672138343738786
+      },
+      {
+        "accuracy": 0.853448275862069,
+        "files": {
+          "adapter_config.json": "e6f8bc5d4a7b693c01f0ac2d8946f96a127e18d5c6ac31292da8c3359dc72907",
+          "adapters.safetensors": "eb2a9aed039db04a1223a568b28c1757bf1dc28af42e8d02b4868e5a27e22fa8",
+          "router.safetensors": "4f2788000680c65acd28d2b5d2d7ff0a519b921425b91e2cd71d5e5eb380dc94"
+        },
+        "objective": 0.2496113881841603,
+        "replica": "e172227e95e8394f5d37c19065c0836e7f23ac3f81c250e7bbe596ea4f3221ce",
+        "router": 0.37925325462147,
+        "step": 480,
+        "token": 0.1915187350978158
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "dense",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "8196af183dcf56d5e45e75b2352a7b9e0f27f610ed67e849ae2a2f95e631efc5",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 21550312960,
+    "seconds": 101.68279697932303,
+    "selected_files_verified": true,
+    "train_eval_seconds": 89.21257850714028
+  },
+  "drop": {
+    "best": {
+      "accuracy": 0.8685344827586207,
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "7aed3751e25a4ceae519d86e88d2c202d31ee9bfc2eb0cf97be7681eecd4b1f0",
+        "router.safetensors": "f5a5d751971e46535b2826e6e15074ed2cc3db6eb58ccd9fa60489684726cd9d"
+      },
+      "objective": 0.19856609103326578,
+      "replica": "fb58a9508247c22ab8dcd2df84d8bb77ce693ce9f734770c7630528f1b17b31b",
+      "router": 0.3090208059485153,
+      "step": 480,
+      "token": 0.15517298684100186
+    },
+    "hash": "23deb325f44d0b19bbba3669252a96edaae4c4305d30001f5e30aa7d56085091",
+    "history": [
+      {
+        "accuracy": 0.6206896551724138,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "d1fafb140d0d0e1d0ae764d76f827b44191d77db6dd0ac5b1f2c5998c945dc7d",
+          "router.safetensors": "09f2d412eeb407c98af0bef26cac5bbe310f2afe159fbb05c0b86cff0abbf27c"
+        },
+        "objective": 0.3402410766736058,
+        "replica": "7dbd5f1c00df702748a89a3f511b46fe9833b77391754faf502a693815c2acf7",
+        "router": 0.6667436544365924,
+        "step": 80,
+        "token": 0.23589029753290153
+      },
+      {
+        "accuracy": 0.7672413793103449,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "9b94d3b725037d55c75c468f6bc0c2e97a9e6b8e16a3c8fbd3584e1fddfed4be",
+          "router.safetensors": "3a45f0d4500d70c1b4fd0e5a771f9d65a7f5355ef8a319805364fb87ef63ef73"
+        },
+        "objective": 0.26630023864081837,
+        "replica": "36f197441a0468ae63bf49ee5cd0520f7fb354a81069f9937f433260bbbb70c3",
+        "router": 0.530993056492599,
+        "step": 160,
+        "token": 0.19428516114893338
+      },
+      {
+        "accuracy": 0.8146551724137931,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "b9a2582145183065eacd1638ea27a7ec87b042eff4eae3d4c32a217333e609ff",
+          "router.safetensors": "5500ed8158b30cd4865cacc341fb0166d0551f6f9c0530dc6f291aa4d555d524"
+        },
+        "objective": 0.2242886198264073,
+        "replica": "e88e7f45ff6955772244969a5290a27669537b4400390688b3283d1b2c618f06",
+        "router": 0.4181990228103602,
+        "step": 320,
+        "token": 0.16300822423476474
+      },
+      {
+        "accuracy": 0.8685344827586207,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "7aed3751e25a4ceae519d86e88d2c202d31ee9bfc2eb0cf97be7681eecd4b1f0",
+          "router.safetensors": "f5a5d751971e46535b2826e6e15074ed2cc3db6eb58ccd9fa60489684726cd9d"
+        },
+        "objective": 0.19856609103326578,
+        "replica": "fb58a9508247c22ab8dcd2df84d8bb77ce693ce9f734770c7630528f1b17b31b",
+        "router": 0.3090208059485153,
+        "step": 480,
+        "token": 0.15517298684100186
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.15,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "drop"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "drop",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 13365193216,
+    "seconds": 168.69984646886587,
+    "selected_files_verified": true,
+    "train_eval_seconds": 156.328898685053
+  },
+  "extended": {
+    "best": {
+      "accuracy": 0.8599137931034483,
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "17563af77443676912100df6887664571ba6edb48bb5cf7cc1365498d3cc1901",
+        "router.safetensors": "4f39a05a305bfb4862e6efdb1175e023d4dccba008d41ca82eaf534dabc431ba"
+      },
+      "objective": 0.1961444486403017,
+      "replica": "24ad7609fbe0b5d7dda20d9e828c6995467ec3c98ce5997721ea7725dd6ea2de",
+      "router": 0.3275624377406373,
+      "step": 420,
+      "token": 0.14983552014031187
+    },
+    "hash": "246bc38958f282c917191f19ce39ec60f45f4db74b1c760647cbd8f2c11ce197",
+    "history": [
+      {
+        "accuracy": 0.771551724137931,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "6f44ddf78c7ba569a8240b10641e834d253f6ea90f6b2340cb094574e1d7f70d",
+          "router.safetensors": "871d12147ea56aee0d4d3893d984be88041497d519d7d74afb597eaf33949a00"
+        },
+        "objective": 0.29612776741449687,
+        "replica": "c0d90148b3f292e6f94eccbc0f5a949e2db4d6c990e9f5fdcaface2b3ca83e81",
+        "router": 0.4939561755685457,
+        "step": 105,
+        "token": 0.23697639342095372
+      },
+      {
+        "accuracy": 0.8017241379310345,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "f7704be122ff6c57de3bfff9a1fc5d454ed726cfeac36307bf67fafe09b42001",
+          "router.safetensors": "fb75eaa8219b60f7950580ca92616d4ed2022e2fdea3e518abe18f3abefbce43"
+        },
+        "objective": 0.24143402002840142,
+        "replica": "5e27a4574d978549bed4bbe9e783c4ac9bb3bb19d1e93040cd998d61a8f83dad",
+        "router": 0.4547826631460339,
+        "step": 210,
+        "token": 0.18041282994404198
+      },
+      {
+        "accuracy": 0.8599137931034483,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "17563af77443676912100df6887664571ba6edb48bb5cf7cc1365498d3cc1901",
+          "router.safetensors": "4f39a05a305bfb4862e6efdb1175e023d4dccba008d41ca82eaf534dabc431ba"
+        },
+        "objective": 0.1961444486403017,
+        "replica": "24ad7609fbe0b5d7dda20d9e828c6995467ec3c98ce5997721ea7725dd6ea2de",
+        "router": 0.3275624377406373,
+        "step": 420,
+        "token": 0.14983552014031187
+      },
+      {
+        "accuracy": 0.875,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "e4fd1cf930a895bc8d5fcab0f4c7c41b072f12706e5e7043d52f55ac4e24502e",
+          "router.safetensors": "d88e7982563bfe3d42b9d012291e24d51955ee237b467b34d0756aefa8484e49"
+        },
+        "objective": 0.1980839215694718,
+        "replica": "80ed8d5a25d796851ca998615f61951b8fdb3c35a84826a7e63398af749325ef",
+        "router": 0.3333725849505409,
+        "step": 630,
+        "token": 0.1464878252664707
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.15,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "drop"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 4775,
+              "empty": 20,
+              "keep": 2755
+            },
+            "max_tokens": 3405,
+            "rows": 7550,
+            "sha256": "5ddcca189c04dbcf8ef69a93f9fe451bfd9a1a974f03bf712975ac3e4afb7ac5",
+            "source_sha256": "6be4b5b693d8c14058dffc3b15c6d95fb40b4c6983357fb59f06ea6146b7acad",
+            "targets": 497310,
+            "weighted_positions": 15009
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "drop",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 630,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 13365193216,
+    "seconds": 202.7883638124913,
+    "selected_files_verified": true,
+    "train_eval_seconds": 189.95756037533283
+  },
+  "extended-first": {
+    "best": {
+      "accuracy": 0.8620689655172413,
+      "files": {
+        "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+        "adapters.safetensors": "72c915eb27e6232a3f8167fabdfdea5a8616360045ec11dcecb673da440e0012",
+        "router.safetensors": "926d4c4aee873d3ba54ffc5e236ffe998e92f36e9f043c76396057e0a64cba97"
+      },
+      "objective": 0.1958186318257378,
+      "replica": "ffae817f5da0b646ceb1df864b8875f1e69f20749e2860a7394899dad5a81a1d",
+      "router": 0.32528937834361166,
+      "step": 420,
+      "token": 0.1497006314855063
+    },
+    "hash": "2c1ba25cce55be62945138ea63cac2b116c1885f36bd0ad355b2b016f0e89362",
+    "history": [
+      {
+        "accuracy": 0.7780172413793104,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "5e305d448e53cd6aa7fd4feacf229ba8574c63d7fbb3a1538fd12f8751b7b900",
+          "router.safetensors": "ae6fad4de44e1362c52ea73b88d3d12fb0b3095052928a9a47d0908e98c95807"
+        },
+        "objective": 0.29743332198242944,
+        "replica": "76d3635a26c7bd6a0c89e221be7c8377916211fc632c5885e70dff3fef5463e7",
+        "router": 0.4851565305785886,
+        "step": 105,
+        "token": 0.2399162360500135
+      },
+      {
+        "accuracy": 0.7995689655172413,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "edea01ccf315803c471cca67cd1e99b00b75884e5ca7ecdcf2d4bc3953418292",
+          "router.safetensors": "efee358412df18123ffd8baece299eeb2cf64e89c285f2c19d88dfaa853cb7ee"
+        },
+        "objective": 0.23988644179892085,
+        "replica": "f794e7aec271d2d169790aef92bc5b0b8a49db131e0993c53edfe75dbbeff065",
+        "router": 0.4437275392059558,
+        "step": 210,
+        "token": 0.18150612217091136
+      },
+      {
+        "accuracy": 0.8620689655172413,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "72c915eb27e6232a3f8167fabdfdea5a8616360045ec11dcecb673da440e0012",
+          "router.safetensors": "926d4c4aee873d3ba54ffc5e236ffe998e92f36e9f043c76396057e0a64cba97"
+        },
+        "objective": 0.1958186318257378,
+        "replica": "ffae817f5da0b646ceb1df864b8875f1e69f20749e2860a7394899dad5a81a1d",
+        "router": 0.32528937834361166,
+        "step": 420,
+        "token": 0.1497006314855063
+      },
+      {
+        "accuracy": 0.8642241379310345,
+        "files": {
+          "adapter_config.json": "91d106a9a170a1933499a7d32730ad1bd38296f54dbfcb600445165fa9607ae7",
+          "adapters.safetensors": "6a5a17ea3083d67b559c78fd8d5ac5228535e12d32b9534dd52f62b0f6c685a6",
+          "router.safetensors": "1a657182e99155786643e68875d65bcefd52321093da68c9c523d03dfe1f492b"
+        },
+        "objective": 0.2027831936336262,
+        "replica": "0122ff74ac419d8957371c60f8bdc7195d7fb9552a69c84bb177342389aad14f",
+        "router": 0.33992190876368367,
+        "step": 630,
+        "token": 0.15084771256430218
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.15,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "drop"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 4775,
+              "empty": 20,
+              "keep": 2755
+            },
+            "max_tokens": 3405,
+            "rows": 7550,
+            "sha256": "5ddcca189c04dbcf8ef69a93f9fe451bfd9a1a974f03bf712975ac3e4afb7ac5",
+            "source_sha256": "6be4b5b693d8c14058dffc3b15c6d95fb40b4c6983357fb59f06ea6146b7acad",
+            "targets": 497310,
+            "weighted_positions": 15009
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "drop",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 630,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 13365193216,
+    "seconds": 201.6621362362057,
+    "selected_files_verified": false,
+    "train_eval_seconds": 188.76432894729078
+  },
+  "late": {
+    "best": {
+      "accuracy": 0.8297413793103449,
+      "files": {
+        "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+        "adapters.safetensors": "1eeb843b28fe31606274a7deb53ad4a3b88231c6ab704c82ff43f71810676508",
+        "router.safetensors": "26bb57fb6f7475f4a438bf7945dcc8ead90e9b9e352d2462ca4a45ac48278057"
+      },
+      "objective": 0.2546325049083078,
+      "replica": "10c99ae7c911affd4b3492f4b51797f9505938a9801293fe03c73ab46a3c371c",
+      "router": 0.4087451629391831,
+      "step": 320,
+      "token": 0.19557293746402138
+    },
+    "hash": "8a16a28493343dfd46ddfcdaad75ba2247e84e27c55fdebb85e8e628493ac31d",
+    "history": [
+      {
+        "accuracy": 0.6142241379310345,
+        "files": {
+          "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+          "adapters.safetensors": "53d6f976f0c69da53ee92caaab08bf2d0e84ec4e691419bf6a881e780c9eee40",
+          "router.safetensors": "370adeb61ed8839b4fd8bf840325dcae34e0a672057d4544adff6bd8180dc0e1"
+        },
+        "objective": 0.3873311877009812,
+        "replica": "ac6d318d983dc6f99f858eaff67ed260d88f5819da3a0877553baa8d9ca45ef8",
+        "router": 0.6756833446340571,
+        "step": 80,
+        "token": 0.2811298817752435
+      },
+      {
+        "accuracy": 0.7025862068965517,
+        "files": {
+          "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+          "adapters.safetensors": "414fe20280bb9c72c017eea87da2b894b71db70c75a894aa47192abb6135c1bf",
+          "router.safetensors": "e087eff8a3fe1ba518302c68e31cf5a9f2cd9f69bb00071433cc0c59b1e0c60e"
+        },
+        "objective": 0.31698294175419445,
+        "replica": "2e007d03f7d9dfecbe1d31b69d93f2a5d17daceba5c58abbf0333099804a3fbe",
+        "router": 0.6441491131102747,
+        "step": 160,
+        "token": 0.2271762730813172
+      },
+      {
+        "accuracy": 0.8297413793103449,
+        "files": {
+          "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+          "adapters.safetensors": "1eeb843b28fe31606274a7deb53ad4a3b88231c6ab704c82ff43f71810676508",
+          "router.safetensors": "26bb57fb6f7475f4a438bf7945dcc8ead90e9b9e352d2462ca4a45ac48278057"
+        },
+        "objective": 0.2546325049083078,
+        "replica": "10c99ae7c911affd4b3492f4b51797f9505938a9801293fe03c73ab46a3c371c",
+        "router": 0.4087451629391831,
+        "step": 320,
+        "token": 0.19557293746402138
+      },
+      {
+        "accuracy": 0.8577586206896551,
+        "files": {
+          "adapter_config.json": "b3274853ec5374cace5acd316886f7e393fb8de3f95f21d8aae1ee07376d63ca",
+          "adapters.safetensors": "77bee517bb5b2b99424671f35634feb50bc2cf547902015713d2493e28038ef2",
+          "router.safetensors": "3044ff3704a41e583a250a38ae6dc3269974fe4a56e055f3f654a308eee1b531"
+        },
+        "objective": 0.27108490971320487,
+        "replica": "224a5662665411e57c1b8ad700f262a051597aa8cb14d7339e88e70c70a991dc",
+        "router": 0.35800725500967273,
+        "step": 480,
+        "token": 0.21913435907218032
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.0,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "late"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "late",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 18635712512,
+    "seconds": 101.52642678655684,
+    "selected_files_verified": true,
+    "train_eval_seconds": 88.74473408423364
+  },
+  "lora": {
+    "best": {
+      "accuracy": 0.7887931034482759,
+      "files": {
+        "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+        "adapters.safetensors": "e3c3dc406ef473b53e5f75e934499d229daf3c3ce4a798ee1ff7a95325d7b25b",
+        "router.safetensors": "dded25f35feee49473f4c6d86b5fa095a0d99145cab8aea15a2205b0e7f5d6c3"
+      },
+      "objective": 0.28397089597399766,
+      "replica": "aee056d2a8de00e1c27590190b4de53010a62e463c95aa7842e40e1718773db0",
+      "router": 0.43530390738381136,
+      "step": 480,
+      "token": 0.22799317439183078
+    },
+    "hash": "1feb3663676ebe24f4b33371f02afbfa1bcabfdf5bf1bdc7aa82d83b8c957ca2",
+    "history": [
+      {
+        "accuracy": 0.6681034482758621,
+        "files": {
+          "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+          "adapters.safetensors": "2d44ef063b8aaa90d9ae4995c8a9f9fe972cc7682040a7cb5c0cf8297d3041d5",
+          "router.safetensors": "9cc2bb3f2e75a2d1def1539de4fccaab458bf0e5e818948471eada55b37fd245"
+        },
+        "objective": 0.4580144346049377,
+        "replica": "82e9cc45a80bbd4accec4d573c2168de0873e949d7f96a4c8483d8f394d9373f",
+        "router": 0.6124020878482481,
+        "step": 80,
+        "token": 0.38143534948226415
+      },
+      {
+        "accuracy": 0.7198275862068966,
+        "files": {
+          "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+          "adapters.safetensors": "df7c3bc394fc8aab7bc1aadaecd5e106fb8a7938991477009fd1ed99a3a1c589",
+          "router.safetensors": "962413960cc9d78d51316cdb802562ae12b5bf00c972d2e03c41661184c78161"
+        },
+        "objective": 0.3759101198841657,
+        "replica": "6465667e69eff65756de78b14032b5d93cb9744205ad5fa666176c14e31e6f6c",
+        "router": 0.5740632292140146,
+        "step": 160,
+        "token": 0.3099755562722968
+      },
+      {
+        "accuracy": 0.7435344827586207,
+        "files": {
+          "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+          "adapters.safetensors": "341b9303945bbb105fab0bcad901dcdab9f6da8d18fa67e660867fc519b7a5d6",
+          "router.safetensors": "c5559efba24c9bfca94361839d9149f7bd0e3d6b86e1848cb84e4fec35bd3eac"
+        },
+        "objective": 0.32368352002030687,
+        "replica": "fb1dfb8e54e0dfd6af7c4cc2908ef82cd1f347080b75902037d25c271b92ac8b",
+        "router": 0.5438355735567366,
+        "step": 320,
+        "token": 0.24818910774335784
+      },
+      {
+        "accuracy": 0.7887931034482759,
+        "files": {
+          "adapter_config.json": "0acf25e350a9afe7f3237aa6c7527aa8f746b1a00774f855188cbe574debc687",
+          "adapters.safetensors": "e3c3dc406ef473b53e5f75e934499d229daf3c3ce4a798ee1ff7a95325d7b25b",
+          "router.safetensors": "dded25f35feee49473f4c6d86b5fa095a0d99145cab8aea15a2205b0e7f5d6c3"
+        },
+        "objective": 0.28397089597399766,
+        "replica": "aee056d2a8de00e1c27590190b4de53010a62e463c95aa7842e40e1718773db0",
+        "router": 0.43530390738381136,
+        "step": 480,
+        "token": 0.22799317439183078
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "fine_tune_type": "lora",
+        "lora_parameters": {
+          "dropout": 0.0,
+          "keys": [
+            "self_attn.k_proj",
+            "self_attn.v_proj"
+          ],
+          "rank": 8,
+          "scale": 2.0
+        },
+        "num_layers": 12
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 0.00015,
+      "method": "lora",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "8196af183dcf56d5e45e75b2352a7b9e0f27f610ed67e849ae2a2f95e631efc5",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 795651
+    },
+    "peak": 21888024064,
+    "seconds": 93.38479520380497,
+    "selected_files_verified": true,
+    "train_eval_seconds": 80.96346474066377
+  },
+  "split": {
+    "best": {
+      "accuracy": 0.853448275862069,
+      "files": {
+        "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+        "adapters.safetensors": "6e27a9649223900b3a62aae2e00e091e0d397e12d685617ae638f59fe32d1182",
+        "router.safetensors": "8d9b5966b246a9fc5451d41589cc532f647bcf2edc8ceeaefeb23ea0f4591768"
+      },
+      "objective": 0.19861863262284996,
+      "replica": "6fda2e0da8dc62c00f5b2ff27ca100f1c803e12b1b14c61aa0c466e2ec44d3a0",
+      "router": 0.32464250984374865,
+      "step": 320,
+      "token": 0.15263910775881634
+    },
+    "hash": "1d9c93e5c020c1cd8ae5e2b286cbb9f33af7cfe5517772038c0f406587b948e4",
+    "history": [
+      {
+        "accuracy": 0.7327586206896551,
+        "files": {
+          "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+          "adapters.safetensors": "1d8d9b12c5aa04747bcccf3d53ee78859c5bd0815bbbabc54e042896cc81dbde",
+          "router.safetensors": "ff4dd6cd0c61cc2fee3abd84537a123007dc28f912d1f6c05310211745f52d49"
+        },
+        "objective": 0.3136377740121479,
+        "replica": "b8fed98a4af8cab6e563af7734b2587b0c0715c120718e5d86b61cd84bf8ac62",
+        "router": 0.5674190058308686,
+        "step": 80,
+        "token": 0.22773188764993643
+      },
+      {
+        "accuracy": 0.8060344827586207,
+        "files": {
+          "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+          "adapters.safetensors": "0effe47b8cb9ab658ebcafcda5fa983817b3d602a65f50c49c662489f5cdec92",
+          "router.safetensors": "69b6d2bfe47535f0e776c38f2dcf8c8249b43e07eda3dfe23738daa777fb43d5"
+        },
+        "objective": 0.2321796430583947,
+        "replica": "52816d2e49a212ede97433e430c36898c38a78cceab0a71df2397112c44079c5",
+        "router": 0.4246174070968068,
+        "step": 160,
+        "token": 0.17960912089682976
+      },
+      {
+        "accuracy": 0.853448275862069,
+        "files": {
+          "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+          "adapters.safetensors": "6e27a9649223900b3a62aae2e00e091e0d397e12d685617ae638f59fe32d1182",
+          "router.safetensors": "8d9b5966b246a9fc5451d41589cc532f647bcf2edc8ceeaefeb23ea0f4591768"
+        },
+        "objective": 0.19861863262284996,
+        "replica": "6fda2e0da8dc62c00f5b2ff27ca100f1c803e12b1b14c61aa0c466e2ec44d3a0",
+        "router": 0.32464250984374865,
+        "step": 320,
+        "token": 0.15263910775881634
+      },
+      {
+        "accuracy": 0.8620689655172413,
+        "files": {
+          "adapter_config.json": "91d1990b61e1b76c87053158f282ff2928b3ce4ff9aac70e658d1cf219a32b82",
+          "adapters.safetensors": "e253a4926474cd24eb3e4c3d80fd2a6edb65e75525759fe8a6398f0448e93f7d",
+          "router.safetensors": "357cb21793ac38b34ee25ab1e082b2c11e01633de2ae171baaf2b7782cad26d4"
+        },
+        "objective": 0.21847966593782858,
+        "replica": "3e893d2b81645b3c5a6defbef3e8951edd03c56808e0b12c632b068a26d79b22",
+        "router": 0.32784358023593346,
+        "step": 480,
+        "token": 0.16790577451371094
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.0,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "split"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "split",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 151004163
+    },
+    "peak": 14271174656,
+    "seconds": 173.3728229533881,
+    "selected_files_verified": false,
+    "train_eval_seconds": 160.87277186103165
+  },
+  "tied": {
+    "best": {
+      "accuracy": 0.8297413793103449,
+      "files": {
+        "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+        "adapters.safetensors": "e97698b2985d1d55a672c73c061f96444da83be6e4c7ec96b08d53013fe0e31c",
+        "router.safetensors": "01a14ac2b58df32ea95b18657ffe5f837397b0036be3c5a9df68c89e02ecf799"
+      },
+      "objective": 0.21476445116121765,
+      "replica": "d000df9724cb4736ffaba424177c4184bdf41261598fc233a5426f97ed171a12",
+      "router": 0.39362805641902576,
+      "step": 320,
+      "token": 0.1582167848777756
+    },
+    "hash": "2945a20f07aa3ab2dfbad41ea187b4620c7782224fe88ce9933ecdd5f3530c0e",
+    "history": [
+      {
+        "accuracy": 0.6896551724137931,
+        "files": {
+          "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+          "adapters.safetensors": "6a47d62e461984d42d472f7ee8c2bda069d8b44808ed1d20f90151b7a1eb3ae3",
+          "router.safetensors": "c6e584d4ece0dc5b57c38d6a5a39b7cb4449935026387d51c3f95237e1aa2c61"
+        },
+        "objective": 0.3147768834284667,
+        "replica": "5c63858268e864175286aa3ac16fcf2e16e43e95eed0a02f1587239c67bab04c",
+        "router": 0.5854134597446256,
+        "step": 80,
+        "token": 0.22412724581920038
+      },
+      {
+        "accuracy": 0.7974137931034483,
+        "files": {
+          "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+          "adapters.safetensors": "4f19b2156987675758e78e51bc2ca3c6a0cea7f320b60fae84018d71cdc90302",
+          "router.safetensors": "95da2444d7df84ef9443271437d2a08e0c67e2f26a1b10105aaed5426d45cca8"
+        },
+        "objective": 0.25438254125765525,
+        "replica": "66ee0c74e2b776ee607a6d7fda3d2412a2ce78d33199f40d89fe918936249664",
+        "router": 0.4902855909333147,
+        "step": 160,
+        "token": 0.18958557554915073
+      },
+      {
+        "accuracy": 0.8297413793103449,
+        "files": {
+          "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+          "adapters.safetensors": "e97698b2985d1d55a672c73c061f96444da83be6e4c7ec96b08d53013fe0e31c",
+          "router.safetensors": "01a14ac2b58df32ea95b18657ffe5f837397b0036be3c5a9df68c89e02ecf799"
+        },
+        "objective": 0.21476445116121765,
+        "replica": "d000df9724cb4736ffaba424177c4184bdf41261598fc233a5426f97ed171a12",
+        "router": 0.39362805641902576,
+        "step": 320,
+        "token": 0.1582167848777756
+      },
+      {
+        "accuracy": 0.8793103448275862,
+        "files": {
+          "adapter_config.json": "0c7b0b7562aca14d551b296e8b20b91c6e77c0aec566d2d7292f207de2559812",
+          "adapters.safetensors": "2fcebb69fc4cc4e019ad3d47b13bd8b63141e18dcd1d464b344b738150b424b8",
+          "router.safetensors": "7a9d7eb7a986dcc9818d0b39ea4d456f934195d710a90012b3fc9f95dd048329"
+        },
+        "objective": 0.23012554865799129,
+        "replica": "5278c4dabf42c062f2722ac39f62d619078e9a09e6badbac34d5dc7b3b2a0384",
+        "router": 0.342206957451175,
+        "step": 480,
+        "token": 0.1783118343489291
+      }
+    ],
+    "identity": {
+      "adapter": {
+        "drop_probability": 0.0,
+        "fine_tune_type": "dense_delta",
+        "format": "out_in_bf16",
+        "keys": [
+          "self_attn.k_proj",
+          "self_attn.v_proj"
+        ],
+        "num_layers": 12,
+        "passes": 2,
+        "policy": "tied"
+      },
+      "base": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+      "core": "3c1bf7e586a27fca29e7fc5226ce3edd148fe5104709204a64e03543ecf73693",
+      "cuda": "12.8",
+      "data": {
+        "format": [
+          "tokens",
+          "prefix_length",
+          "decision",
+          "changed_positions"
+        ],
+        "prompt": "Clean up dictated text in its original language. Preserve correct text exactly. Apply the speaker's corrections, remove stumbles and false starts, and restore spoken punctuation and formatting. Do not answer or add facts. Retain names, conditions, uncertainty, and intentional wording. Return only the edited text.",
+        "revision": "2840e39d4ab71e0b7fc34c9ee2b3acfcae134a12",
+        "splits": {
+          "dev": {
+            "labels": {
+              "edit": 255,
+              "empty": 1,
+              "keep": 208
+            },
+            "max_tokens": 2030,
+            "rows": 464,
+            "sha256": "c32dd567ed5bd01b42bd9cfc64cf78ec3221f0c18a5c4f1108709a96b344c7f4",
+            "source_sha256": "3cdf2ef314569cd5c04e451d10d66bc39b3ea9ee29579dd0e91031d388ba5fda",
+            "targets": 35099,
+            "weighted_positions": 832
+          },
+          "train": {
+            "labels": {
+              "edit": 2973,
+              "empty": 20,
+              "keep": 2143
+            },
+            "max_tokens": 3405,
+            "rows": 5136,
+            "sha256": "b9c08efa8399e633a9b1619703ca7960aaa490715eecdca5c9b05d3a5516c24c",
+            "source_sha256": "5df69527124f4010375777e9193dd72f7f32e64fef8681bc8568c2397aa1d36b",
+            "targets": 444264,
+            "weighted_positions": 9971
+          }
+        }
+      },
+      "epochs": 3,
+      "gain": 6.0,
+      "gate_weight": 0.18,
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "gpus": 8,
+      "lr": 2.2e-05,
+      "method": "tied",
+      "recurrence": "15b1d4253a87f5684f7d91b20ba04549242cc596f21d07eb547b935db34bb208",
+      "router": 9219,
+      "router_lr": 0.0014,
+      "script": "bfa3d58124eb94a250c7c0904845e2b2097515aa2931f66fcd062c2d7ae31b29",
+      "seed": 4199,
+      "steps": 480,
+      "support": "be007a4346dd662b753b8aeabf3163e905c1ccb26c193dda1f4564e537ed6337",
+      "torch": "2.8.0+cu128",
+      "trainable": 75506691
+    },
+    "peak": 13365192704,
+    "seconds": 168.06948078610003,
+    "selected_files_verified": true,
+    "train_eval_seconds": 155.4250561837107
+  }
+}
