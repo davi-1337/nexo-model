@@ -1,4 +1,10 @@
-# Fonlume 2 research report
+# FonLume research
+
+**[FonLume 4 paper](fonlume4/paper.md) · [PDF](fonlume4/paper.pdf) · [Results](fonlume4/results) · [Reproduction](../lab/fonlume4)**
+
+The current release studies selective rewriting and speech adaptation in Portuguese and English. The [Fonlume 3 archive](../README.v3.md) and the earlier report below document prior systems.
+
+## Fonlume 2 research report
 
 ![Fonlume](assets/fonlume.svg)
 

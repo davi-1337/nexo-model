@@ -1,5 +1,40 @@
-Nexo model lab, 2026
-Original code under Apache-2.0. Original synthetic data under CC0-1.0.
-Qwen and AgenticASR model files are separate Apache-2.0 downloads listed in bases.json.
-MLX and MLX-LM by Apple are MIT dependencies. Hugging Face Hub and Transformers are Apache-2.0 dependencies. RapidFuzz is MIT.
-This repository contains neither upstream weights nor third-party recordings.
+FonLume 4 and Nexo model lab
+Copyright 2026 Davi Antonio de Oliveira, Independent Researcher, Brazil
+
+Original software under Apache-2.0. FonLume 4 Contrast, Cadence and new
+model offsets are released separately under Apache-2.0. Earlier synthetic
+materials retain their original licenses, including NexoCorpus under CC0.
+OpenAI Codex assisted with research, programming, evaluation and writing.
+See the paper for the human author's responsibility and collaboration credit.
+
+Model credits
+
+Nanbeige Team, Nanbeige4.3-3B
+https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+Cohere Labs, Cohere Transcribe 2.0
+https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+The model cards include the upstream attribution, MLX conversion credits
+and precise description of the changes to each backbone.
+https://huggingface.co/davia1337/FonLume-4-Edit-3B/blob/main/NOTICE
+https://huggingface.co/davia1337/FonLume-4-ASR-2B/blob/main/NOTICE
+
+Training and evaluation materials
+
+Dictation Cleanup Dataset. Copyright (c) 2026 Abhishek Barali, CC BY 4.0.
+https://github.com/AbhishekBarali/dictation-cleanup-dataset
+The project changes partitions and field names, filters training rows and
+generates synthetic corruptions. Original evaluation examples are held out.
+See lab/fonlume4/text_data/README.md and lab/fonlume4/extension/README.md.
+The acoustic training ledger references MLS, FLEURS and AMI assets under
+CC BY 4.0. See lab/fonlume4/voice_data/README.md for authors, changes and
+source links and research/fonlume4/paper.md for the evaluation citations.
+https://creativecommons.org/licenses/by/4.0/
+No endorsement by model or data providers is implied.
+
+Earlier releases
+
+Qwen and AgenticASR model files are separate Apache-2.0 downloads listed in
+bases.json. MLX and MLX-LM by Apple are MIT dependencies. Hugging Face Hub
+and Transformers are Apache-2.0 dependencies. RapidFuzz is MIT.
+
+The repository distributes neither upstream weights nor third-party recordings.

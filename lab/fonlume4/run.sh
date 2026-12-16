@@ -19,8 +19,15 @@ date -u
 job=$1
 shift
 case "$job" in
+    prepare)
+        "$text" "$stage/stage.py" prepare "$@"
+        ;;
     unpack)
+        "$speech" "$stage/stage.py" speech
         "$speech" "$stage/voice_data/pack.py" unpack --out audio
+        ;;
+    extended)
+        parallel "$text" "$stage/editor_train.py" --method drop --out extended --data extra "$@"
         ;;
     dense|lora|late|tied|split|drop)
         parallel "$text" "$stage/editor_train.py" --method "$job" --out "$job" --data editor "$@"
@@ -42,7 +49,7 @@ case "$job" in
         parallel "$speech" "$stage/voice_evaluate.py" --data audio --out results --weights "$@"
         ;;
     *)
-        echo 'Expected unpack, dense, lora, late, tied, split, drop, voice, clean, test-editor or test-voice' >&2
+        echo 'Expected prepare, unpack, dense, lora, late, tied, split, drop, extended, voice, clean, test-editor or test-voice' >&2
         exit 2
         ;;
 esac

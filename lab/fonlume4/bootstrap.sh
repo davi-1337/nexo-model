@@ -3,28 +3,39 @@
 set -euo pipefail
 cd /workspace
 mkdir -p fleurs cohere
+rm -f fleurs.ready cohere.ready editor.ready voice.ready
 export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1 TOKENIZERS_PARALLELISM=false
 nvidia-smi --query-gpu=index,name,memory.total --format=csv
 python --version
 fetch_file() {
     test -s "$2" || (curl -q -fLsS --proto '=https' --retry 4 --connect-timeout 20 --max-time 450 -C - -o "$2.part" "$1" && mv "$2.part" "$2")
 }
+wait_downloads() {
+    local pid failure=0
+    for pid in "$@"; do wait "$pid" || failure=1; done
+    return "$failure"
+}
 (
     src=https://huggingface.co/datasets/google/fleurs/resolve/70bb2e84b976b7e960aa89f1c648e09c59f894dd/data
+    downloads=()
     for lang in en_us pt_br; do
         fetch_file "$src/$lang/test.tsv" "fleurs/$lang.tsv"
         fetch_file "$src/$lang/audio/test.tar.gz" "fleurs/$lang.tar.gz" &
+        downloads+=("$!")
     done
-    wait
+    wait_downloads "${downloads[@]}"
     sha256sum fleurs/*
     touch fleurs.ready
 ) >fleurs.log 2>&1 & fr=$!
 (
     src=https://huggingface.co/CohereLabs/cohere-transcribe-2.0/resolve/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b
+    downloads=()
     for file in config.json processor_config.json tokenizer.json model.safetensors; do
         fetch_file "$src/$file" "cohere/$file" &
+        downloads+=("$!")
     done
-    wait
+    wait_downloads "${downloads[@]}"
+    python -B lab/fonlume4/stage.py cohere
     sha256sum cohere/*
     touch cohere.ready
 ) >cohere.log 2>&1 & asr=$!

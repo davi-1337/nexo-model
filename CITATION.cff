@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this research software and its upstream models and data separately."
-title: "Fonlume 2: Offline speech and dictation editing experiments"
+title: "FonLume 4. Selective editing of Portuguese and English dictation"
 type: software
 authors:
   - family-names: "de Oliveira"
     given-names: "Davi Antonio"
     affiliation: "Independent Researcher, Brazil"
-version: "2.0.0-preview"
-date-released: "2026-12-13"
+version: "4.0.0-experimental"
+date-released: "2026-12-15"
 repository-code: "https://github.com/davi-1337/nexo-model"
 license: Apache-2.0
+url: "https://github.com/davi-1337/nexo-model/tree/main/research/fonlume4"

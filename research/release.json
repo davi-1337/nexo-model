@@ -36,12 +36,12 @@
     "edit": {
       "repo": "davia1337/FonLume-4-Edit-3B",
       "kind": "model",
-      "revision": "1e52befe835ca98b210c8d5809c940cf8db97ccc"
+      "revision": "8af7626e5aa4affc62490a9589abd4f2751fd09d"
     },
     "voice": {
       "repo": "davia1337/FonLume-4-ASR-2B",
       "kind": "model",
-      "revision": "c65e2c983db64573ac3e0ee17113220c28a7d56b"
+      "revision": "ef1321352e117230c264261b95f04d9c0ccbc4bf"
     }
   }
 }

@@ -1,15 +1,17 @@
-# Fonlume 3
+# FonLume 4
 
-Local dictation in Portuguese and English. **Field S8** transcribes speech with Cohere Transcribe 2. **Context C4** turns the transcript into a draft with Nanbeige4.3-3B. We froze both base models and trained small LoRA adapters. The Mac demo shows the original and the edit together.
+Two experimental models for dictation in Brazilian Portuguese and English. **ASR 2B** transcribes the recording. **Edit 3B** decides whether to keep the transcript, rewrite it or suppress it. The demo lets you compare both texts and replay the same recording through the original speech model.
 
-> **Heard**  “Se tiver vaga, reserva para terça, perdão, quinta de manhã.”<br>
-> **Edited**  “Se tiver vaga, reserva para quinta de manhã.”
+> **Heard** “Se tiver vaga, reserva para terça, perdão, quinta de manhã.”<br>
+> **Edited** “Se tiver vaga, reserva para quinta de manhã.”
 
-The speaker changed Tuesday to Thursday. The editor kept the condition about availability. This example came from a synthetic Portuguese voice on a Mac.
+The speaker changed the day and kept a condition. This example was recorded with a synthetic Portuguese voice on a Mac.
 
-[Run the local demo](https://github.com/davi-1337/fonlume-3-demo) · [Eight adapters and four datasets](https://huggingface.co/collections/davia1337/fonlume-3-6b1f40ce71bfb89b06122bc1) · [Pinned releases](research/release.json) · [DizFIO and Fonlume 2](HISTORY.md)
+**[Hugging Face collection](https://huggingface.co/collections/davia1337/fonlume-4-6b2096cc96a09ce3b5ced3a5) · [Local demo](https://github.com/davi-1337/fonlume-3-demo) · [Paper](research/fonlume4/paper.md) · [PDF](research/fonlume4/paper.pdf) · [Reproduction guide](lab/fonlume4)**
 
 ## Try it on Apple Silicon
+
+Use a Mac with [uv](https://docs.astral.sh/uv/getting-started/installation/). The demo repository keeps its earlier name. Its main branch runs FonLume 4.
 
 ```sh
 git clone https://github.com/davi-1337/fonlume-3-demo.git
@@ -17,35 +19,56 @@ cd fonlume-3-demo
 uv run --locked demo.py
 ```
 
-[uv](https://docs.astral.sh/uv/getting-started/installation/) installs the Python environment. A clean setup downloads 4.61 GB of verified model files. Press **Enter** to record and again to finish, or try a synthetic voice with **Testar exemplo**.
+Press **Enter** to start and stop a take. The first run verifies or downloads 4.80 GB of model files. **Try example** works without a microphone. The interface shows the edits, the selected action and sampled coefficients from the actual weights. [Instruções em português](https://github.com/davi-1337/fonlume-3-demo/blob/main/docs/portugues.md).
 
-## How the editor evolved
+## What improved
 
-We replayed all 374 English inputs from [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset/tree/a587a62960bc40b24c717c2524d03062c9208ffa) with the same scoring rules. A loss flag means the draft omitted a word shared by the source and reference.
+On the public English [Dictation Cleanup](https://github.com/AbhishekBarali/dictation-cleanup-dataset/tree/a587a62960bc40b24c717c2524d03062c9208ffa) held-out suite, the new editor preserved more correct inputs and fixed more flawed ones than our previous C4 release. A small number of long inputs lost most of their words. Counting affected messages alone understated the damage.
 
-| Adapter | Training change | Clean kept / 184 | Exact edits / 190 | Loss flags / 374 ↓ |
-|---|---|---:|---:|---:|
-| [C1 Compose](https://huggingface.co/davia1337/Fonlume-3-Compose-3B) | Continued Fonlume 2 with 319 authored examples | 49 | 23 | 256 |
-| [C2 Refine](https://huggingface.co/davia1337/Fonlume-3-Refine-3B) | Mixed edits with clean copy examples across 2,912 rows | 122 | 47 | 82 |
-| [C3 Scale](https://huggingface.co/davia1337/Fonlume-3-Scale-3B) | Added 102,400 synthetic pairs to C2 | 113 | 43 | 92 |
-| [**C4 Context**](https://huggingface.co/davia1337/Fonlume-3-Context-3B) | Returned to C2 and added 577 longer entries plus 320 joined examples | **138** | **47** | **65** |
-| [C5 Field](https://huggingface.co/davia1337/Fonlume-3-Field-3B) | Continued C4 with 194 simulated conversational pairs and copy controls | 134 | 46 | 73 |
+| Editor | Exact edits / 190 ↑ | Unchanged / 184 ↑ | Word-loss warnings ↓ | Missing occurrences ↓ |
+|---|---:|---:|---:|---:|
+| C4, prior release | 47 | 138 | 65 | 1,126 |
+| FonLume 4, always rewrite | 76 | 119 | 111 | 3,952 |
+| FonLume 4, routed | 66 | 163 | 67 | 2,229 |
+| **FonLume 4, routed and checked** | **64** | **164** | **58** | **290** |
+| flow-ft, published outputs | 90 | 164 | 36 | 292 |
 
-**Why C4 ships in the demo.** It kept 16 more clean messages than C2 with the same number of exact edits. C5 fixed two more disfluencies than C4 but triggered eight more loss flags. The benchmark author's flow-ft predictions still scored better at 164, 90 and 36. These repeated CUDA tests share fictional personas with training and cannot establish Portuguese or Mac performance. [Results by category and length](https://huggingface.co/davia1337/Fonlume-3-Field-3B/blob/main/benchmarks/c5-public.json)
+The routed system missed the original limit of 65 warnings. We added the omission check after seeing the failures. It returned the source for eleven drafts. This exploratory replay reduced missing occurrences by 87% and cost two exact edits. A legitimate paraphrase can also trigger a warning. The published flow-ft outputs still have 26 more exact edits than the checked system. The new model used BF16. Earlier and external outputs came from their original runs. The Mac demo uses quantized MLX bases.
 
-## How speech changed
+On 144 short synthetic Portuguese, English and mixed-language cases, the checked editor preserved 70/72 clean messages versus 66/72 for C4. Both corrected 54/72 exactly. [Paired measurements](research/fonlume4/results) · [Error analysis](lab/fonlume4/diagnostics) · [Omission check](lab/fonlume4/preservation).
 
-[S6](https://huggingface.co/davia1337/Fonlume-3-ASR-2B) tested 512 FLEURS readings. [S7](https://huggingface.co/davia1337/Fonlume-3-Robust-2B) started fresh with [128.13 hours of audiobooks](https://huggingface.co/datasets/davia1337/Fonlume-3-Readings-128h). [S8](https://huggingface.co/davia1337/Fonlume-3-Field-2B) continued S7 with 992 FLEURS readings and 512 MINDS-14 telephone requests, reaching **132.47 hours**. The Portuguese telephone examples were European Portuguese.
+## What did not improve reliably
 
-| Matched test | Base word errors | S7 | S8 |
+We evaluated unedited speech recognition on **10,671 distinct test recordings**, with additional noisy views of 1,566 FLEURS recordings. Lower word error rate is better.
+
+| Evaluation | Clips | Frozen base | FonLume 4 |
 |---|---:|---:|---:|
-| NURC-SP, 100 Portuguese clips on Mac | 132 | 128 | 127 |
-| EdAcc, 32 English turns in one call on Mac | 58 | 59 | 63 |
-| FLEURS, 919 Brazilian Portuguese clips on CUDA | 624 | 625 | 626 |
-| FLEURS, 647 US English clips on CUDA | 530 | 534 | 527 |
+| FLEURS Portuguese | 919 | 2.897% | 2.934% |
+| FLEURS English | 647 | 3.644% | 3.679% |
+| MLS Portuguese | 871 | 3.375% | 3.378% |
+| LibriSpeech test-other | 2,939 | 2.944% | 2.914% |
+| NURC-SP, shard 0 | 3,654 | 12.324% | 12.391% |
+| EdAcc, validation shard 5 | 1,641 | 15.314% | 15.320% |
 
-S8 made five fewer errors on the São Paulo sample and five more on the English call. All six reading comparisons against the base included zero in their 95% intervals. The demo showcases S8 as an experiment. Keep the base as a control and check names, numbers and negations. [Evaluation details](https://huggingface.co/davia1337/Fonlume-3-Field-2B#read-speech-on-nvidia-rtx-5090) · [Mac measurements](lab/asrbench/results/s8-transfer.json)
+![Paired WER changes and 95% intervals on six recording sets](research/fonlume4/figures/speech.svg)
 
-[Data recipes](lab/field/) · [Speech training](lab/linux/cohere/) · [Editor training](lab/linux/nanbeige/) · [Earlier research](research/README.md) · [Credits](research/licensing.md)
+Every paired interval includes zero. The noisy FLEURS target also went unmet. The last two rows cover specific shards with the language supplied to the recognizer. They cannot establish a ranking on the complete corpora. [Acoustic results](research/fonlume4/paper.md#8-recognition-results) · [Uncertainty and outliers](lab/fonlume4/speech_analysis).
 
-Davi Antonio de Oliveira, independent researcher in Brazil. OpenAI Codex assisted with implementation, research, training, evaluation and writing.
+## How we built it
+
+- **[Edit 3B](https://huggingface.co/davia1337/FonLume-4-Edit-3B)** keeps Nanbeige4.3-3B frozen and shares dense key and value offsets across its two passes. We compared rank-eight adaptation, truncated gradients, independent updates per pass and shared updates with pass dropout. The selected run used 7,550 training pairs. [Training curves](research/fonlume4/figures/loss.svg).
+- **[ASR 2B](https://huggingface.co/davia1337/FonLume-4-ASR-2B)** updates query and value projections in eight decoder cross-attention blocks of Cohere Transcribe 2. The selected clean-only run used 4,096 clips totaling 11.846 hours. Variation in accents, microphones and background noise is limited.
+- **[Contrast](https://huggingface.co/datasets/davia1337/FonLume-4-Contrast)** pairs similar requests with different intentions. **[Cadence](https://huggingface.co/datasets/davia1337/FonLume-4-Cadence)** adds spoken formatting and self-corrections. The **[Voice Index](https://huggingface.co/datasets/davia1337/FonLume-4-Voice-Index)** identifies source rows and hashes so recordings can stay with their providers.
+
+Three short runs on eight A100 SXM4 GPUs cost USD 9.991 in reported rental charges including transfers and interruptions. This excludes local work and base pretraining. The paper explains what was recovered, repeated or excluded.
+
+## Verify and cite
+
+```sh
+python3 research/fonlume4/verify.py
+uv run research/fonlume4/render.py
+```
+
+The first command uses Python 3.11+ and the release logs to check the article tables without loading a model. The second rebuilds the PDF. [Release revisions](research/release.json) · [Citation](CITATION.cff) · [Credits](NOTICE) · [License](LICENSE).
+
+Earlier work remains available in the [Fonlume 3 archive](README.v3.md), the [Fonlume 2 report](HISTORY.md) and the [original model lab](README.v1.md).
