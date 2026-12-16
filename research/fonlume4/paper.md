@@ -145,6 +145,8 @@ We set the cutoff at the 254th lowest score among the 255 nonempty genuine devel
 
 On Dictation Cleanup the verifier blocked 11 routed drafts. It recovered one clean copy and sacrificed two correct edits. Missing occurrences fell by 87.0%, from 2,229 to 290. The checked path preserved as many clean messages as flow-ft but still made 26 fewer exact edits and triggered 22 more warnings. We chose the check for the demo because omission severity matters to a user. This decision was informed by the test, so it needs fresh confirmation.
 
+A [secondary analysis](https://github.com/davi-1337/nexo-model/blob/main/lab/fonlume4/diagnostics/distance.md) counted the minimum character changes needed to match each reference. The checked system needed 3,297 in total, versus 8,933 for C4. This advantage survived removal of any single persona. One extreme external prediction dominated the flow-ft total. On the 190 messages needing an edit, flow-ft needed 1,161 operations and the checked system needed 2,707.
+
 ### 6.3  Bilingual transfer
 
 | Language | C4 edits | Checked edits | C4 copies | Checked copies |

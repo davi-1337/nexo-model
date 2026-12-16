@@ -2,6 +2,8 @@
 
 These post-hoc diagnostics use the same frozen predictions as the [editor evaluation](../evaluation). No model ran during the analysis. All comparisons pair identical case IDs, including empty inputs and fallbacks. The [aggregate counts](aggregate.json) contain no utterances or individual predictions.
 
+The [character-distance follow-up](distance.md) counts individual insertions, deletions and substitutions. Its sensitivity analysis shows how one extreme external prediction reverses the ordering of two systems.
+
 ## Dictation Cleanup
 
 | System | Exact edits / 190 | Exact copies / 184 | Rows with word loss | Missing token occurrences | Large losses |

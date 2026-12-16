@@ -192,11 +192,47 @@ def selections():
             raise ValueError("Unpinned Hub artifact")
 
 
+def check_distances():
+    report = load("character-distance")
+    script = LAB / "diagnostics/distance.py"
+    path = ROOT / "results/dictation-cleanup.json"
+    same(hashlib.sha256(script.read_bytes()).hexdigest(), report["script_sha256"])
+    same(hashlib.sha256(path.read_bytes()).hexdigest(), report["frozen_report_sha256"])
+    original = load("dictation-cleanup")["systems"]
+    source = (LAB / "diagnostics/distance.md").read_text(encoding="utf-8")
+    table = next(p for p in source.split("\n\n") if p.startswith("| System"))
+    names = ("copy", "C4", "Direct", "FonLume4", "Checked", "flow-ft")
+    for name, line in zip(names, table.splitlines()[2:], strict=True):
+        total = report["all"]["systems"][name]
+        for key in ("exact", "operations", "above_100"):
+            same(
+                sum(report[track]["systems"][name][key] for track in ("clean", "edit")),
+                total[key],
+            )
+        same(total["exact"], sum(t["exact"] for t in original[name]["tracks"].values()))
+        cells = [v.strip() for v in line.strip("|").split("|")]
+        same(
+            cells[1:],
+            [
+                f"{total['operations']:,}",
+                f"{100 * total['operations'] / report['all']['reference_chars']:.3f}%",
+                f"{total['p95']:.2f}",
+                str(total["above_100"]),
+                f"{total['largest']['operations']:,}",
+            ],
+        )
+    same(
+        report["all"]["reference_chars"],
+        sum(report[track]["reference_chars"] for track in ("clean", "edit")),
+    )
+
+
 def main():
     text, fits, dc, transfer, speech, asr = tables()
     check_training(text, fits, speech)
     check_edits(dc, transfer)
     check_asr(asr)
+    check_distances()
     selections()
     print(
         "Verified 6 tables, 2 selection records, 5 release pins and both verifier source hashes."

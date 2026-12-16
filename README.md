@@ -35,7 +35,7 @@ On the public English [Dictation Cleanup](https://github.com/AbhishekBarali/dict
 
 The routed system missed the original limit of 65 warnings. We added the omission check after seeing the failures. It returned the source for eleven drafts. This exploratory replay reduced missing occurrences by 87% and cost two exact edits. A legitimate paraphrase can also trigger a warning. The published flow-ft outputs still have 26 more exact edits than the checked system. The new model used BF16. Earlier and external outputs came from their original runs. The Mac demo uses quantized MLX bases.
 
-On 144 short synthetic Portuguese, English and mixed-language cases, the checked editor preserved 70/72 clean messages versus 66/72 for C4. Both corrected 54/72 exactly. [Paired measurements](research/fonlume4/results) · [Error analysis](lab/fonlume4/diagnostics) · [Omission check](lab/fonlume4/preservation).
+On 144 short synthetic Portuguese, English and mixed-language cases, the checked editor preserved 70/72 clean messages versus 66/72 for C4. Both corrected 54/72 exactly. [Paired measurements](research/fonlume4/results) · [Error analysis](lab/fonlume4/diagnostics) · [Character distances](lab/fonlume4/diagnostics/distance.md) · [Omission check](lab/fonlume4/preservation).
 
 ## What did not improve reliably
 

@@ -8,6 +8,7 @@ This technical report asks when an editor should touch a dictated message. The m
 |---|---|
 | Which recurring update was selected? | [Training histories](results/edit-training.json) and [selection](results/edit-selection.json) |
 | Did the editor improve on English dictation? | [Paired Dictation Cleanup results](results/dictation-cleanup.json) and [failure analysis](../../lab/fonlume4/diagnostics) |
+| How sensitive is character distance to extreme failures? | [Paired count analysis](../../lab/fonlume4/diagnostics/distance.md) and [sensitivity ranges](results/character-distance.json) |
 | How much did the omission check change? | [Fit and cutoff](results/verification-training.json) and [exploratory protocol](../../lab/fonlume4/preservation) |
 | Did improvement transfer to bilingual inputs? | [Synthetic transfer results](results/transfer.json) |
 | How was the acoustic model chosen? | [Both runs](results/voice-training.json) and [selection](results/voice-selection.json) |
